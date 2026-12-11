@@ -1,0 +1,4 @@
+The 't' command copies the current line (or the range of lines given as
+addresses) to a new position after a destination line.  The destination
+line address must be given immediately following the 't'.  0 is a valid
+destination line address;  it denotes the beginning of the buffer.

@@ -1,0 +1,10 @@
+c/c0/f007c.c:				lf944[nregneeded]=ead70;
+c/c0/f007c.c:				ddebmsg2("lf944[%d]=0x%x\n",nregneeded,ead70);
+c/c0/f007c.c:					lf944[nregneeded]=ead70;
+c/c0/f007c.c:					ddebmsg2("lf944[%d]=0x%x\n",nregneeded,ead70);
+c/c9/f90b0.c:			ead70=(struct struct16 *)getmem(72);/*???*/
+c/c9/f90b0.c:			ead70->i0000=0;
+c/c9/f90b0.c:					ead70->i0004[ead70->i0000]=d7;
+c/c9/f90b0.c:					ead70->i0000++;
+c/c9/f90b0.c:			if (ead70->i0000!=0)
+c/c9/f90b0.c:			freemem(ead70);

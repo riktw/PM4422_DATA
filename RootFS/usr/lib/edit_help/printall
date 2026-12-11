@@ -1,0 +1,4 @@
+: '@(#)helpfiles	1.2'
+ls | sed 's/.*/echo --------- "&" --------------- ; cat "&"/' >/tmp/pa$$
+sh /tmp/pa$$
+rm /tmp/pa$$

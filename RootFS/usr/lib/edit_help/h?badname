@@ -1,0 +1,9 @@
+This error message indicates that the file name you gave the editor
+contained an invisible garbage character (try typing it again),
+contained empty space like a blank or a tab (this is not allowed),
+or started with a '!' in a situation where this isn't meaningful.
+The most puzzling cause of this message is when you have accidentally
+put empty space on the END of your file name -- this is hard to spot.
+
+The only way to edit a file whose name really does contain an invisible
+character or really does start with a '!' is to rename it with 'mv'.

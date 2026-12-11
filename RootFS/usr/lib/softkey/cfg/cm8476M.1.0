@@ -1,0 +1,5 @@
+-	@(#)cm8476M.1.0	1.2
+a s X \
+	pas6809 "" \
+	"invoke the pascal compiler or interpreter for 6809 (PM8476M)" \
+	j s pas6809

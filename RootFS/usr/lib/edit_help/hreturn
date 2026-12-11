@@ -1,0 +1,3 @@
+The "return" command (no command at all, just the RETURN key) causes
+the next line (or the range of lines given as addresses) to be printed;
+it is the same as the 'p' command.

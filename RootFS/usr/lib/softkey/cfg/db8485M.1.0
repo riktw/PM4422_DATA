@@ -1,0 +1,5 @@
+-	@(#)db8485M.1.0	1.2
+a s X \
+	deb2650 "" \
+	"invoke the debug processor for the 2650 (PM8485M)" \
+	c s deb2650 , j s deb

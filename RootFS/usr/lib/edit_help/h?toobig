@@ -1,0 +1,4 @@
+This error message indicates that the editor has run out of space in
+which to store the text you are editing.  This usually means that the
+file is just too big for the editor to handle conveniently.  The only
+way around this is to break the file into several parts.

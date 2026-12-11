@@ -1,0 +1,5 @@
+-	@(#)as8367M.1.0	1.2
+a s X \
+	asm8400 "" \
+	"invoke the assembler for the 8400 (PM8367M)" \
+	c s asm8400 , j s asm

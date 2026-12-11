@@ -1,0 +1,27 @@
+: '@(#)SHELL	1.4'
+CPP="${ACKDIR-$ROOT/usr/ack}/fe/em_cpp -Dunix -Dmc68000"
+L=$ROOT/usr/lib/lint T=/usr/tmp/lint.$$ PATH=/bin:/usr/bin
+O="-C -Dlint -I${ACKDIR-$ROOT/usr/ack}/fe/include -I$ROOT/usr/include"
+X= P=unix
+LL=$ROOT/usr/lib
+trap "rm -f $T; exit" 1 2 15
+for A in $*
+do
+	case $A in
+	-*n*)	P= ;;
+	-*p*)	P=port ;;
+	esac
+	case $A in
+	-l*)	($CPP $O $LL/llib$A | ${L}1 -v$X-L$A >>$T)2>&1 ;;
+	-[IDOU]*)	O="$O $A" ;;
+	-X)	LL=/usr/src/lint L=/usr/src/lint/lpass ;;
+	-*)	X="$X$A" ;;
+	*)	($CPP $O $A | ${L}1 $X-L$A >>$T)2>&1
+	esac
+	done
+case $P in
+	unix)	($CPP $O $LL/llib-lc | ${L}1 -v$X-L-lc >>$T)2>&1 ;;
+	port)	($CPP $O $LL/llib-port | ${L}1 -v$X-L-lc >>$T)2>&1 ;;
+	esac
+sort -u $T | ${L}2 $X
+rm -f $T

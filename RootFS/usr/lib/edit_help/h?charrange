@@ -1,0 +1,3 @@
+This error message indicates that you tried to use a range of characters
+in a pattern (e.g. "/[a-z]/") but the first character was after the last
+in alphabetical order (e.g. "/[z-a]/").

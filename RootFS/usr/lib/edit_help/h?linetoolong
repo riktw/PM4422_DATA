@@ -1,0 +1,4 @@
+This error message indicates that a line of text was too long for the
+editor.  512 characters is the limit;  you are most unlikely to ever
+even approach this limit unless you are in the habit of typing past
+the end of the line on your terminal.

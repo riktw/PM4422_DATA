@@ -1,0 +1,10 @@
+This error message means that the 'h' command cannot find any information
+on the topic you specified.  There are several possible causes for this.
+Be sure you have typed exactly what you intended to type;  try it again to
+be absolutely sure.  Check that what you typed does not include something
+known only to you, such as the name of one of your files.  If you are
+trying to get general information on something, you have to know the exact
+name of the topic-- the only topics are error messages and single letter
+commands.  Thus
+    h s
+would give you help on the 's' (substitute) command.

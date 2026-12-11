@@ -1,0 +1,79 @@
+c/c0/f007c.c:				if (result.e_att.ar==a4->t_att[0].ar)
+c/c0/f007c.c:						if (a4->t_att[d7].ar==result.e_att.ar)
+c/c0/f007c.c:		f7406(result.e_att.ar);
+c/c0/f007c.c:				e24dc[d7].t_att[1].as=f26c2(result.e_att.ai);
+c/c0/f007c.c:				e24dc[d7].t_att[2].ai=result.e_att.ai;
+c/c0/f007c.c:				e24dc[d7].t_att[1].as=result.e_att.as;
+c/c2/f2786.c:                    result.e_att.ai=tp->t_att[node->ex_rnode-1].ai;
+c/c2/f2786.c:                    result.e_att.as=tp->t_att[node->ex_rnode-1].as;
+c/c2/f2786.c:                    result.e_att.ar=tp->t_att[node->ex_rnode-1].ar;
+c/c2/f2786.c:            result.e_att.ai=(node->ex_rnode<<16)|(node->ex_lnode&0xffff);
+c/c2/f2786.c:            result.e_att.ar=node->ex_lnode;
+c/c2/f2786.c:            result.e_att.ar=allocregs[node->ex_lnode-1];
+c/c2/f2786.c:            if (leaf1.e_att.ai>=0)
+c/c2/f2786.c:                result.e_att.ai=(leaf1.e_att.ai>=0);
+c/c2/f2786.c:                result.e_att.ai=(leaf2.e_att.ai<0);
+c/c2/f2786.c:            for (d7=0; leaf1.e_att.ai-1>d7; d7++)
+c/c2/f2786.c:            d4=d6&leaf1.e_att.ai;
+c/c2/f2786.c:            result.e_att.ai=(d4==0 || d4==d6);
+c/c2/f2786.c:            for (d7=0; d7<leaf1.e_att.ai; d7++)
+c/c2/f2786.c:            result.e_att.ai=((d6&leaf1.e_att.ai)==0);
+c/c2/f2786.c:            a3=f6740(leaf1.e_att.as);
+c/c2/f2786.c:            result.e_att.ai=a3->i0008[node->ex_rnode];
+c/c2/f2786.c:            f6804(leaf1.e_att.as);
+c/c2/f2786.c:            result.e_att.ai=1;
+c/c2/f2786.c:            result.e_att.ai=ead68[node->ex_lnode].t_att[2].ai & 0xffff;
+c/c2/f2786.c:            result.e_att.ai=ead68[node->ex_lnode].t_att[2].ai << 16;
+c/c2/f2786.c:            result.e_att.ai=(leaf2.e_att.ai==leaf1.e_att.ai);
+c/c2/f2786.c:            result.e_att.ai=(strcmp(leaf1.e_att.as,leaf2.e_att.as)==0);
+c/c2/f2786.c:            result.e_att.ai=(leaf2.e_att.ar==leaf1.e_att.ar);
+c/c2/f2786.c:            result.e_att.ai=(leaf2.e_att.ai==leaf1.e_att.ai);
+c/c2/f2786.c:            result.e_att.ai=(strcmp(leaf1.e_att.as,leaf2.e_att.as)==0);
+c/c2/f2786.c:            result.e_att.ai=(leaf1.e_att.ar==leaf2.e_att.ar);
+c/c2/f2786.c:            result.e_att.ai=(leaf1.e_att.ai==leaf2.e_att.ai);
+c/c2/f2786.c:            result.e_att.ai=(leaf1.e_att.ai==leaf2.e_att.ai);
+c/c2/f2786.c:            result.e_att.ai=(leaf1.e_att.ai==leaf2.e_att.ai);
+c/c2/f2786.c:            result.e_att.ai=(leaf1.e_att.ai<=leaf2.e_att.ai);
+c/c2/f2786.c:            if (leaf1.e_att.ai==0)
+c/c2/f2786.c:            if (leaf1.e_att.ai!=0)
+c/c2/f2786.c:            result.e_att.ai=leaf1.e_att.ai+leaf2.e_att.ai;
+c/c2/f2786.c:            result.e_att.as=nwstrcat(leaf1.e_att.as,leaf2.e_att.as);
+c/c2/f2786.c:            result.e_att.ai=leaf1.e_att.ai-leaf2.e_att.ai;
+c/c2/f2786.c:            result.e_att.ai=leaf2.e_att.ai*leaf1.e_att.ai;
+c/c2/f2786.c:            result.e_att.ai=leaf1.e_att.ai/leaf2.e_att.ai;
+c/c2/f2786.c:            result.e_att.ai=leaf1.e_att.ai/leaf2.e_att.ai;
+c/c2/f2786.c:            result.e_att.ai=leaf1.e_att.ai<<leaf2.e_att.ai;
+c/c2/f2786.c:            result.e_att.ai=leaf1.e_att.ai>>leaf2.e_att.ai;
+c/c2/f2786.c:            result.e_att.ai=(leaf1.e_att.ai==0);
+c/c2/f2786.c:            result.e_att.ai= ~leaf1.e_att.ai;
+c/c2/f2786.c:            result.e_att.as=e58d8[node->ex_lnode];
+c/c2/f2786.c:            result.e_att.ai=(leaf1.e_typ!=0);
+c/c2/f2786.c:            result.e_att.ar=d3;
+c/c2/f2786.c:            result.e_att.as=f26c2(leaf1.e_att.ai);
+c/c2/f2786.c:            d7=f7b06(leaf1.e_att.ai);
+c/c2/f2786.c:                result.e_att.ai=0;
+c/c2/f2786.c:                result.e_att.ai=1;
+c/c2/f2786.c:                result.e_att.ai=2;
+c/c2/f2786.c:            d7=f7b06(leaf1.e_att.ai);
+c/c2/f2786.c:            result.e_att.ar=d7;
+c/c2/f2786.c:            if (leaf1.e_att.ai==floattype)
+c/c2/f2786.c:                result.e_att.ai=1;
+c/c2/f2786.c:                result.e_att.ai=0;
+c/c2/f2786.c:            result.e_att.ai= ~leaf1.e_att.ai;
+c/c6/f6148.c:			fprintf(ostream,"%ld",eac00[d3-1].e_att.ai);
+c/c6/f6148.c:			fprintf(ostream,"%s",eac00[d3-1].e_att.as);
+c/c6/f643c.c:		fprintf(ostream,"%ld",lfff8.e_att.ai);
+c/c6/f643c.c:		fprintf(ostream,"%s",e58d8[rstructs[lfff8.e_att.ar].regnamidx]);
+c/c6/f643c.c:		fprintf(ostream,"%s",lfff8.e_att.as);
+c/c6/f6f7c.c:			eac00[d7].e_att.ai=e24dc[d7].t_att[2].ai;
+c/c6/f6f7c.c:			eac00[d7].e_att.ai=e24dc[d7].t_att[1].ai;
+c/c6/f6f7c.c:		if (lfff0.e_typ!=EV_INT || lfff0.e_att.ai==0)
+c/c8/f8218.c:	return(lfff0.e_att.ai);
+c/c8/f831e.c:		d7=f7b06(result.e_att.as);
+c/c8/f831e.c:					token->t_att[d7].ai=result.e_att.ai;
+c/c8/f831e.c:					token->t_att[d7].as=result.e_att.as;
+c/c8/f831e.c:					token->t_att[d7].ar=result.e_att.ar;
+c/c8/f85ea.c:				token->t_att[d7].ai=result.e_att.ai;
+c/c8/f85ea.c:				token->t_att[d7].as=result.e_att.as;
+c/c8/f85ea.c:				token->t_att[d7].ar=result.e_att.ar;
+c/c8/f8b44.c:	return((result1.e_att.ai*e82bc)/e82c0 + (result2.e_att.ai*e82c4)/e82c8);

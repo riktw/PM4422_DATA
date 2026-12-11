@@ -1,0 +1,3 @@
+pmake -f pmkaustp
+pmake -f pmkgsip
+pmake -f pmkmadp

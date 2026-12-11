@@ -1,0 +1,5 @@
+-	@(#)cm8376M.1.0	1.2
+a s X \
+	6809 "" \
+	"invoke the cross compiler for 6809 (PM8376M)" \
+	c s 6809 , j s hll_X

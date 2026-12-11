@@ -1,0 +1,5 @@
+The 'a' command appends text after the current line (or the line you
+specify as an address).  The text is whatever lines follow the 'a'
+command, ended by a line consisting solely of a '.'.
+
+For help on advanced features of 'a', try typing "h aa".

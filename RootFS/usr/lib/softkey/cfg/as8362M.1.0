@@ -1,0 +1,5 @@
+-	@(#)as8362M.1.0	1.2
+a s X \
+	asm8051 "" \
+	"invoke the assembler for the 8051 (PM8362M)" \
+	c s asm8051 , j s asm

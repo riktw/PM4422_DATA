@@ -1,0 +1,47 @@
+    1	#include "globdef.h"
+    2	
+    3	add()
+    4	{
+    5	  int opm01,opmode,reg1,effaddr,size,opm2,mode,reg2;
+    6	
+    7	  reg1=getinstrbits(3);
+    8	  opmode=getinstrbits(3);
+    9	  effaddr=getinstrbits(6);
+   10	  opm2=opmode>>2;
+   11	  opm01=opmode&3;
+   12	  mode=effaddr>>3;
+   13	  reg2=effaddr&7;
+   14	
+   15	  if (opm2==1 && mode<2 && opm01<3)
+   16	  {
+   17	    if (mode==0)
+   18	      printf("%s%s\t%s,%s",mnems.addx,sizestr[opm01],regs.d[reg2],regs.d[reg1]);
+   19	    else
+   20	      printf("s%s\t-(%s),-(%s)",mnems.addx,sizestr[opm01],regs.a[reg2],regs.a[reg1]);
+   21	  }
+   22	  else
+   23	  {
+   24	    if (opmode==3)
+   25	      size=1;
+   26	    else
+   27	      size=2;
+   28	
+   29	    if (opmode==3 || opmode==7)
+   30	    {
+   31	      printf("%s%s\t",mnems.adda,sizestr[size]);
+   32	      do_eff(0,effaddr,size);
+   33	      printf(",%s",regs.a[reg1]);
+   34	    }
+   35	    else if (opmode>3)
+   36	    {
+   37	      printf("%s%s\t%s,",mnems.add,sizestr[opm01],regs.d[reg1]);
+   38	      do_eff(3,effaddr,opm01);
+   39	    }
+   40	    else
+   41	    {
+   42	      printf("%s%s\t",mnems.add,sizestr[opm01]);
+   43	      do_eff(0,effaddr,opm01);
+   44	      printf(",%s",regs.a[reg1]);
+   45	    }
+   46	  }
+   47	}

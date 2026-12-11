@@ -1,0 +1,5 @@
+-	@(#)as8363M.1.0	1.2
+a s X \
+	8089 "" \
+	"invoke the assembler for the 8089 (PM8363M)" \
+	c s 8089 , j s ack_as

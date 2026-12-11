@@ -1,0 +1,5 @@
+-	@(#)as8467M.1.0	1.2
+a s X \
+	asm8086 "" \
+	"invoke the assembler for the 8086 (PM8467M)" \
+	c s asm8086 , j s asm

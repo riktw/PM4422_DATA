@@ -1,0 +1,134 @@
+
+!************************************************************************
+!*									*
+!*	Bit patterns for alphanumeric and graphic characters		*
+!*	Audiostar							*
+!*									*
+!************************************************************************
+
+	.sect	.data
+!ASCII 20H - 5EH
+	.data4	0x00000000,0x00000000	!SPACE
+	.data4	0x00000000,0x5F000000	!!
+	.data4	0x00000700,0x07000000	!"
+	.data4	0x00147F14,0x147F1400	!#
+	.data4	0x00122A7F,0x2A2A2400	!$
+	.data4	0x00626408,0x10264600	!%
+	.data4	0x00502056,0x49493600	!&
+	.data4	0x00000700,0x00000000	!'
+	.data4	0x00004122,0x1C000000	!(
+	.data4	0x0000001C,0x22410000	!)
+	.data4	0x002A1C7F,0x1C2A0000	!*
+	.data4	0x0008083E,0x08080000	!+
+	.data4	0x00000060,0x80000000	!,
+	.data4	0x00080808,0x08080800	!-
+	.data4	0x00000000,0x60600000	!.
+	.data4	0x01020408,0x10204000	!/
+	.data4	0x003E4549,0x49513E00	!0
+	.data4	0x0040407F,0x42440000	!1
+	.data4	0x00464949,0x49516200	!2
+	.data4	0x00364949,0x41412200	!3
+	.data4	0x00107F12,0x14181000	!4
+	.data4	0x00003945,0x45452700	!5
+	.data4	0x00304949,0x494A3C00	!6
+	.data4	0x00000709,0x71010100	!7
+	.data4	0x00364949,0x49493600	!8
+	.data4	0x001E2949,0x49490600	!9
+	.data4	0x00000024,0x00000000	!:
+	.data4	0x00000064,0x80000000	!;
+	.data4	0x00004122,0x14080000	!<
+	.data4	0x00141414,0x14141400	!=
+	.data4	0x00000814,0x22410000	!>
+	.data4	0x00000609,0x51010200	!?
+	.data4	0x004E5155,0x49221C00	!@
+	.data4	0x007C0A09,0x090A7C00	!A
+	.data4	0x00364949,0x49497F00	!B
+	.data4	0x00224141,0x41413E00	!C
+	.data4	0x001C2241,0x41417F00	!D
+	.data4	0x00414149,0x49497F00	!E
+	.data4	0x00010109,0x09097F00	!F
+	.data4	0x00725151,0x41413E00	!G
+	.data4	0x007F0808,0x08087F00	!H
+	.data4	0x00004141,0x7F414100	!I
+	.data4	0x00013F41,0x40403000	!J
+	.data4	0x00412214,0x08087F00	!K
+	.data4	0x00404040,0x40407F00	!L
+	.data4	0x007F020C,0x0C027F00	!M
+	.data4	0x007F1008,0x04027F00	!N
+	.data4	0x003E4141,0x41413E00	!O
+	.data4	0x00060909,0x09097F00	!P
+	.data4	0x005E2151,0x41413E00	!Q
+	.data4	0x00462919,0x09097F00	!R
+	.data4	0x00324949,0x49492600	!S
+	.data4	0x00000101,0x7F010100	!T
+	.data4	0x003F4040,0x40403F00	!U
+	.data4	0x001F2040,0x40201F00	!V
+	.data4	0x007F2010,0x10207F00	!W
+	.data4	0x00631408,0x08146300	!X
+	.data4	0x00000708,0x78080700	!Y
+	.data4	0x00434549,0x49516100	!Z
+	.data4	0x00004141,0x417F0000	![
+	.data4	0x40201008,0x04020100	!\
+	.data4	0x00007F41,0x41410000	!]
+	.data4	0x00000402,0x7F020400	!^
+
+	.data4	0x08080808,0x2a1c0800	!'<--' (ASCII 5FH: '_')
+	.data4	0x00634149,0x55636300	!upper sigma (ASCII 60H: '`')
+
+!ASCII 61H - 7AH except 'm'
+	.data4	0x00403854,0x54542000	!a
+	.data4	0x00003844,0x44287F00	!b
+	.data4	0x00002844,0x44443800	!c
+	.data4	0x00007F28,0x44443800	!d
+	.data4	0x00005854,0x54543800	!e
+	.data4	0x00000209,0x097E0800	!f
+	.data4	0x00007CA4,0xA4A41800	!g
+	.data4	0x00007804,0x04087F00	!h
+	.data4	0x00000040,0x7D440000	!i
+	.data4	0x00007D84,0x80400000	!j
+	.data4	0x00004024,0x18107F00	!k
+	.data4	0x00000040,0x7F410000	!l
+	.data4	0x00007804,0x78047C00	!m
+	.data4	0x00007804,0x04087C00	!n
+	.data4	0x00003844,0x44443800	!o
+	.data4	0x00001824,0x2418FC00	!p
+	.data4	0x0000FC18,0x24241800	!q
+	.data4	0x00000804,0x04087C00	!r
+	.data4	0x00002054,0x54540800	!s
+	.data4	0x00000444,0x7F040400	!t
+	.data4	0x001E2020,0x1E204000	!mu instead of 'u'
+	.data4	0x00001C20,0x40201C00	!v
+	.data4	0x00003C40,0x30403C00	!w
+	.data4	0x00004428,0x10284400	!x
+	.data4	0x0000FCA0,0xA0201C00	!y
+	.data4	0x0000444C,0x54644400	!z
+
+	.data4	0x0044445F,0x44440000	!plus minus sign
+	.data4	0x00040878,0x08780800	!pi
+	.data4	0x00000000,0x020F0200	!????
+	.data4	0x00081010,0x08081000	!~
+	.data4	0xFFFFFFFF,0xFFFFFFFF	!RUB
+	
+!Bit patterns for front pictograms and Roman numerals
+
+	.data4	0x001c2249,0x5949221c	!circle of acq. start key
+	.data4	0x00004141,0x7f414100	!Roman numeral	I
+	.data4	0x00417f41,0x417f4100	!		II
+	.data4	0x00417f41,0x7f417f41	!		III
+	.data4	0x00475d71,0x5d477f41	!		IV
+	.data4	0x00414f59,0x71594f41	!		V
+	.data4	0x007f494d,0x7f4d497f	!up arrow in box
+	.data4	0x40407f01,0x01017f40	!stim chan, 1st char
+	.data4	0x00407f01,0x01017f40	!stim chan, 2nd char ,other stim signs
+	.data4	0x081c2a08,0x08080800	!right arrow
+	.data4	0x012a552a,0x552a552a	!mask sign, 1st char
+	.data4	0x00070d19,0x39716141	!mask sign, 2nd char
+	.data4	0x1e030101,0x030e0c00	!4-trace, 1st char
+	.data4	0x00183860,0x4040603c	!         2nd char
+	.data4	0x211b0205,0x0901020c	!simp, 1st char
+	.data4	0x18204058,0x20504c42	!      2nd char
+	.data4	0x00011139,0x696d4742	!print char
+	.data4	0x380c041f,0x040c1830	!mark, 1st char
+	.data4	0x00183060,0x40404060	!      2nd char
+
+	.align	2

@@ -1,0 +1,6 @@
+This error message indicates that the last line of the file that
+the editor just tried to read ran off the end of the file without
+ending properly.  This usually means you have tried to edit a file
+which does not contain editable text.  Another possible cause is
+that the file has been produced by a program which is not doing
+things right.

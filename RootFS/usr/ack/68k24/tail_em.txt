@@ -1,0 +1,1673 @@
+!<ar>!
+!<ar:lar.s                996>!
+.define	.lar, .lar2, .lar4
+.sect	.text
+! @(#)tail_em.a	1.7
+! conventions used to describe effect on registers:
+! - inputs are indicated by <: lines
+! - outputs are indicated by >: lines
+! - changed input registers are listed in erase() line
+! - other changed registers are listed in remove() line
+! - setcc() gives register for which condition codes are set
+! Note that:
+! - erase() and remove() register lists are disjunct
+! - erase() list is subset of input registers
+! - keyword ALL in remove() means that stack is manipulated
+
+.lar:
+! <: d1 (index size)
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d2,d3,ALL)
+! erase(d0,d1,a0,a1)
+	sub.w	#2,d1		! size of index
+	bne	badsiz
+.lar2:
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! erase(d0,a0,a1)
+	jsr	.aar2
+	move.w  4(a1),d0
+	jmp	.loi
+.lar4:
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d1,d2,d3,ALL)
+! erase(d0,a0,a1)
+	jsr	.aar4
+	move.l	8(a1),d0
+	jmp	.loi
+
+!<ar:sar.s                525>!
+.define	.sar, .sar2, .sar4
+.sect	.text
+.sar:
+! <: d1 (index size)
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d2,d3,ALL)
+! erase(d0,d1,a0,a1)
+	sub.w	#2,d1		! size of index
+	bne	badsiz
+.sar2:
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d1,d2,d3,ALL)
+! erase(d0,a0,a1)
+	jsr	.aar2
+	move.w	4(a1),d0
+	jmp	.sti
+.sar4:
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d1,d2,d3,ALL)
+! erase(d0,a0,a1)
+	jsr	.aar4
+	move.l	8(a1),d0
+	jmp	.sti
+!<ar:aar.s               1476>!
+.define	.aar, .aar2, .aar4
+.sect	.text
+.aar:
+! <: d1 (index size)
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d2,d3)
+! erase(d0,d1,a0)
+! >: a1 (descriptor address)
+! >: a0 (element address)
+	sub.w	#2,d1		! size of index
+	bne	badsiz
+.aar2:
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d1,d2,d3)
+! erase(d0,a0)
+! >: a1 (descriptor address)
+! >: a0 (element address)
+	move.l	d3,-(sp)	! save d3
+	sub.w	(a1),d0		! index - lower bound
+	blt	1f
+	cmp.w	2(a1),d0	! compare with upper bound
+	ble	2f
+1:
+	move.w	#0,-(sp)	! EARRAY
+	jsr	.trp
+2:
+	move.w	4(a1),d3	! element size
+! compute offset(d0) by multiplying rel. index(d0) and element size(d3)
+	mulu	d3,d0		! a * b
+	add.l	d0,a0		! add offset to base address
+	move.l	(sp)+,d3	! restore d3
+	rts
+.aar4:
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d1,d2,d3)
+! erase(d0,a0)
+! >: a1 (descriptor address)
+! >: a0 (element address)
+	move.l	d3,-(sp)	! save d3
+	sub.l	(a1),d0		! index - lower bound
+	blt	1f
+	cmp.l	4(a1),d0	! compare with upper bound
+	ble	2f
+1:
+	move.w	#0,-(sp)	! EARRAY
+	jsr	.trp
+2:
+	move.l	8(a1),d3	! element size
+! compute offset(d0) by multiplying rel. index(d0) and element size(d3)
+	move.l	d0,d2
+	mulu	d3,d0		! a.l * b.l
+	move.w	d2,d1
+	swap	d2
+	mulu	d3,d2		! a.h * b.l
+	swap	d3
+	mulu	d3,d1		! a.l * b.h
+	add.l	d2,d1
+	swap	d1
+	clr.w	d1
+	add.l	d1,d0
+	add.l	d0,a0		! add offset to base address
+	move.l	(sp)+,d3	! restore d3
+	rts
+!<ar:cii.s               1637>!
+.define .cii
+.define .cuu
+.sect	.text
+
+.cii:
+! <: -
+! remove(d0,d1,d2,a0,ALL)
+! >: -
+	move.l	(sp)+,a0	! return address
+	move.w	(sp)+,d2	! destination size
+	cmp.w	#4,d2
+	bgt	badsiz
+	move.w	(sp)+,d0	! d0: source size
+	cmp.w	#1,d0
+	beq	1f
+	cmp.w	#2,d0
+	beq	2f
+	cmp.w	#4,d0
+	beq	4f
+	bra	badsiz
+1:	move.w	(sp)+,d1	! d1: value
+	cmp.w	#1,d2
+	bne	3f
+	move.w	d1,-(sp)	! 1 -> 1
+	jmp	(a0)
+3:	ext.w	d1		! 1 -> 2
+	cmp.w	#2,d2
+	bne	6f
+	move.w	d1,-(sp)
+	jmp	(a0)
+2:	move.w	(sp)+,d1	! d1: value
+	cmp.w	#1,d2
+	bne	5f
+	move.w	d1,-(sp)	! 2 -> 1
+	jmp	(a0)
+5:	cmp.w	#2,d2
+	bne	6f
+	move.w	d1,-(sp)	! 2 -> 2
+	jmp	(a0)
+6:	ext.l	d1		! 2 -> 4
+	bra	8f
+4:	move.l	(sp)+,d1	! d1: value
+	cmp.w	#1,d2
+	bne	7f
+	move.w	d1,-(sp)	! 4 -> 1
+	jmp	(a0)
+7:	cmp.w	#2,d2
+	bne	8f
+	move.w	d1,-(sp)	! 4 -> 2
+	jmp	(a0)
+8:	cmp.w	#4,d2
+	bne	badsiz
+	move.l	d1,-(sp)	! 4 -> 4
+	jmp	(a0)
+.cuu:
+! <: -
+! remove(d0,d1,a0,ALL)
+! >: -
+	move.l	(sp)+,a0	! return address
+	move.w	(sp)+,d2	! destination size
+	cmp.w	#4,d2
+	bgt	badsiz
+	move.w	(sp)+,d0	! d0: source size
+	cmp.w	#1,d0
+	beq	1f
+	cmp.w	#2,d0
+	beq	2f
+	cmp.w	#4,d0
+	beq	4f
+	bra	badsiz
+1:	move.w	(sp)+,d1	! d1: value
+	cmp.w	#1,d2
+	bne	3f
+	and.w	#0xFF,d1
+	move.w	d1,-(sp)	! 1 -> 1
+	jmp	(a0)
+3:	and.w	#0xFF,d1	! 1 -> 2
+	cmp.w	#2,d2
+	bne	8f
+	move.w	d1,-(sp)
+	jmp	(a0)
+2:	move.w	(sp)+,d1	! d1: value
+	cmp.w	#1,d2
+	bne	7f
+	and.w	#0xFF,d1
+	move.w	d1,-(sp)	! 2 -> 1
+	jmp	(a0)
+4:	move.l	(sp)+,d1	! d1: value
+	cmp.w	#1,d2
+	bne	7f
+	and.w	#0xFF,d1
+	move.w	d1,-(sp)	! 4 -> 1
+	jmp	(a0)
+7:	cmp.w	#2,d2
+	bne	8f
+	and.w	#0xFFFF,d1
+	move.w	d1,-(sp)	! 2 -> 2 , 4 -> 2
+	jmp	(a0)
+8:	cmp.w	#4,d2
+	bne	badsiz
+	move.l	d1,-(sp)	! 1 -> 4 , 2 -> 4 , 4 -> 4
+	jmp	(a0)
+!<ar:cmi.s                277>!
+.define	.cmi4
+.sect	.text
+
+.cmi4:
+! <: d0 (s: second on stack)
+! <: d1 (t: top of stack)
+! erase(d0)
+! setcc(d0)
+! >: d0
+	cmp.l	d1,d0		! compare s - t
+	bne	1f
+	move.l	#0,d0
+	rts
+1:
+	blt	1f
+	move.l	#1,d0		! s - t > 0, so s > t
+	rts
+1:
+	move.l	#-1,d0		! s - t < 0, so s < t
+	rts
+!<ar:cmp.s                275>!
+.define	.cmp
+.sect	.text
+
+.cmp:
+! <: d0 (s: second on stack)
+! <: d1 (t: top of stack)
+! erase(d0)
+! setcc(d0)
+! >: d0
+	cmp.l	d1,d0		! compare s - t
+	bne	1f
+	move.l	#0,d0
+	rts
+1:
+	bcs	1f
+	move.l	#1,d0		! s - t > 0, so s > t
+	rts
+1:
+	move.l	#-1,d0		! s - t < 0, so s < t
+	rts
+!<ar:cms.s                334>!
+.define	.cms
+.sect	.text
+
+.cms:
+! <: d0 (size)
+! remove(d1,a0,a1,ALL)
+! erase(d0)
+! setcc(d0)
+! >: d0 (0 if equal, >0 otherwise)
+	move.l	(sp)+,a1	! return address
+	move.l	sp,a0
+	add.w	d0,a0
+	move.l	a0,d1
+	add.w	d0,d1		! new sp
+	asr.w	#1,d0		! size/2 = #words
+1:
+	cmp.w	(sp)+,(a0)+
+	bne	2f
+	sub	#1,d0
+	bhi	1b
+2:	move.l	d1,sp
+	jmp	(a1)
+!<ar:cmu.s                434>!
+.define	.cmu
+.sect	.text
+
+.cmu:
+! <: d0 (size)
+! remove(d1,a0,a1,ALL)
+! erase(d0)
+! setcc(d0)
+! >: d0 (-1, 0, 1)
+	move.l	(sp)+,a1	! return address
+	move.l	sp,a0
+	add.w	d0,a0
+	move.l	a0,d1
+	add.w	d0,d1		! new sp
+	asr.w	#1,d0		! size/2 = #words
+1:
+	cmp.w	(sp)+,(a0)+
+	beq	3f
+	bcs	2f
+	move.l	d1,sp		! >
+	move.w	#1,d0
+	jmp	(a1)
+2:	move.l	d1,sp		! <
+	move.w	#-1,d0
+	jmp	(a1)
+3:	sub	#1,d0
+	bhi	1b
+	move.l	d1,sp		! =
+	move.w	#0,d0
+	jmp	(a1)
+!<ar:csa.s                323>!
+.define	.csa
+.sect	.text
+
+.csa:
+! <: a0 (descriptor)
+! <: d0 (index)
+! remove(d1,a1)
+! erase(d0,a0)
+! >: -
+	move.l	(a0)+,a1	! default
+	sub.w	(a0)+,d0
+	blt	1f
+	cmp.w	(a0)+,d0
+	bgt	1f
+	asl.w	#2,d0
+	add.w	d0,a0
+	move.l	(a0),d0
+	bne	2f
+1:
+	move.l	a1,d0
+	beq	3f
+2:
+	move.l	d0,a0
+	jmp	(a0)
+3:
+	move.w	#20,-(sp)	! ECASE
+	jmp	.fat
+!<ar:csb.s                332>!
+.define	.csb
+.sect	.text
+
+.csb:
+! <: a0 (descriptor)
+! <: d0 (index)
+! remove(d1,a1)
+! erase(d0,a0)
+! >: -
+	move.l	(a0)+,a1	! default
+	move.w	(a0)+,d1	! #entries
+	beq	2f
+1:
+	cmp.w	(a0)+,d0
+	beq	3f
+	tst.l	(a0)+
+	sub.w	#1,d1
+	bhi	1b
+2:
+	move.l	a1,d1		! test
+	bne	4f
+	move.w	#20,-(sp)	! ECASE
+	jmp	.fat
+3:
+	move.l	(a0),a1
+4:
+	jmp	(a1)
+!<ar:dvi.s                490>!
+.define	.dvi4
+.sect	.text
+
+.dvi4:
+! <: d0 (s: dividend, second on stack)
+! <: d1 (t: divisor, top of stack)
+! remove(d2,d3,d4)
+! erase(d1,d0)
+! >: d0 (q: quotient s / t)
+! >: d1 (r: remainder s % t)
+	move.l	d4,-(sp)
+	move.l	#0,d4
+	tst.l	d1
+	bpl	1f
+	neg.l	d1
+	bset	#0,d4		! negative q
+1:
+	tst.l	d0
+	bpl	2f
+	neg.l	d0
+	eor.b	#3,d4		! flip sign of q and r
+2:
+	jsr	.dvu4
+	btst	#0,d4		! test sign of q
+	beq	3f
+	neg.l	d0
+3:
+	btst	#1,d4		! test sign of r
+	beq	4f
+	neg.l	d1
+4:
+	move.l	(sp)+,d4
+	rts
+!<ar:dvu.s               1302>!
+.define	.dvu4
+.sect	.text
+
+.dvu4:
+! <: d0 (s: dividend, second on stack)
+! <: d1 (t: divisor, top of stack)
+! remove(d2,d3)
+! erase(d1,d0)
+! >: d0 (q: quotient s / t)
+! >: d1 (r: remainder s % t)
+	move.l	d3,-(sp)
+	move.l	d1,d3		! d3 used in algo 1
+	bne	0f
+	move.w	#6,-(sp)	! EIDIVZ
+	jsr	.trp
+	bra	9f
+0:
+	cmp.l	#0x10000,d1	! t < 2 ** 16?
+	blt	3f
+	! algorithm 1: slow, but always possible
+	! like the division you learned base 10 in grammar school.
+	! tricky point: both dividend and quotient are kept in d0,
+	! dividend shifting out left, quotient shifting in right
+	move.l	#0,d1
+	move.l	#32-1,d2	! loop count
+1:
+	lsl.l	#1,d0		! dividend <<= 1, q <<= 1
+	roxl.l	#1,d1		! r <<= 1, r += carry
+	cmp.l	d3,d1		! compare r < divisor
+	blt	2f
+	sub.l	d3,d1		! r -= divisor
+	add.l	#1,d0		! q++
+2:
+	sub.l	#1,d2
+	bcc	1b
+	bra	9f
+3:
+	! algorithm 2: fast, but only for 16 bit divisors
+	! use divu instruction twice.
+	move.w	d0,d3		! save dividend low
+	swap	d0		! swap dividend high and dividend low
+	and.l	#0xFFFF,d0	! make dividend high 32 bits
+	divu	d1,d0		! get q.h
+	move.w	d0,d2		! save q.h
+	move.w	d3,d0		! dividend low + r<<16
+	divu	d1,d0		! get q.l
+	swap	d0		! swap q.l and r
+	move.l	#0,d1		! clear r.h
+	move.w	d0,d1		! save r.l
+	move.w	d2,d0		! restore q.h
+	swap	d0		! swap q.h and q.l
+9:
+	move.l	(sp)+,d3
+	rts
+!<ar:exg.s                286>!
+.define	.exg
+.sect	.text
+
+.exg:
+! <: d0 (size)
+! remove(d1,a0,a1,ALL)
+! erase(d0)
+! >: -
+	lea	4(sp),a1	! a1 points to group top of stack
+	lea	0(a1,d0.w),a0	! a0 points to group second on stack
+	asr.w	#1,d0
+1:	move.w	(a0),d1
+	move.w	(a1),(a0)+
+	move.w	d1,(a1)+
+	sub.w	#1,d0
+	bhi	1b
+	rts
+!<ar:inn.s                613>!
+.define	.inn
+.sect	.text
+
+.inn:
+! <: d0 (size)
+! <: d1 (bitno)
+! remove(a0,a1,ALL)
+! erase(d0,d1)
+! setcc(d0)
+! >: d0 (0, 1)
+	move.l	(sp)+,a0	! return address
+	ext.l	d0
+	move.l	d0,a1
+	ext.l	d1
+	move.l	d1,d0		! d0 := (lowest 3 bits of) bit number
+	asr.l	#3,d1		! d1 := d1/8 = byte number
+	cmp.l	a1,d1		! within range ?
+	bcc	1f		! branch if (unsigned) byte nr > set size
+	bchg	#0,d1		! flip lowest 2 bits for peculiar
+!	bchg	#1,d1		! addressing within long
+	btst	d0,0(sp,d1.l)	! note that d0 modulo 8 is used
+	beq	1f
+	add.l	a1,sp
+	move.w	#1,d0		! bit on
+	jmp	(a0)
+1:
+	add.l	a1,sp
+	move.w	#0,d0		! bit off
+	jmp	(a0)
+!<ar:loi.s                322>!
+.define	.loi
+.sect	.text
+
+.loi:
+! <: d0 (#bytes)
+! <: a0 (source address)
+! remove(a1,ALL)
+! erase(d0,a0)
+! >: -
+	move.l	(sp)+,a1	! return address
+	add.w	d0,a0		! at end of source
+	asr.w	#1,d0
+	bne	1f
+	move.b	-(a0),d0	! 1 byte
+	move.w	d0,-(sp)
+	jmp	(a1)
+1:
+
+	move.w	-(a0),-(sp)	! many bytes
+	sub.w	#1,d0
+	bhi	1b
+	jmp	(a1)
+!<ar:mli.s                335>!
+.define	.mli4
+.sect	.text
+
+.mli4:
+! <: d0 (s: second on stack)
+! <: d1 (t: top of stack)
+! remove(d0,d1,d2,d3,d4)
+! erase(d0,d1)
+! >: d0 (p: product)
+	move.l	d4,-(sp)
+	move.l	#0,d4
+	tst.l	d0
+	bpl	1f
+	neg.l	d0
+	add.l	#1,d4
+1:
+	tst.l	d1
+	bpl	2f
+	neg.l	d1
+	add.l	#1,d4
+2:
+	jsr	.mlu4
+	btst	#0,d4
+	beq	3f
+	neg.l	d0
+3:
+	move.l	(sp)+,d4
+	rts
+!<ar:mlu.s                365>!
+.define	.mlu4
+.sect	.text
+
+.mlu4:
+! <: d0 (s: second on stack)
+! <: d1 (t: top of stack)
+! remove(d2,d3)
+! erase(d0,d1)
+! >: d0 (p: product)
+	move.l	d3,-(sp)
+	move.l	d0,d2		! s
+	mulu	d1,d0		! t.l * s.l
+	move.w	d2,d3		! s.l
+	swap	d2		! s.h
+	mulu	d1,d2		! t.l * s.h
+	swap	d1
+	mulu	d1,d3		! t.h * s.l
+	add.l	d2,d3
+	swap	d3
+	clr.w	d3
+	add.l	d3,d0
+	move.l	(sp)+,d3
+	rts
+!<ar:mon.s                 70>!
+.define	.mon
+.sect	.text
+
+.mon:
+	move.w	#18,-(sp)	! EILLINS
+	jmp	.fat
+!<ar:nop.s                  1>!
+
+!<ar:rck2.s               354>!
+.define	.rck2
+.sect	.text
+
+.rck2:
+! <: d0 (value)
+! <: a0 (descriptor)
+! >: d0 (value, unchanged)
+! >: a0 (descriptor, unchanged)
+	cmp.w	(a0),d0		! test (value - lower bound)
+	blt	1f		! branch if (value < lower bound)
+	cmp.w	2(a0),d0	! test (value - upper bound)
+	ble	2f		! branch if (value <= upper bound)
+1:
+	move.w	#1,-(sp)	! ERANGE
+	jsr	.trp
+2:
+	rts
+!<ar:rck4.s               354>!
+.define	.rck4
+.sect	.text
+
+.rck4:
+! <: d0 (value)
+! <: a0 (descriptor)
+! >: d0 (value, unchanged)
+! >: a0 (descriptor, unchanged)
+	cmp.l	(a0),d0		! test (value - lower bound)
+	blt	1f		! branch if (value < lower bound)
+	cmp.l	4(a0),d0	! test (value - upper bound)
+	ble	2f		! branch if (value <= upper bound)
+1:
+	move.w	#1,-(sp)	! ERANGE
+	jsr	.trp
+2:
+	rts
+!<ar:set.s                728>!
+.define	.set
+.sect	.text
+
+! Create a singleton set
+! The set size (in bytes) is given in d0. Note that
+! d0 mod wordsize = d0 mod 4 = 0 and d0 != 0.
+
+.set:
+! <: d0 (#bytes)
+! <: d1 (bitno)
+! remove(a0,a1,ALL)
+! erase(d0,d1)
+! >: -
+	move.l	(sp)+,a1	! return address
+	ext.l	d0
+	move.l	d0,a0		! save d0
+	asr.l	#1,d0		! 1 for words 2 for longs
+1:
+
+	move.w	#0,-(sp)
+	sub.l	#1,d0
+	bhi	1b
+	move.w	d1,d0
+	ext.l	d0
+	asr.l	#3,d0		! byte number
+	cmp.l	a0,d0		! test (d0 - a0) = (byteno - set size)
+	bcs	1f		! branch if byte number < set size
+	move.w	#2,-(sp)	! ESET
+	jsr	.trp
+	jmp	(a1)
+1:
+	bchg	#0,d0		! flip lowest 2 bits for peculiar
+!	bchg	#1,d0		! addressing within long
+	bset	d1,0(sp,d0.l)	! set bit to 1; note: d1 modulo 8
+	jmp	(a1)
+!<ar:sti.s                325>!
+.define	.sti
+.sect	.text
+
+.sti:
+! <: d0 (#bytes)
+! <: a0 (destination)
+! remove(a1,ALL)
+! erase(d0,a0)
+! >: -
+	move.l	(sp)+,a1	! return address
+	asr.w	#1,d0		! d0 := d0/2; test whether d0 was 1
+	bne	1f		! branch if # bytes > 1
+	move.w	(sp)+,d0	
+	move.b	d0,(a0)
+	jmp	(a1)
+1:
+	move.w	(sp)+,(a0)+
+	sub.w	#1,d0
+	bhi	1b
+	jmp	(a1)
+!<ar:str.s                336>!
+.define	.str2
+.sect	.text
+
+! Store heap pointer
+
+.str2:
+! <: d0 (new hp)
+! erase(d0)
+! >: -
+	move.l	d0,.reghp
+	cmp.l	.limhp,d0	! newhp < limhp
+	blt	1f
+	add.l	#0x0400,d0	! round up to next 1k multiple
+	and.l	#~0x03FF,d0
+
+	cmp.l	sp,d0		! newhp > sp
+	bgt	2f
+	move.l	d0,.limhp	! Set new limhp
+
+1:
+	rts
+2:
+	move.w	#17,(sp)	! EHEAP
+	jmp	.fat
+!<ar:fef.s                221>!
+
+.define .fef4
+.sect	.text
+
+.fef4:
+! <: d0 (operand)
+! remove(d1)
+! erase(d0)
+! >: d0 (fraction)
+! >: d1 (exponent)
+	move.l	d0,d1
+	and.l	#0x7F,d1
+	sub.l	#0x40,d1	! exponent
+	and.b	#0x80,d0
+	or.b	#0x40,d0	! fraction
+	rts
+
+!<ar:fif.s                590>!
+
+.define .fif4
+.sect	.text
+
+.fif4:
+! <: d0 (operand 0)
+! <: d1 (operand 1)
+! remove(d2,d3,d4,d5)
+! erase(d0,d1)
+! >: d0 (fraction)
+! >: d1 (integer part)
+	jsr	.mlf4
+	move.l	d0,d1
+	move.l	d0,d2
+	and.l	#0x7F,d2
+	sub.l	#0x40,d2	! exponent
+	bgt	1f
+	move.l	#0,d1		! exp <= 0: int. part := 0
+	rts
+1:	cmp	#24,d2
+	blt	2f
+	move.l	#0,d0 		! exp >= 24: frac. part := 0
+	rts
+2:	move.l	d3,-(sp)
+	move.l	#0x80000000,d3	! build mask
+	sub.l	#1,d2
+	asr.l	d2,d3
+	or.l	#0xFF,d3
+	and.l	d3,d1		! compute integer part
+	jsr	.sbf4		! fraction -= integerpart
+	move.l	(sp)+,d3
+	rts			! note: d1 not changed by .sbf
+
+!<ar:adf.s               6569>!
+
+.define	.adf4
+.define	.sbf4
+.sect	.text
+
+!      title    'ffp add/subtract' (ffpadd/ffpsub)
+!**************************************
+! (c) copyright 1980 by motorola inc.
+!**************************************
+!
+!************************************************************
+!                  ffpadd/ffpsub
+!             fast floating point add/subtract
+!
+!  ffpadd/ffpsub - fast floating point add and subtract
+!
+!  input:
+!      ffpadd  d0=d0+d1
+!          d1 - floating point addend
+!          d0 - floating point adder
+!      ffpsub  d0=d0-d1
+!          d1 - floating point subtrahend
+!          d0 - floating point minuend
+!
+!  output:
+!          d0 - floating point result
+!
+!  condition codes:
+!          n - result is negative
+!          z - result is zero
+!          v - overflow has occured
+!          c - undefined
+!          x - undefined
+!
+!           registers d3 thru d5 are volatile
+!
+!  code size: 228 bytes       stack work area:  0 bytes
+!
+!  notes:
+!    1) addend/subtrahend unaltered (d1).
+!    2) underflow returns zero and is unflagged.
+!    3) overflow returns the highest value with the
+!       correct sign and the 'v' bit set in the ccr,
+!       after calling .trp with EFOVFL trap number
+!
+!  time: (8 mhz no wait states assumed)
+!
+!           composite average  20.625 microseconds
+!
+!  add:         arg1=0              7.75 microseconds
+!               arg2=0              5.25 microseconds
+!
+!          like signs  14.50 - 26.00  microseconds
+!                    average   18.00  microseconds
+!         unlike signs 20.13 - 54.38  microceconds
+!                    average   22.00  microseconds
+!
+!  subtract:    arg1=0              4.25 microseconds
+!               arg2=0              9.88 microseconds
+!
+!          like signs  15.75 - 27.25  microseconds
+!                    average   19.25  microseconds
+!         unlike signs 21.38 - 55.63  microseconds
+!                    average   23.25  microseconds
+!
+!************************************************************
+!
+.sbf4:
+! <: d0 (minuend)
+! <: d1 (subtrahend)
+! remove(d3,d4,d5)
+! erase(d0)
+! setfc(d0)
+! >: d0 (difference)
+! >: d1 (subtrahend, unchanged)
+	movem.l	d3-d5,-(sp)
+	move.b	d1,d4		!test arg1
+	beq	fpart2		!return arg2 if arg1 zero
+	eor.b	#0x80,d4	!invert copied sign of arg1
+	bmi	fpami1		!branch arg1 minus
+! + arg1
+	move.b	d0,d5		!copy and test arg2
+	bmi	fpams		!branch arg2 minus
+	bne	fpals		!branch positive not zero
+	bra	fpart1		!return arg1 since arg2 is zero
+!
+.adf4:
+! <: d0 (adder)
+! <: d1 (addend)
+! remove(d3,d4,d5)
+! erase(d0)
+! setfc(d0)
+! >: d0 (sum)
+! >: d1 (addend, unchanged)
+	movem.l	d3-d5,-(sp)
+	move.b	d1,d4		!test argument1
+	bmi	fpami1		!branch if arg1 minus
+	beq	fpart2		!return arg2 if zero
+!
+! + arg1
+	move.b	d0,d5		!test argument2
+	bmi	fpams		!branch if mixed signs
+	beq	fpart1		!zero so return argument1
+!
+! +arg1 +arg2
+! -arg1 -arg2
+fpals:	sub.b	d4,d5		!test exponent magnitudes
+	bmi	fpa2lt		!branch arg1 greater
+	move.b	d0,d4		!setup stronger s+exp in d4
+!
+! arg1exp <= arg2exp
+	cmp.b	#24,d5		!overbearing size
+	bcc	fpart2		!branch yes, return arg2
+	move.l	d1,d3		!copy arg1
+	clr.b	d3		!clean off sign+exponent
+	lsr.l	d5,d3		!shift to same magnitude
+	move.b	#0x80,d0	!force carry if lsb-1 on
+	add.l	d3,d0		!add arguments
+	bcs	fpa2gc		!branch if carry produced
+fparsr:	move.b	d4,d0		!restore sign/exponent
+	bra	9f			!return to caller
+!
+! add same sign overflow normalization
+fpa2gc:	roxr.l	#1,d0		!shift carry back into result
+	add.b	#1,d4		!add one to exponent
+	bvs	fpa2os		!branch overflow
+	bcc	fparsr		!branch if no exponent overflow
+fpa2os:	move	#-1,d0		!create all ones
+	sub.b	#1,d4		!back to highest exponent+sign
+	move.b	d4,d0		!replace in result
+	move.w	#4,-(sp)	!EFOVFL
+	jsr	.trp
+	tst.b	d0
+	or.b	#0x02,ccr	!show overflow occurred
+	bra	9f			!return to caller
+!
+! return argument1
+fpart1:	move.l	d1,d0		!move in as result
+	move.b	d4,d0		!move in prepared sign+exponent
+	bra	9f			!return to caller
+!
+! return argument2
+fpart2:	tst.b	d0		!test for returned value
+	bra	9f			!return to caller
+!
+! -arg1exp > -arg2exp
+! +arg1exp > +arg2exp
+fpa2lt:	cmp.b	#-24,d5		!? arguments within range
+	ble	fpart1		!nope, return larger
+	neg.b	d5		!change difference to positive
+	move.l	d1,d3		!setup larger value
+	clr.b	d0		!clean off sign+exponent
+	lsr.l	d5,d0		!shift to same magnitude
+	move.b	#0x80,d3	!force carry if lsb-1 on
+	add.l	d3,d0		!add arguments
+	bcs	fpa2gc		!branch if carry produced
+	move.b	d4,d0		!restore sign/exponent
+	bra	9f			!return to caller
+!
+! -arg1
+fpami1:	move.b	d0,d5		!test arg2's sign
+	bmi	fpals		!branch for like signs
+	beq	fpart1		!if zero return argument1
+!
+! -arg1 +arg2
+! +arg1 -arg2
+fpams:	move	#-128,d3	!create a carry mask (.80)
+	eor.b	d3,d5		!strip sign off arg2 s+exp copy
+	sub.b	d4,d5		!compare magnitudes
+	beq	fpaeq		!branch equal magnitudes
+	bmi	fpatlt		!branch if arg1 larger
+! arg1 <= arg2
+	cmp.b	#24,d5		!compare magnitude difference
+	bcc	fpart2		!branch arg2 much bigger
+	move.b	d0,d4		!arg2 s+exp dominates
+	move.b	d3,d0		!setup carry on arg2
+	move.l	d1,d3		!copy arg1
+fpamss:	clr.b	d3		!clear extraneous bits
+	lsr.l	d5,d3		!adjust for magnitude
+	sub.l	d3,d0		!subtract smaller from larger
+	bmi	fparsr		!return final result if no overflow
+!
+! mixed signs normalize
+fpanor:	move.b	d4,d5		!save correct sign
+fpanrm:	clr.b	d0		!clear subtract residue
+	sub.b	#1,d4		!make up for first shift
+	cmp.l	#0x00007fff,d0	!? small enough for swap
+	bhi	fpaxqn		!branch nope
+	swap	d0		!shift left 16 bits real fast
+	sub.b	#16,d4		!make up for 16 bit shift
+fpaxqn:	add.l	d0,d0		!shift up one bit
+	bmi	1f
+	sub.l	#1,d4
+	bcc	fpaxqn 		!decrement and branch if positive
+1:	eor.b	d4,d5		!? same sign
+	bmi	fpazro		!branch underflow to zero
+	move.b	d4,d0		!restore sign/exponent
+	beq	fpazro		!return zero if exponent underflowed
+	bra	9f			!return to caller
+!
+! exponent underflowed - return zero
+fpazro:	move.l	#0,d0		!create a true zero
+	bra	9f			!return to the caller
+!
+! arg1 > arg2
+fpatlt:	cmp.b	#-24,d5		!? arg1 >> arg2
+	ble	fpart1		!return it if so
+	neg.b	d5		!absolutize difference
+	move.l	d0,d3		!move arg2 as lower value
+	move.l	d1,d0		!setup arg1 as high
+	move.b	#0x80,d0	!setup rounding bit
+	bra	fpamss		!perform the addition
+!
+! equal magnitudes
+fpaeq:	move.b	d0,d5		!save arg1 sign
+	exg	d5,d4		!swap arg2 with arg1 s+exp
+	move.b	d1,d0		!insure same low byte
+	sub.l	d1,d0		!obtain difference
+	beq	fpazro		!return zero if identical
+	bpl	fpanor		!branch if arg2 bigger
+	neg.l	d0		!correct difference to positive
+	move.b	d5,d4		!use arg2's sign+exponent
+	bra	fpanrm		!and go normalize
+9:
+	movem.l	(sp)+,d3-d5
+	rts
+
+!<ar:dvf.s               5853>!
+
+.define	.dvf4
+.sect	.text
+
+!        title     'ffp divide (ffpdiv)'
+!****************************************
+!  (c) copyright 1980 by motorola inc.
+!****************************************
+!
+!*******************************************
+!           ffpdiv subroutine
+!
+! input:
+!        d1 - floating point divisor
+!        d0 - floating point dividend
+!
+! output:
+!        d0 - floating point quotient
+!
+! condition codes:
+!        n - set if result negative
+!        z - set if result zero
+!        v - set if result overflowed
+!        c - undefined
+!        x - undefined
+!
+! registers d3 thru d5 volatile
+!
+! code: 150 bytes     stack work: 0 bytes
+!
+! notes:
+!   1) divisor is unaltered (d1).
+!   2) underflows return zero without
+!      any indicators set.
+!   3) overflows return the highest value with the
+!      proper sign and the 'v' bit set in the ccr,
+!      after calling .trp with EFOVFL trap number
+!   4) if a divide by zero is attempted
+!      the divide by zero exception trap
+!      is forced by this code with the
+!      original arguments intact.  if the
+!      exception returns with the denom-
+!      inator altered the divide operation
+!      continues, otherwise an overflow
+!      is forced with the proper sign.
+!      the floating divide by zero can be
+!      distinguished from true zero divide
+!      by the fact that it is an immediate
+!      zero dividing into register d0.
+!
+! time: (8 mhz no wait states assumed)
+! dividend zero         5.250 microseconds
+! minimum time others  72.750 microseconds
+! maximum time others  85.000 microseconds
+! average others       76.687 microseconds
+!
+!*******************************************
+!
+! divide by zero exit
+fpddzr:	move.w	#7,-(sp)	!EFDIVZ
+	jsr	.trp
+!
+! if the exception returns with altered denominator - continue divide
+	tst.l	d1		!? exception alter the zero
+	bne	.dvf4		!branch if so to continue
+	or.l	#0xffffff7f,d0	!maximize with proper sign
+	or.b	#0x02,ccr	!set overflow bit
+	movem.l	(sp)+,d3-d5
+	rts			!return to caller
+! setup maximum number for divide overflow
+fpdovf:	or.l	#0xffffff7f,d0	!maximize with proper sign
+	move.w	#4,-(sp)	!EFOVFL
+	jsr	.trp
+	tst.b	d0		!set condition code for sign
+	or.b	#0x02,ccr	!set overflow bit
+fpdrtn:	movem.l	(sp)+,d3-d5
+	rts			!return to caller
+!
+! over or underflow detected
+fpdov2:	swap	d1		!restore arg1
+	swap	d0		!restore arg2 for sign
+pdovfs:	eor.b	d1,d0		!setup correct sign
+	bra	fpdovf		!and enter overflow handling
+fpdouf:	bmi	pdovfs		!branch if overflow
+fpdund:	move.l	#0,d0		!underflow to zero
+	movem.l	(sp)+,d3-d5
+	rts			!and return to caller
+!
+.dvf4:
+! <: d0 (dividend)
+! <: d1 (divisor)
+! remove(d3,d4,d5)
+! erase(d0)
+! setfc(d0)
+! >: d0 (quotient)
+! >: d1 (divisor, unchanged)
+	movem.l	d3-d5,-(sp)
+	! first subtract exponents
+	move.b	d1,d5		!copy arg1 (divisor)
+	beq	fpddzr		!branch if divide by zero
+	move.l	d0,d4		!copy arg2 (dividend)
+	beq	fpdrtn		!return zero if dividend zero
+	move	#-128,d3	!setup sign mask
+	add.w	d5,d5		!isolate arg1 sign from exponent
+	add.w	d4,d4		!isolate arg2 sign from exponent
+	eor.b	d3,d5		!adjust arg1 exponent to binary
+	eor.b	d3,d4		!adjust arg2 exponent to binary
+	sub.b	d5,d4		!subtract exponents
+	bvs	fpdouf		!branch if overflow/underflow
+	clr.b	d0		!clear arg2 s+exp
+	swap	d0		!prepare high 16 bit compare
+	swap	d1		!against arg1 and arg2
+	cmp.w	d1,d0		!? check if overflow will occur
+	bmi	fpdnov		!branch if not
+! adjust for fixed point divide overflow
+	add.b	#2,d4		!adjust exponent up one
+	bvs	fpdov2		!branch overflow here
+	ror.l	#1,d0		!shift down by power of two
+fpdnov:	swap	d0		!correct arg2
+	move.b	d3,d5		!move .80 into d5.b
+	eor.w	d5,d4		!create sign and absolutize exponent
+	lsr.w	#1,d4		!d4.b now has sign+exponent of result
+!
+! now divide just using 16 bits into 24
+	move.l	d0,d3		!copy arg1 for initial divide
+	divu	d1,d3		!obtain test quotient
+	move.w	d3,d5		!save test quotient
+!
+! now multiply 16-bit divide result times full 24 bit divisor and compare
+! with the dividend.  multiplying back out with the full 24-bits allows
+! us to see if the result was too large due to the 8 missing divisor bits
+! used in the hardware divide.  the result can only be too large by 1 unit.
+	mulu	d1,d3		!high divisor x quotient
+	sub.l	d3,d0		!d0==partial subtraction
+	swap	d0		!to low divisor
+	swap	d1		!rebuild arg1 to normal
+	move.w	d1,d3		!setup arg1 for product
+	clr.b	d3		!zero low byte
+	mulu	d5,d3		!find remaining product
+	sub.l	d3,d0		!now have full subtraction
+	bcc	fpdqok		!branch first 16 bits correct
+!
+! estimate too high, decrement quotient by one
+	move.l	d1,d3		!rebuild divisor
+	clr.b	d3		!reverse halves
+	add.l	d3,d0		!add another divisor
+	sub.w	#1,d5		!decrement quotient
+!
+! compute last 8 bits with another divide.  the exact remainder from the
+! multiply and compare above is divided again by a 16-bit only divisor.
+! however, this time we require only 9 bits of accuracy in the result
+! (8 to make 24 bits total and 1 extra bit for rounding purposes) and this
+! divide always returns a precision of at least 9 bits.
+fpdqok:	move.l	d1,d3		!copy arg1 again
+	swap	d3		!first 16 bits divisor in d3.w
+	clr.w	d0		!into first 16 bits of dividend
+	divu	d3,d0		!obtain final 16 bit result
+	swap	d5		!first 16 quotient to high half
+	bmi	fpdisn		!branch if normalized
+! rare occurrance - unnormalized
+! happends when mantissa arg1 < arg2 and they differ only in last 8 bits
+	move.w	d0,d5		!insert low word of quotient
+	add.l	d5,d5		!shift mantissa left one
+	sub.b	#1,d4		!adjust exponent down (cannot zero)
+	move.w	d5,d0		!cancel next instruction
+!
+! rebuild our final result and return
+fpdisn:	move.w	d0,d5		!append next 16 bits
+	add.l	#0x80,d5	!round to 24 bits (cannot overflow)
+	move.l	d5,d0		!return in d0
+	move.b	d4,d0		!finish result with sign+exponent
+	beq	fpdund		!underflow if zero exponent
+	movem.l	(sp)+,d3-d5
+	rts			!return result to caller
+!
+!
+
+!<ar:mlf.s               4785>!
+
+.define	.mlf4
+.sect	.text
+
+!         title     'ffp multiply (ffpmul) '
+!******************************************
+! (c)  copyright 1980 by motorola inc.
+!******************************************
+!
+!*******************************************
+!          ffpmul  subroutine
+!
+! input:
+!          d1 - floating point multiplier
+!          d0 - floating point multiplican
+!
+! output:
+!          d0 - floating point result
+!
+!
+! condition codes:
+!          n - set if result negative
+!          z - set if result is zero
+!          v - set if overflow occurred
+!          c - undefined
+!          x - undefined
+!
+! registers d3 thru d5 are volatile
+!
+! size: 122 bytes    stack work: 0 bytes
+!
+! notes:
+!   1) multipier unaltered (d1).
+!   2) underflows return zero with no
+!      indicator set.
+!   3) overflows will return the maximum value with the
+!      proper sign and the 'v' bit set in the ccr.
+!      after calling .trp with EFOVFL trap number
+!   4) this version of the multiply has a
+!      slight error due to truncation
+!      of .00390625 in the least signific-
+!      ant bit.  this amounts to an average*
+!      of 1 incorrect least  significant
+!      bit result for every 512 multiplies.*
+!
+!  times: (8mhz no wait states assumed)
+! arg1 zero            5.750 microseconds
+! arg2 zero            3.750 microseconds
+! minimum time others 38.000 microseconds
+! maximum time others 51.750 microseconds
+! average others      44.125 microseconds
+!
+!*******************************************
+!
+.mlf4:
+! <: d0 (multiplicand)
+! <: d1 (multiplier)
+! remove(d3,d4,d5)
+! erase(d0)
+! setfc(d0)
+! >: d0 (product)
+! >: d1 (multiplier, unchanged)
+
+	fpone	= 0x80000041
+
+	movem.l	d3-d5,-(sp)
+	move.b	d0,d5		!prepare sign/exponent work        4
+	beq	ffmrtn		!return if result already zero     8/10
+	move.b	d1,d4		!copy arg1 sign/exponent           4
+	beq	ffmrt0		!return zero if arg1==0           8/10
+	cmp.l	#fpone,d1	!compare to floating one
+	bne	1f		!no one: continue
+	bra	9f			!just return d0
+1:
+	add.w	d5,d5		!shift left by one                4
+	add.w	d4,d4		!shift left by one                4
+	move	#-128,d3	!prepare exponent modifier (.80)  4
+	eor.b	d3,d4		!adjust arg1 exponent to binary    4
+	eor.b	d3,d5		!adjust arg2 exponent to binary    4
+	add.b	d4,d5		!add exponents                    4
+	bvs	ffmouf		!branch if overflow/underflow      8/10
+	move.b	d3,d4		!overlay .80 constant into d4      4
+	eor.w	d4,d5		!d5 now has sign and exponent      4
+	ror.w	#1,d5		!move to low 8 bits               8
+	clr.b	d0		!clear s+exp out of arg2           4
+	move.l	d0,d3		!prepare arg2 for multiply         4
+	swap	d3		!use top two significant bytes     4
+	move.l	d1,d4		!copy arg1                        4
+	clr.b	d4		!clear low byte (s+exp)           4
+	mulu	d4,d3		!a3 x b1b2                        38-54 (46)
+	swap	d4		!to arg1 high two bytes           4
+	mulu	d0,d4		!b3 x a1a2                        38-54 (46)
+	add.l	d3,d4		!add partial products r3r4r5       8
+	clr.w	d4		!clear low end runoff             4
+	addx.b	d4,d4		!shift in carry if any            4
+	swap	d4		!put carry into high word          4
+	swap	d0		!now top of arg2                  4
+	swap	d1		!and top of arg1                  4
+	mulu	d1,d0		!a1a2 x b1b2                      40-70 (54)
+	swap	d1		!restore arg1                     4
+	add.l	d4,d0		!add partial products             8
+	bpl	ffmnor		!branch if must normalize          8/10
+ffmcon:	add.l	#0x80,d0	!round up (cannot overflow)        16
+	move.b	d5,d0		!insert sign and exponent          4
+	beq	ffmrt0		!return zero if zero exponent      8/10
+ffmrtn:	bra	9f			!return to caller                 16
+!
+! must normalize result
+ffmnor:	sub.b	#1,d5		!bump exponent down by one         4
+	bvs	ffmrt0		!return zero if underflow          8/10
+	bcs	ffmrt0		!return zero if sign inverted      8/10
+	move	#0x40,d4	!rounding factor                  4
+	add.l	d4,d0		!add in rounding factor           8
+	add.l	d0,d0		!shift to normalize               8
+	bcc	ffmcln		!return normalized number          8/10
+	roxr.l	#1,d0		!rounding forced carry in top bit 10
+	add.b	#1,d5		!undo normalize attempt           4
+ffmcln:	move.b	d5,d0		!insert sign and exponent          4
+	beq	ffmrt0		!return zero if exponent zero      8/10
+	bra	9f			!return to caller                 16
+!
+! arg1 zero
+ffmrt0:	move.l	#0,d0		!return zero                      4
+	bra	9f			!return to caller                 16
+!
+! overflow or underflow exponent
+ffmouf:	bpl	ffmrt0		!branch if underflow to give zero 8/10
+	eor.b	d1,d0		!calculate proper sign            4
+	or.l	#0xffffff7f,d0	!force highest value possible      16
+	move.w	#4,-(sp)	!EFOVFL
+	jsr	.trp
+	tst.b	d0		!set sign in return code
+	or.b	#0x02,ccr	!set overflow bit
+9:	movem.l	(sp)+,d3-d5
+	rts			!return to caller                 16
+!
+
+!<ar:cfi.s               3134>!
+
+.define	.cfi, .cfi44
+.sect	.text
+
+!       title      'ffp float to integer ' (ffpfpi)
+!*************************************
+! (c) copyright 1980 by motorla inc.
+!*************************************
+!
+!**********************************************************
+!            fast floating point to integer
+!
+!      input:  d0 = fast floating point number
+!      output: d0 = fixed point integer (2's complement)
+!
+!  condition codes:
+!             n - set if result is negative
+!             z - set if result is zero
+!             v - set if overflow occurred
+!             c - undefined
+!             x - undefined
+!
+!  register d1 is destroyed
+!
+!  integers of over 24 bit precision will be imprecise
+!
+!  note: maximum size integer returned if overflow
+!
+!   code size: 78 bytes        stack work area: 0 bytes
+!
+!      timings:  (8 mhz no wait states assumed)
+!           composite average 15.00 microseconds
+!            arg = 0   4.75 microseconds
+!            arg # 0   10.50 - 18.25 microseconds
+!
+!**********************************************************
+!
+.cfi:
+! <: -
+! remove(d0,d1,ALL)
+! setcc(d0)
+! >: d0
+	move.l	(sp)+,d1	! return address
+	move.w	(sp)+,d0	! get integer size
+	sub.w	#2,d0		! integer size = 2?
+	beq	2f
+	sub.w	#2,d0		! integer size = 4?
+	bne	badsiz
+2:	sub.w	#4,(sp)+	! get float size
+	bne	badsiz
+	move.l	(sp)+,d0
+1:	move.l	d1,-(sp)
+.cfi44:
+! <: d0
+! remove(d1)
+! erase(d0)
+! setcc(d0)
+! >: d0
+	move.b	d0,d1		!save sign/exponent                4
+	bmi	fpimi		!branch if minus value             8/10
+	beq	fpirtn		!return if zero                    8/10
+	clr.b	d0		!clear for shift                   4
+	sub.b	#65,d1		!exponent-1 to binary              8
+	bmi	fpirt0		!return zero for fraction          8/10
+	sub.b	#31,d1		!? overflow                        8
+	bpl	fpiovp		!branch if too large               8/10
+	neg.b	d1		!adjust for shift                  4
+	lsr.l	d1,d0		!finalize integer                  8-70
+fpirtn:	rts			!return to caller                  16
+!
+! positive overflow
+fpiovp:	move	#-1,d0		!load all ones
+	lsr.b	#1,d0		!put zero in as sign
+fpiovl:
+	move.w	#4,-(sp)	!EFOVFL
+	jsr	.trp
+	tst.b	d0
+	or.b	#0x02,ccr	!set overflow bit on
+	rts			!return to caller
+!
+! fraction only returns zero
+fpirt0:	move.l	#0,d0		!return zero
+	rts			!back to caller
+!
+! input is a minus integer
+fpimi:	clr.b	d0		!clear for clean shift                 4
+	sub.b	#0x80+65,d1	!exponent-1 to binary and strip sign   8
+	bmi	fpirt0		!return zero for fraction              8/10
+	sub.b	#31,d1		!? overflow                            8
+	bpl	fpichm		!branch possible minus overflow        8/10
+	neg.b	d1		!adjust for shift count                4
+	lsr.l	d1,d0		!shift to proper magnitude             8-70
+	neg.l	d0		!to minus now                          6
+	rts			!return to caller                      16
+!
+! check for maximum minus number or minus overflow
+fpichm:	bne	fpiovm		!branch minus overflow
+	neg.l	d0		!attempt convert to negative
+	tst.l	d0		!clear overflow bit
+	bmi	fpirtn		!return if maximum negative integer
+fpiovm:	move.l	#0,d0		!clear d0
+	bset	#7,d0		!set high bit on for maximum negative
+	bra	fpiovl
+!
+
+!<ar:cif.s               2376>!
+
+.define	.cif, .cif44
+.sect	.text
+
+!     title    'ffpt integer to float' (ffpifp)
+!***********************************
+! (c) copyright 1980 motorla inc.
+!***********************************
+!
+!**********************************************************
+!               integer to floating point
+!
+!      input: d0 = fixed point integer (2's complement)
+!      output: d0 = fast floating point equivalent
+!
+!      condition codes:
+!                n - set if result is negative
+!                z - set if result is zero
+!                v - cleared
+!                c - undefined
+!                x - undefined
+!
+!      d1 is destroyed
+!
+!      integers of greater than 24 bits will be rounded
+!      and imprecise.
+!
+!      code size: 56 bytes      stack work area: 0 bytes
+!
+!      timings: (8mhz no wait states assumed)
+!         composite averate 31.75 microseconds
+!            arg = 0   4.25          microseconds
+!            arg > 0   13.75 - 47.50 microseconds
+!            arg < 0   15.50 - 50.25 microseconds
+!
+!**********************************************************
+!
+.cif:
+! <: -
+! remove(d0,d1,ALL)
+! setfc(d0)
+! >: d0
+	move.l	(sp)+,d1	! return address
+	sub.w	#4,(sp)+	! floatsize = 4?
+	bne	badsiz
+	move.w	(sp)+,d0	! get source size
+	sub.w	#2,d0		! source size is 2?
+	bne	4f
+	move.w	(sp)+,d0
+	ext.l	d0		! create long integer
+	bra	1f
+4:	sub.w	#2,d0		! source size is 4?
+	bne	badsiz
+	move.l	(sp)+,d0
+1:	move.l	d1,-(sp)
+.cif44:
+! <: d0
+! remove(d1)
+! erase(d0)
+! setfc(d0)
+! >: d0
+	move.l	#64+31,d1	!setup high end exponent
+	tst.l	d0		!? integer a zero
+	beq	itortn		!return same result if so
+	bpl	itopls		!branch if positive integer
+	move	#-32,d1		!setup negative high exponent -#80+64+32
+	neg.l	d0		!find positive value
+	bvs	itorti		!branch maximum negative number
+	sub.b	#1,d1		!adjust for extra zero bit
+itopls:	cmp.l	#0x00007fff,d0	!? possible 17 bits zero
+	bhi	itolp		!branch if not
+	swap	d0		!quick shift by swap
+	sub.b	#16,d1		!deduct 16 shifts from exponent
+itolp:	add.l	d0,d0		!shift mantissa up
+	bmi	1f
+	sub.l	#1,d1
+	bcc	itolp 		!loop until normalized
+1:	tst.b	d0		!? test for round up
+	bpl	itorti		!branch no rounding needed
+	add.l	#0x100,d0	!round up
+	bcc	itorti		!branch no overflow
+	roxr.l	#1,d0		!adjust down one bit
+	add.b	#1,d1		!reflect right shift in exponent bias
+itorti:	move.b	d1,d0		!insert sign/exponent
+itortn:	rts			!return to caller
+
+!<ar:cmf.s                691>!
+
+.define	.cmf4
+.sect	.text
+
+.cmf4:
+! <: d0 (s: second on stack)
+! <: d1 (t: top of stack)
+! erase(d0)
+! setcc(d0)
+! >: d0 (r: result (-1, 0 or 1))
+	tst.b	d1		!? t negative
+	bpl	0f		!no t is positive
+	tst.b	d0		!? s negative
+	bpl	0f		!no, one is positive
+! if both negative then compare must be done backwards
+	cmp.b	d0,d1		!compare sign and exponent only first
+	bne	2f		!return if that is sufficient
+	cmp.l	d0,d1		!compare reverse order if both negative
+	bne	2f
+	bra	1f
+0:	cmp.b	d1,d0		!compare sign and exponent only first
+	bne	2f		!return if that is sufficient
+	cmp.l	d1,d0		!no, compare full longwords then
+	bne	2f
+1:	move.l	#0,d0
+	rts
+2:	blt	3f
+	move.l	#1,d0
+	rts
+3:	move.l	#-1,d0
+	rts
+
+!<ar:fltused.s            365>!
+.define	__fltused
+.sect	.data
+! A reference to this variable is generated if a module contains
+! floating point operations. This might be used to select between
+! a large floating-point-based and a small integer-only based version
+! of printf() in the C library. Tricky!!!
+! Provide here a dummy version for if __fltused is not defined by now.
+__fltused:
+	.data4	0
+!<ar:trp.s               1423>!
+.define	.fltrp,.trp, .fat, badsiz
+.sect	.text
+
+.fltrp:
+	move.w	(sp),-(sp)	! save return address
+	move.w	4(sp),2(sp)	! save return address
+	move.w	d0,4(sp)	! stack trap number
+.trp:
+	movem.l	d0-d7/a0-a6,-(sp)
+	move.w	64(sp),d0	! trap number
+	cmp.w	#16,d0
+	bcc	1f		! branch if trap number >= 16
+	move.w	.trpim,d1	! interrupt mask
+	btst	d0,d1		! ignore if masked (bit on)
+	bne	2f
+1:
+	move.l	.trppc,a0	! PC of trap handler
+	move.l	a0,d1		! test for 0
+	beq	.err
+	move.w	d0,-(sp)	! trap number
+	clr.l	.trppc		! avoid recursion
+	jsr	(a0)
+	clr.w	(sp)+		! adjust stack pointer
+2:
+	movem.l	(sp)+,d0-d7/a0-a6
+	move.w	2(sp),4(sp)	! remove parameter trap number
+	move.w	(sp)+,(sp)	! remove parameter trap number
+	rts
+
+badsiz:	
+	move.w	#18,-(sp)	! EILLINS
+.fat:
+	move.w	(sp),-(sp)	! copy trap number
+	jsr	.trp
+	move.w	(sp)+,d0
+.err:
+	move.w	d0,-(sp)	! save trap number
+	move.l	numb,-(sp)	! 4-char string
+	ext.l	d0
+	divu	#10,d0
+	swap	d0
+	add.b	d0,2(sp)
+	clr.w	d0
+	swap	d0
+	beq	2f
+	divu	#10,d0
+	beq	1f
+	add.b	#'0',d0
+	move.b	d0,(sp)
+1:
+	swap	d0
+	add.b	#'0',d0
+	move.b	d0,1(sp)
+2:
+	move.l	#17,-(sp)
+	move.l	#mesg,-(sp)
+	jsr	diag		! write(2, "unrecovered trap ", 17)
+	add.l	#8,sp		! pop arguments
+	move.l	#4,-(sp)
+	pea	4(sp)
+	jsr	diag		! write(2, "  ?\n", 4)
+	add.l	#12,sp		! pop arguments and string copy
+	move.w	(sp)+,d0	! exit status = trap number
+	jmp	_e_x_i_t
+
+	.sect	.data
+numb:	.ascii	"  0\n"
+mesg:	.ascii	"unrecovered trap "
+	.align
+!<ar:diag.s                56>!
+.define	diag
+.sect	.text
+
+diag:
+
+	move.l	8(sp),d0
+
+	rts
+!<ar:tailcc.s             209>!
+.define	_etext, _edata, _end
+! tricky specials for C
+! requires modules tailcc.s and tailem.s in exactly this order
+	.sect	.text
+	.align
+_etext	= .
+	.sect	.data
+	.align
+_edata	= .
+	.sect	.bss
+	.align
+_end	= .
+!<ar:tailem.s             118>!
+.define	etext, edata, ebss
+	.sect	.text
+	.align
+etext	= .
+	.sect	.data
+	.align
+edata	= .
+	.sect	.bss
+	.align
+ebss	= .

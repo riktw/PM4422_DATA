@@ -1,0 +1,4 @@
+c/c3/f394c.c:				if (e9be0[a5->i0004[d7]]!=e9be0[e9bc8[d7]])
+c/c3/f394c.c:					if ((a5->i0004[d6]==a5->i0004[d7])!=(e9bc8[d7]==e9bc8[d6]))
+c/c3/f394c.c:			a5->i0004[d7]=e9bc8[d7];
+c/c3/f394c.c:			e9bc8[arg]=a4->i0004[d7];

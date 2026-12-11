@@ -1,0 +1,3 @@
+s/s5/s5b42:5B50	CLR.L	A0D0
+s/s5/s5b5a:5C1C	TST.L	A0D0
+s/s5/s5b5a:5C3A	ADDQ.L	#1,A0D0

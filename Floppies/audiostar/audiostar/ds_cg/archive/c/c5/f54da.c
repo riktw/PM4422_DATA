@@ -1,0 +1,4 @@
+textsegm()
+{
+	switchsegm(0);
+}

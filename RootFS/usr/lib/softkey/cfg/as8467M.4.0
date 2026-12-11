@@ -1,0 +1,5 @@
+-	@(#)as8467M.4.0	1.3
+a s X \
+	8086 "" \
+	"invoke the assembler for the 8086 (PM8467M)" \
+	c s 8086 , j s ack_as

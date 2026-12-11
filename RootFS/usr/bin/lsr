@@ -1,0 +1,9 @@
+case $1 in -* ) parm=$1
+		shift
+		;;
+esac
+case $# in 0 )	find . -type d -exec lsr_sub {} $parm ';'
+		;;
+	   * )	find $* -type d -exec lsr_sub {} $parm ';'
+		;;
+esac

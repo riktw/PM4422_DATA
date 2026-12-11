@@ -1,0 +1,6 @@
+The 'c' command changes text by deleting the current line (or the range
+of lines given as addresses) and replacing it with input text.  The text
+is whatever lines follow the 'c' command, ended by a line consisting
+solely of a '.'.
+
+For help on advanced features of 'c', try typing "h cc".

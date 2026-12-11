@@ -1,0 +1,10 @@
+c/c0/f007c.c:			addcost+=f8e22(&eab14,arg2,arg3);
+c/c0/f007c.c:				addcost+=f8e22(a4,arg2,arg3);
+c/c0/f007c.c:				addcost+=f8e22(a4,arg2,arg3);
+c/c0/f007c.c:					addcost+=f8e22(a4,arg2,arg3);
+c/c0/f007c.c:						addcost+=f8e22(&stack[stackheight-1],arg2,arg3);
+c/c0/f007c.c:						addcost+=f8e22(&stack[0],arg2,arg3);
+c/c0/f007c.c:				addcost+=f8e22(a4,arg2,arg3);
+c/c0/f007c.c:		addcost+=f8e22(a4,arg2,arg3);
+c/c0/f007c.c:					addcost+=f8e22(stack,arg2,arg3);
+c/c3/f3d96.c:		lffd0=f8e22(&stack[stackheight-1],lookahead,1);

@@ -1,0 +1,6 @@
+The address given to the 'a' command may be 0, indicating that the text
+is to go at the beginning of the buffer.
+
+A single line of text may be given to the 'a' command on the same line as
+the command, separated from the 'a' by a single space or tab.  A tab is
+considered part of the text;  a space is not.

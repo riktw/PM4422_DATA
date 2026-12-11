@@ -1,0 +1,5 @@
+c/c0/f007c.c: * codegen() (cgenflg),f71e2() (arg1) en costfunc() (arg1) gebruikt.
+c/c0/f007c.c:		addcost+=costfunc(costnode1,costnode2);
+c/c6/f6bc8.c:            cost+=costfunc(a5->costnode1,a5->costnode2);
+c/c8/f8b44.c:costfunc(arg1,arg2)
+c/c8/f8e22.c:			cost+=costfunc(a4->i0010,a4->i0014);

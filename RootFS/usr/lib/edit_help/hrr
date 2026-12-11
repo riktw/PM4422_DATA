@@ -1,0 +1,5 @@
+If no filename is given to 'r', the current filename, if any, is used.
+
+If the name given to 'r' begins with '!', the rest of the name is taken
+as a Unix command;  it is executed and the output from the command is
+taken as the input text.

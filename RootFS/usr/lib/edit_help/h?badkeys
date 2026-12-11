@@ -1,0 +1,6 @@
+This message indicates that you have invoked "edit" with your
+EDITKEYS shell variable set to something invalid.
+You may not set one of your editor control key sequences such that
+the first character of the sequence is printable, a tab, or a return
+character.  Check the documentation to make sure you understand how
+to set this variable.

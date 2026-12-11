@@ -1,0 +1,33 @@
+1   Entering codegen
+1   NEXTEM
+1   pseudo
+1   NEXTEM
+1   pseudo
+.extern _c1   NEXTEM
+1   pseudo
+1   NEXTEM
+1   pseudo
+.sect	.bss
+_c:.space	41   NEXTEM
+1   pseudo
+.extern _main1   NEXTEM
+1   pseudo
+.sect	.text
+_main: 1   NEXTEM
+1   pseudo
+link	a6,#-0
+1   NEXTEM
+1   pseudo
+1   NEXTEM
+Matched: lae
+1   TOKREPLACE
+1   NEXTEM
+Matched: loi
+distance of pos 0 is 9
+distance of pos 1 is 9
+distance of pos 2 is 9
+distance of pos 3 is 9
+2       Entering codegen
+2       MATCH
+3           Entering codegen
+3           ROUT

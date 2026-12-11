@@ -1,0 +1,5 @@
+-	@(#)as8466M.1.0	1.2
+a s X \
+	asm6800 "" \
+	"invoke the assembler for the 680X family (PM8466M)" \
+	c s asm6800 , j s asm

@@ -1,0 +1,7 @@
+The 'o' command sets various options.  Which option is being set is
+indicated by a letter immediately following the 'o'.
+
+For help on the "dualcase" option, try typing "h od".
+For help on the "noisy" option, try typing "h on".
+For help on the "terminal" option, try typing "h ot".
+For help on the "RT-11" option, try typing "h or".

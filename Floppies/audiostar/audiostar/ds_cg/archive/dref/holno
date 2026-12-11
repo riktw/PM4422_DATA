@@ -1,0 +1,3 @@
+c/c3/f3d96.c:			e0f3c++;
+c/c3/f3d96.c:			sprintf(labstr,"hol%d",e0f3c);
+c/c5/f5686.c:	sprintf(e9c44,"%ld+hol%d",arg,e0f3c);

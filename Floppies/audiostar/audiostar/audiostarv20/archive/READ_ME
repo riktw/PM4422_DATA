@@ -1,0 +1,34 @@
+Debuggen na wijzigen software:
+------------------------------
+Vertalen met:
+pmake -f pmkaustr
+Programma wordt vertaald op RAM-adressen. Vereist 32k*8 RAMS.
+
+Debugsessie starten met:
+deb/austdeb austr
+(Audiostar, GSI50 en Madsen verschillen alleen in sommige text strings, zodat
+aparte debugging GSI50 en Madsen onnodig is)
+
+Maken van proms
+---------------
+Audiostar:
+pmake -f pmkaustp
+
+GSI50:
+pmake -f pmkgsip
+
+Madsen
+pmake -f pmkmadp
+
+Resultaat:
+-files austp.mem.l, austp.mem.h respectiefelijk gsip.mem.l, gsip.mem.h en
+madp.mem.h, madp.mem.l in directory out. Deze files kunnen met Sunshine
+programmer op IBM-PC in 27256 eproms gezet worden.
+Eprom met x.x.l is M27, met x.x.h is M25.
+-files austp:m resp. gsip:m in directories deb/austp resp. deb/gsip en
+deb/madp voor debugging (vereist programma in prom in apparaat aanwezig)
+
+Overzetten van een file naar een IBM-floppy:
+(b.v.)
+mswf austmeml<out/austp.mem.l
+(mswf gebruikt altijd de root-directory van de floppy)

@@ -1,0 +1,17 @@
+c/c0/f007c.c:		result=f2786(&nodes[d3]);
+c/c0/f007c.c:		result=f2786(&nodes[d3]);
+c/c0/f007c.c:			result=f2786(&nodes[d3]);
+c/c2/f2786.c:        leaf1=f2786(&nodes[node->ex_lnode]);
+c/c2/f2786.c:        leaf2=f2786(&nodes[node->ex_rnode]);
+c/c2/f2786.c:                return(f2786(&nodes[node->ex_rnode]));
+c/c2/f2786.c:                return(f2786(&nodes[node->ex_rnode]));
+c/c2/f2786.c:                return(f2786(&nodes[tokens[node->ex_lnode].i0004]));
+c/c2/f2786.c:            return(f2786(&nodes[tokens[node->ex_lnode].i0008]));
+c/c6/f643c.c:	lfff8=f2786(&nodes[arg]);
+c/c6/f6f7c.c:		lfff0=f2786(&nodes[d7]);
+c/c8/f8218.c:	lfff0=f2786(&nodes[arg3]);
+c/c8/f831e.c:		result=f2786(&nodes[inp->in_info[0]]);
+c/c8/f831e.c:				result=f2786(&nodes[inp->in_info[d7+1]]);
+c/c8/f85ea.c:			result=f2786(&nodes[inp->in_info[d7+1]]);
+c/c8/f8b44.c:	result1=f2786(&nodes[arg1]);
+c/c8/f8b44.c:	result2=f2786(&nodes[arg2]);

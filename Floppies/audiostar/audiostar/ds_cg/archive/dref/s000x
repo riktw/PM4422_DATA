@@ -1,0 +1,27 @@
+f2786:	d5=e0780[node->s0004];
+f2786:	lfff8=f2786(&nodes[node->s0000]);
+f2786:	switch(node->s0004)
+f2786:	if (node->s0000!=0)
+f2786:	tp= &stack[stackheight-node->s0000];
+f2786:	return(eac00[node->s0000-1]);
+f2786:	lffe8.e_att.ai=(node->ex_rnode<<16)|(node->s0000&0xffff);
+f2786:	lffe8.e_att.ar=node->s0000;
+f2786:	lffe8.e_att.ar=allocregs[node->s0000-1];
+f2786:	lfff0=eac00[node->s0000];
+f2786:	lfff8=eac00[node->s0000];
+f2786:	lffe8.e_att.ai=ead68[node->s0000].t_att[2].ai & 0xffff;
+f2786:	lffe8.e_att.ai=ead68[node->s0000].t_att[2].ai << 16;
+f2786:	return(f2786(&nodes[tokens[node->s0000].i0004]));
+f2786:	return(f2786(&nodes[tokens[node->s0000].i0008]));
+f2786:	lffe8.e_att.as=e58d8[node->s0000];
+f2786:	tp= &stack[stackheight-node->s0000];
+f6780:	a5->s0008= ++e1c8c;
+f6780:	return(a5->s0008);
+f6804:	if (a5->s0008!=e1ca4)
+f6804:	e1ca4=a5->s0008;
+f6804:	f51e6(a5->s0008);
+f6880:	a5->s0008=arg2;
+f68e6:	if (a5->s0008==arg)
+f8218:	if ((arg2->s0004[d7>>4]  &  (1 << (d7&0xf)))==0
+f8218:	    || ((arg2->s0004[0]&1)==0 && f73de(arg1->t_att[0].ar)>1))
+f8218:	if ((arg2->s0004[d7>>4]  &  (1 << (d7&0xf)))==0)

@@ -1,0 +1,5 @@
+c/c3/f3d96.c:				ea050=emnum;
+c/c3/f3d96.c:				switch(ea050)
+c/c3/f3d96.c:					"Warning: unknown symbol class number %d; mes 32 ignored\n",ea050);
+c/c5/f5002.c:	fprintf(ostream,".symb\t'%s',%ld,%d",e9c44,ea058,ea050);
+c/c5/f5078.c:	fprintf(ostream,".symb\t'%s',%s,%d",arg,e9d44,ea050);

@@ -1,0 +1,5 @@
+-	@(#)cm8395M.1.0	1.2
+a s X \
+	c "on host" \
+	"invoke the C compiler for the host system (PM8395M)" \
+	c s cc , j s c_host

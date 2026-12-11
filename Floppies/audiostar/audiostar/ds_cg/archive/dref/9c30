@@ -1,0 +1,7 @@
+c/c3/f3b26.c:				e9c30=d7;
+c/c3/f3b26.c:				e9c30=d7;
+c/c3/f3d96.c:	switch(e9c30)
+c/c3/f3d96.c:		f4ee4(e9c30);
+c/c3/f3d96.c:		f4ee4(e9c30);
+c/c3/f3d96.c:		error("Unknown opcode %d",e9c30);
+c/c3/f3d96.c:			error("No tabel entry for %d",e9c30);

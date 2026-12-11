@@ -1,0 +1,3 @@
+This error message indicates that you attempted to use 'z' under conditions
+such that the editor does not know what kind of terminal you have.  Use 'o'
+to give it the necessary information, and try again.

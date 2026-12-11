@@ -1,0 +1,4 @@
+c/c6/f6bc8.c:    for (a5=moves; a5<moves+NMOVES; a5++)
+c/c6/f6bc8.c:    if (a5>=moves+NMOVES)
+c/c6/f6bc8.c:        assert("mp<moves+NMOVES");
+c/c7/f7cec.c: * Removes unused strings from the table and frees the memory

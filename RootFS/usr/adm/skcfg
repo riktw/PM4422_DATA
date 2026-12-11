@@ -1,0 +1,191 @@
+: '@(#)skcfg	1.7'
+CFG=/etc/CONFIG
+MNT=/mnt
+SFT=/usr/lib/softkey
+TMP=$SFT/cfg
+MOUNT=/etc/mount
+UMOUNT=/etc/umount
+
+NAMES="ed cm as db"
+: 'pats for "expr" to get the release and version number out of a string "r.v"'
+R='\([0-9]*\)\.[0-9]*'
+V='[0-9]*\.\([0-9]*\)'
+
+test -d $TMP || mkdir $TMP || exit
+cd $TMP || exit
+
+while :
+do
+	echo 'Insert MAIN SOFTKEY SYSTEM floppy in drive 0'
+	echo -n 'Type <go> if ready '
+	read x
+	case $x in
+	go)
+		break;;
+	esac
+done
+
+$MOUNT /dev/dsk0.48 /mnt -r
+
+cp $MNT/$SFT/skdef $SFT || exit
+cp $MNT/$TMP/mapfile . || exit
+cp $MNT/$TMP/mapdb .
+
+for NAME in $NAMES
+do
+	cp $MNT/$TMP/head$NAME .
+	rm -f $NAME[0-9][0-9][0-9][0-9]M*
+done
+
+>cfga
+>cfgb
+
+for PM in `
+	sed -n '/^PM[0-9]*M [0-9.]* / {
+		s/^PM//
+		s/ .*//
+		p
+	}' $CFG |
+	sort -u
+`
+do
+	INST=`sed -n '
+		/^PM'"$PM"' [0-9.]* /h
+		$ {
+			g
+			s/^[^ ]* //
+			s/ .*//
+			p
+		}
+	' $CFG`
+
+	for NAME in $NAMES
+	do
+		for REL in `sed -n '/^'"$NAME"'	'"$PM"'	/ {
+			s/^[^	]*	//
+			s/^[^	]*	//
+			s/	.*//
+			p
+		}' mapfile`
+		do
+			expr \
+				"$INST" : $R  \> $REL : $R \| \
+				"$INST" : $R   = $REL : $R \& \
+				"$INST" : $V \>= $REL : $V    \
+			>/dev/null &&
+			{
+				echo "$NAME$PM.$REL" >>cfga
+				case $NAME in
+				db)
+					sed -n '/^'"$PM"'	/s/^.*	//p' \
+						mapdb >>cfgb
+					;;
+				esac
+				break
+			}
+		done
+	done
+done
+
+for f in `ls $MNT/$TMP | fgrep -f cfga`
+do
+	cp $MNT/$TMP/$f .
+done
+
+$UMOUNT /dev/dsk0.48
+
+echo "Take the floppy out of drive 0"
+
+echo "
+-----------------------------------------------------------------------
+The script is going to load the SOFTKEY SUPPORT floppies for the
+debuggers now.
+
+You will not be asked to insert specific floppies.
+Instead, it is left to your wishes, which SOFTKEY SUPPORT floppies
+you want to load.  This is possible because the SOFTKEY SUPPORT for
+each debugger is on a separate floppy.
+
+As a rule, you will have to load only those SOFTKEY SUPPORT floppies
+that you have not installed previously, and for which you have the
+accompanying debug processor installed on your system.
+Also if you have received a new release of a SOFTKEY SUPPORT floppy
+you can load it now.
+-----------------------------------------------------------------------
+"
+
+while :
+do
+	while :
+	do
+		echo 'Do yo have (more) SOFTKEY SUPPORT floppies to load?'
+		echo -n 'Type <yes> or <no> '
+		read x
+		case $x in
+		yes)
+			break;;
+		no)
+			break 2;;
+		esac
+	done
+
+	while :
+	do
+		echo 'Insert next SOFTKEY SUPPORT floppy in drive 0'
+		echo -n 'Type <go> if ready '
+		read x
+		case $x in
+		go)
+			break;;
+		esac
+	done
+
+	$MOUNT /dev/dsk0.48 /mnt -r
+
+	for f in `ls $MNT/$SFT | fgrep -f cfgb`
+	do
+		cp $MNT/$SFT/$f $SFT
+		sk -t $SFT/$f
+	done
+
+	$UMOUNT /dev/dsk0.48
+
+	echo "Take the floppy out of drive 0"
+done
+
+for NAME in $NAMES
+do
+	cat head$NAME
+	CNT=1
+	grep "^$NAME" mapfile ^
+	while read X PMNR REL X
+	do
+		FILE=$NAME$PMNR.$REL
+		test -r $FILE &&
+		{
+ 			echo "1d" >cfgsed
+			for LINE in `sed -n '/^a s X/=' $FILE`
+			do
+ 				echo "$LINE s/X/$CNT/" >> cfgsed
+				CNT=`expr $CNT + 1`
+ 			done
+			sed -f cfgsed $FILE
+
+		}
+	done
+done > cfg
+
+echo q >> cfg
+
+cat cfg >> $SFT/skdef
+
+cd $SFT
+rm -rf $TMP
+
+for f in intro link skdef
+do
+	case `sed -n '$p' $SFT/$f` in
+	q)
+		sk -t $SFT/$f ;;
+	esac
+done

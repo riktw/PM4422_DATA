@@ -1,0 +1,6 @@
+'&' in addresses stands for the current "page" size;  try typing "h b"
+for details on how to set the page size.  Several '&'s in a row stand
+for the appropriate multiple of the page size.  '&' may be preceded by
+'+' or '-';  '+' is assumed if neither is given.  The main use of '&'
+is for moving around quickly in the buffer.  Examples:  "&&&" moves
+down three "pages";  "-&&" moves up two pages.

@@ -1,0 +1,5 @@
+This message means that have attempted to invoke the visual editor
+on a terminal which does not support this kind of editing.  It may
+also mean that you have forgotten to set your TERM variable to the
+correct terminal type, or your TERM variable is not exported.  See
+your system adminstrator if you need help with this.

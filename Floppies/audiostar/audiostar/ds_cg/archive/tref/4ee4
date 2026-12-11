@@ -1,0 +1,13 @@
+c/c3/f3b26.c:				a5->t_att[1].as=f4ee4(d7);
+c/c3/f3b26.c:		a5->t_att[1].as=f4ee4(d7);
+c/c3/f3d96.c:		f4ee4(e9c30);
+c/c3/f3d96.c:		f4ee4(e9c30);
+c/c3/f3d96.c:			f4ee4(emgetchknum(TYP_STRING|TYP_F2|TYP_F3));
+c/c3/f3d96.c:			f4ee4(emgetchknum(TYP_STRING|TYP_F2|TYP_F3));
+c/c3/f3d96.c:			f4ee4(emgetchknum(TYP_F9));
+c/c3/f3d96.c:			f4ee4(emgetchknum(TYP_F9));
+c/c3/f3d96.c:			f4ee4(emgetchknum(TYP_F9));
+c/c4/f4ee4.c:char *f4ee4(arg)
+c/c4/f4ee4.c:			f4ee4(e9c38);
+c/c5/f5392.c:	f4ee4(arg);
+c/c5/f5fea.c:			f4ee4(d7);

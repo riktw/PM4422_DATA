@@ -1,0 +1,4 @@
+This error message indicates that you have given an empty pattern,
+which means "same pattern as last time", when there is no pattern
+remembered from last time.  This can happen as a result of typing
+an illegal pattern;  the editor remembers only legal patterns.

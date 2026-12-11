@@ -1,0 +1,24 @@
+! Voor experimenten met de codegenerator
+.define _m_a_i_n
+.define _environ
+.extern _environ
+.sect	.data_2
+_environ:.data4 0
+.extern _m_a_i_n
+.sect	.text
+_m_a_i_n:
+tst.b	-128(sp)
+link	a6,#-0
+move.l	0x100,d0
+move.w	d0,.trpim
+move.l	16(a6),_environ
+move.l	16(a6),-(sp)
+move.l	12(a6),-(sp)
+move.l	8(a6),-(sp)
+bsr	_main
+lea	12(sp),sp
+move.l	d0,-(sp)
+move.l	d0,-(sp)
+bsr	_exit
+unlk	a6
+rts

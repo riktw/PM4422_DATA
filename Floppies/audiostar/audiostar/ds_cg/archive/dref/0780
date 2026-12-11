@@ -1,0 +1,13 @@
+e0780 is een byte-array. Van de elementen worden alleen de laagste
+4 bits gebruikt. Het zijn bitflags, die de structuur van een node
+aangeven.
+Bit 0:	knooppunt heeft een linker subboom
+Bit 1:	f2786(): als blad dat uit linker subboom gehaald wordt
+	e_typ==0 heeft: return(nilleaf).
+Bit 2:	knooppunt heeft een rechter subboom
+Bit 3:	f2786(): als blad dat uit rechter subboom gehaald wordt
+	e_typ==0 heeft: return(nilleaf).
+Een knooppunt dat geen subbomen heeft is waarschijnlijk een blad.
+Index in e0780 wordt geleverd door s0004 van de node structure.
+
+s/s2/s2786:27A0	LEA	780,A0

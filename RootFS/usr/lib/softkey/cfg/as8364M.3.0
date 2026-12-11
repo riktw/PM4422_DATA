@@ -1,0 +1,5 @@
+-	@(#)as8364M.3.0	1.3
+a s X \
+	7500 "" \
+	"invoke the assembler for the 7500 family (PM8364M)" \
+	c s 7500 , j s ack_as

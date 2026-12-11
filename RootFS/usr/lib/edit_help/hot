@@ -1,0 +1,8 @@
+The 'ot' command informs the editor as to what type of terminal is being
+used;  this information is necessary for the 'z' command to work right.
+For normal terminals, this information is acquired automatically when the
+editor starts up.  The first character following the 't' specifies the
+terminal type:
+	'd'	normal terminal
+	'm'	monocase terminal:  UPPERCASE only
+The next two characters, if present, specify the "erase" and "kill" characters.

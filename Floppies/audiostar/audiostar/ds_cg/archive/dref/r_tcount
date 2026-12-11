@@ -1,0 +1,13 @@
+c/c0/f007c.c: * r_refcount--,r_tcount--
+c/c0/f007c.c: * r_refcount--,r_tcount--
+c/c0/f007c.c:			if (a2->r_tcount!=0)
+c/c0/f007c.c:				a2->r_refcount -= a2->r_tcount;
+c/c0/f007c.c:				a2->r_tcount=0;
+c/c0/f007c.c:				ddebmsg1("0x%x->r_tcount=0\n",a2);
+c/c7/f7368.c:		a5->r_tcount+=arg2;
+c/c7/f7584.c:	a5->r_tcount++;
+c/c7/f75bc.c:		if (rp->r_tcount!=0)
+c/c7/f75bc.c:			assert("rp->r_tcount==0");
+c/c7/f75bc.c:		if (rp->r_refcount!=rp->r_tcount)
+c/c7/f75bc.c:			assert("rp->r_refcount==rp->r_tcount");
+c/c7/f75bc.c:		rp->r_tcount=0;

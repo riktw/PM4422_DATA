@@ -1,0 +1,27 @@
+Changes compared to version 8
+
+changes made:
+-------------
+plotter.s: in inactivation of pen up/down coil the NAMPSTROBE-bit is
+added in (should have been there all the time!).
+
+plotter2.s/plotter2.h: stepper motors are turned off (after appropriate
+hold time) before pen up/down coil is activated in order to avoid excessive
+power consumption. (To be used instead of plotter.s if this feature turns out
+to be necessary)
+
+print.c: amplitude values were 100 times to large: (amp2 -amp1)/100 must
+be (amp2 - amp1)/10000. Corrected
+screen.c: In input display, the amplitude of the last displayed store con-
+tinued to be displayed (and updated from store if cursor is moved).
+Corrected.
+
+remarks
+-------------------
+variable `traceupdate' for input display in setscreenvars():
+is: i1update||i2update
+should be:  (i1update && !iselect)||(i2update&&iselect) ???
+Reason: i2update==1, iselect==0 causes constant cursor time refresh on
+screen, even when no activities were going on (ext. trig, no trig).
+Be careful not to disrupt synchronization between acquisition and dis-
+play by this modification!!!!

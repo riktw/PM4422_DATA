@@ -1,0 +1,4251 @@
+-	@(#)start	1.4
+l start
+t
+|   FILE   |  MANAGE  | PROGRAM  | MISCELL- | COMMUN-  | DEVELOP- |
+| CONTENTS | FILE/DIR | CONTROL  |  ANEOUS  | ICATION  |  MENT    |
+ ---------- ---------- ---------- ---------- ---------- ----------
+  cat        ls         ps         date       mail       editors
+  pr         du         kill       who        write      compilers
+  tail       chmod      wait       tar        mesg       assemblers
+  head       ln         sleep      passwd     remote     linker
+  lpr        mv         sh         mount      getport    debuggers
+  diff       rm         echo       umount     putport    sprom
+  cmp        cd         time       stty
+  file       pwd        at         tty
+  grep       mkdir
+  wc         rmdir
+  ed         find
+  cp,copy    touch
+  dd     
+  od
+.
+i	prompt
+a f 7	free input \
+	"lets you enter any command" \
+	j s start_free
+i	help
+a s 1	file contents \
+	"file manipulation commands" \
+	j s file_contents
+a s 2	manage file/dir \
+	"commands for manipulation of directories and filenames" \
+	j s manage_file/dir
+a s 3	program control \
+	"program control commands" \
+	j s program_control
+a s 4	miscell- aneous \
+	"miscellaneous" \
+	j s miscellaneous
+a s 5	communi- cation \
+	"communication between system users and to other systems" \
+	j s communication
+a s 6	develop- ment \
+	"program development tools" \
+	j s development
+
+l start_free
+t
+This mode allows you to enter any command without intervention
+of the softkey package.
+
+NOTE: The "cd" command will not have any effect. Use "change work dir" command
+      out of MANAGE FILE/DIR group to change the working directory.
+.
+p s	"--> enter a command (do not use the "cd" command)"
+c s	""
+i	execute
+
+l free_input
+t
+This mode allows you to complete the command without intervention
+of the softkey package.
+.
+p s	"--> complete the command"
+c s	""
+i	execute
+
+l prompt
+p s	"--> select a softkey: "
+
+l help
+a f 8	help "" \
+	"activate the help function" \
+	h
+
+l nomore
+a f 7	"no more" "" \
+	"no more" \
+	j r
+
+l input
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j r
+i	help
+
+l execute
+a f 7	execute "" \
+	"execute the command" \
+	x , r
+i	help
+
+l exec_iop
+a f 7	execute "<,>,pipe" \
+	"execute command, redirection of standard input/output, piping" \
+	j s ex_iop
+i	help
+
+l exec_op
+a f 7	execute ">,pipe" \
+	"execute command, redirection of standard output, piping" \
+	j s ex_op
+i	help
+
+l exec_i
+a f 7	execute < \
+	"execute command, redirection of standard input" \
+	j s ex_i
+i	help
+
+l ex_iop
+t
+- Reassign STANDARD INPUT:
+A command normally obtains  the standard input from your terminal keyboard.  You
+can store data or text in a file,  and then direct the shell to use this file as
+the standard input for your command.
+   Example:	command < file
+
+- Reassign STANDARD OUTPUT:
+Normally,  the standard output file is assigned  to your terminal. The shell has
+the ability to "redirect"  standard  output to another file which you specify in
+the command line.
+   Example:	command > file
+If the file does not exist then it is created; otherwise the file is created. 
+
+- Make a PIPELINE:
+The standard output of one command can serve as the input of a second.
+   Example:	command1 | command2
+The system "buffers"  the output  of the  first process  for input to the second
+command. This connection between commands is called a pipeline.
+.
+i	prompt
+i	execute
+a s 1	redirect input \
+	"read input from a file instead of from standard input" \
+	e s 1 , c r " <" , j s filename
+a s 2	redirect output \
+	"redirect standard output to a file" \
+	e s 2 , e s 3 , c r " >" , j S filename
+a s 3	pipe output \
+	"connect standard output of the spec. cmd to standard input of the next one" \
+	c r " | " , j S start
+
+l ex_op
+t
+- Reassign STANDARD OUTPUT:
+Normally,  the standard output file is assigned  to your terminal. The shell has
+the ability to "redirect"  standard  output to another file which you specify in
+the command line.
+   Example:	command > file
+If the file does not exist then it is created; otherwise the file is created. 
+
+- Make a PIPELINE:
+The standard output of one command can serve as the input of a second.
+   Example:	command1 | command2
+The system "buffers"  the output  of the  first process  for input to the second
+command. This connection between commands is called a pipeline.
+.
+i	prompt
+i	execute
+a s 1	redirect output \
+	"redirect standard output to a file" \
+	e s 1 , e s 2 , c s " >" , j S filename
+a s 2	pipe output \
+	"connect standard output of the spec. cmd to standard input of the next one" \
+	c r " | " , j S start
+
+l ex_i
+t
+- Reassign STANDARD INPUT:
+A command normally obtains  the standard input from your terminal keyboard.  You
+can store data or text in a file,  and then direct the shell to use this file as
+the standard input for your command.
+   Example:	command < file
+.
+i	prompt
+i	execute
+i	help
+a s 1	redirect input \
+	"read input from a file in stead of from standard input" \
+	e s 1 , c s " <" , j S filename
+
+l ex
+i	prompt
+a f 7	execute "" \
+	"execute the command" \
+	x , r
+i	help
+
+l filename
+p s	"--> enter a file name"
+c s	""
+a f 7	input ready \
+	"return" \
+	j r
+-	@(#)cat	1.1
+l cat_syntax
+u	"Syntax: cat [-u] file ..."
+
+l cat
+c s	cat
+i	cat_syntax
+i	prompt
+t
+Syntax: cat [-u] file ...
+
+Cat reads each file in sequence and writes it on the standard output. Thus
+
+   cat file
+
+prints the file on the terminal screen and
+
+   cat file1 file2 >file3
+
+concatenates the first two files and places the result on the third.
+
+If no file is given, or if the argument `-' is  encountered, cat reads from  the
+standard input. Output is buffered in 512-byte blocks unless the standard output
+is a terminal or the -u option is present.
+.
+i	exec_op
+a f 6	free input \
+	"lets you complete the command" \
+	j s cat_free
+a s 1	not blocked \
+	"do not buffer output in 512-byte blocks" \
+	c s " -u" , e s 1
+a s 2	read stdin \
+	"cat reads from standard input file" \
+	c s " -" , e s 1 , e s 2 , e s 3
+a s 3	enter names \
+	"lets you enter the names of files to be read" \
+	e s 1 , e s 2 , e s 3 , j S cat_names
+
+l cat_free
+i	cat_syntax
+i	free_input
+
+l cat_names
+p s	"--> enter names of files to be read"
+c s	" "
+i	input
+-	@(#)cmp	1.2
+l cmp_syntax
+u	"Syntax: cmp [-l] file1 file2"
+
+l cmp
+c s	cmp
+i	cmp_syntax
+i	prompt
+t
+Syntax: cmp [-l] file1 file2
+
+The  two files are compared. (If file1 is `-', the  standard input  is used.) As
+default, cmp makes no comment if the files are the same; if they differ, it ann-ounces the byte and line number at which the difference occurred. If one file is
+an initial subsequence of the other, that fact is noted.
+
+Option:
+
+   -l	Print the byte  number  (decimal)  and  the  differing
+	bytes (octal) for each difference.
+.
+i	help
+i	exec_op
+a f 6	free input \
+	"lets you complete the command" \
+	j s cmp_free
+a s 1	"-l: byte" numbers \
+	"print the byte # (decimal) and the differing bytes (octal) for each diff." \
+	e s 1 , c r " -l"
+a s 2	read stdin \
+	"use standard input instead of file1" \
+	e s 1 , e s 2 , e s 3 , c s " -" , j S cmp.2
+a s 3	enter file1 \
+	"lets you enter file1" \
+	e s 1 , e s 2 , e s 3 , j S cmp.1
+
+l cmp_free
+i	cmp_syntax
+i	free_input
+
+l cmp.1
+i	cmp_syntax
+p s	"--> enter name of file1"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p cmp.2
+i	help
+
+l cmp.2
+i	cmp_syntax
+p s	"--> enter name of file2"
+c s	" "
+i	input
+-	@(#)copy	1.1
+l copy_syntax
+u	"Syntax: copy <dir1> <dir2>"
+
+l copy
+c s	copy
+i	copy_syntax
+i	prompt
+t
+Syntax: copy <dir1> <dir2>
+
+Copies all files (including subdirectories infinitely deep) in <dir1> to <dir2>.
+The originals are not destroyed.
+.
+i	help
+i	execute
+a f 6	free input \
+	"lets you complete the command" \
+	j s copy_free
+a s 1	enter dir1 \
+	"lets you enter top of subtree1" \
+	e s 1 , e f 6 , j S copy.1
+
+l copy_free
+i	copy_syntax
+i	free_input
+
+l copy.1
+i	copy_syntax
+p s	"--> enter name of subtree1"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p copy.2
+i	help
+
+l copy.2
+i	copy_syntax
+p s	"--> enter name of subtree2"
+c s	" "
+i	input
+-	@(#)cp	1.1
+l cp_syntax
+u	"Syntax: cp file1 file2 ; cp file ... directory"
+
+l cp
+c s	cp
+i	cp_syntax
+i	prompt
+t
+Syntax: cp file1 file2
+Syntax: cp file ... directory
+
+File1  is copied  onto file2.  The mode  and owner  of file2 are preserved if it
+already existed; the mode of the source file is used otherwise.
+
+In the second form, one or more files are  copied  into the directory with their
+original file-names.
+
+Cp refuses to copy a file onto itself.
+.
+i	help
+a f 7	free input \
+	"lets you complete the command" \
+	j s cp_free
+a s 1	file "to file" \
+	"copy file1 onto file2" \
+	j p cp_1
+a s 2	file(s) "to dir." \
+	"copy file(s) into directory" \
+	j p cp_2
+
+l cp_free
+i	cp_syntax
+i	free_input
+
+l cp_1
+u	"Syntax: cp file1 file2"
+t
+File1  is copied  onto file2.  The mode  and owner of  file2 are preserved if it
+already existed; the mode of the source file is used otherwise.
+
+Cp refuses to copy a file onto itself.
+.
+p s	"--> enter name of file to be copied"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p cp_1.1
+i	help
+
+l cp_1.1
+p s	"--> enter name of file to copy to"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex
+i	help
+
+l cp_2
+u	"Syntax: cp file ... directory"
+t
+One or more files are copied into the directory with their original file-names.
+
+Cp refuses to copy a file onto itself.
+.
+p s	"--> enter names of files to be copied"
+c s	" "
+a f 7	"no more" names \
+	"denote that you are ready with your input" \
+	j p cp_2.1
+i	help
+
+
+l cp_2.1
+p s	"--> enter name of directory to copy to"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex
+i	help
+-	@(#)dd	1.2
+l dd_syntax
+u	"Syntax: dd [option = value] ..."
+
+l dd
+c s	dd
+i	dd_syntax
+i	prompt
+t
+Syntax: dd [option = value] ...
+
+Dd  copies  the specified  input file  to  the  specified  output with  possible
+conversions.  The standard input  and output are  used by default. The input and
+output block size may be specified to take advantage of raw physical I/O.
+
+After completion, dd reports the number of  whole  and partial  input and output
+blocks.
+.
+i	exec_iop
+a f 6	free input \
+	"lets you complete the command" \
+	j p dd_free
+a s 1	select options \
+	"lets you enter the options" \
+	e s 1 , j S dd_options
+
+l dd_free
+i	dd_syntax
+i	free_input
+
+l dd_options
+u	"Syntax: dd [option = value] ..."
+t
+options	       values
+ ibs=n		input block size n bytes (default 512)
+ obs=n		output block size (default 512)
+ bs=n		set  both  input  and  output   block   size,
+		superseding  ibs and obs; also, if no conver-
+		sion is specified, it is  particularly  effi-
+		cient since no copy need be done
+.
+i	prompt
+a f 6	more options \
+	"get the other options in the softkeys" \
+	j p dd_options.1
+i	nomore
+i	help
+a s 1	input size \
+	"lets you specify the input block size (default 512 bytes)" \
+	c s " ibs=" , e s 1 , e s 3 , j S dd_size
+a s 2	output size \
+	"lets you specify the output block size (default 512 bytes)" \
+	c s " obs=" , e s 2 , e s 3 , j S dd_size
+a s 3	output size \
+	"lets you specify both the input and the output block size (default 512 bytes)" \
+	c s " bs=" , e s 1 , e s 2 , e s 3 , j S dd_size
+
+l dd_options.1
+u	"Syntax: dd [option = value] ..."
+t
+options	       value	 
+ skip=n		skip n input records before starting copy
+		before copying
+ count=n	copy only n input records
+ conv=lcase	map alphabetics to lower case
+      ucase	map alphabetics to upper case
+      swab	swap every pair of bytes
+      noerror	do not stop processing on an error
+      sync	pad every input record to ibs
+      ... , ...	several comma-separated conversions
+.
+i	prompt
+i	nomore
+i	help
+a s 1	skip records \
+	"lets you specify how many input records have to be skipped before copying" \
+	c s " skip=" , e s 1 , j S dd_size
+a s 2	"copy n" records \
+	"lets you specify how many records have to be copied" \
+	c s " count=" , e s 2 , j S dd_size
+a s 3	specify format \
+	"lets you specify an optional format conversion" \
+	c s " conv=" , e s 3 , j S dd_conv
+
+l dd_size
+t
+A number  may  end with k, b or w  to specify  multiplication by 1024, 512, or 2
+respectively; a pair of numbers may be separated by x to indicate a product.
+.
+p s 	"--> enter a size"
+c s	""
+i	input
+
+l dd_conv
+t
+option	       values
+ conv=lcase	map alphabetics to lower case
+      ucase	map alphabetics to upper case
+      swab	swap every pair of bytes
+      noerror	do not stop processing on an error
+      sync	pad every input record to ibs
+      ... , ...	several comma-separated conversions
+.
+p s 	"--> enter one or more comma-seperated conversions"
+c s	""
+i	input
+-	@(#)diff	1.2
+l diff_syntax
+u	"Syntax: diff [-eb] file1 file2"
+
+l diff
+c s	diff
+i	diff_syntax
+i	prompt
+t
+Syntax: diff [-eb] file1 file2
+
+Diff compares two files and searches for differrences on a line-by-line base.
+
+Syntax: diff [-eb] file1 file2
+
+Options:
+   -e	Obtains a script of  append, change, and delete "ed" commands which will
+	recreate 'file2' from 'file1'.
+   -b	Causes  trailing  blanks  (spaces and tabs)  to be  ignored; also, other
+	strings of blanks will compare as equal.
+.
+i	help
+i	exec_op
+a f 6	free input \
+	"lets you complete the command" \
+	j s diff_free
+a s 1	"make ed" "script" \
+	"Make a script of "a", "c" and "d" ed cmds which will create file2 from file1" \
+	e s 1 , c r " -e"
+a s 2	"ignore" "\" \" \"\\t\"" \
+	"Causes blanks and tabs to be ignored" \
+	e s 2 , c r " -b"
+a s 3	read stdin \
+	"use standard input instead of file1" \
+	e s 1 , e s 2 , e s 3 , e s 4 , c s " -" , j S diff.2
+a s 4	enter file1 \
+	"lets you enter file1" \
+	e s 1 , e s 2 , e s 3 , e s 4 , j S diff.1
+
+l diff_free
+i	diff_syntax
+i	free_input
+
+l diff.1
+i	diff_syntax
+p s	"--> enter name of file1"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p diff.2
+i	help
+
+l diff.2
+i	diff_syntax
+p s	"--> enter name of file2"
+c s	" "
+i	input
+-	@(#)file	1.1
+l filesyntax
+u	"Syntax: file <file> ..."
+
+l file
+c s	file
+i	filesyntax
+i	prompt
+t
+Syntax: file <file> ...
+
+File performs a series of tests on each argument  in  an attempt to classify it.
+If an argument appears to be ascii, file examines the first 512 bytes and  tries
+to guess its language.
+
+It often makes mistakes.  In particular  it  often  suggests  that command files
+are C programs.
+.
+i	exec_op
+a f 6	free input \
+	"lets you complete the command" \
+	j s filefree
+a s 1	enter file(s) \
+	"lets you enter the name(s) of the file(s) to be checked" \
+	j p filenames
+
+l filefree
+i	filesyntax
+i	freeinput
+
+l filenames
+p s	"--> enter name(s) of the file(s) to be checked"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex_op
+i	help
+-	@(#)grep	1.2
+l grep_syntax
+u	"Syntax: grep [options] ... expression [file] ..."
+
+l grep
+c s	grep
+i	grep_syntax
+i	prompt
+t
+Syntax: grep [options] ... expression [file] ...
+
+Display all lines of 'file' ... which contain 'expression'.
+
+Grep, short for Globally find Regular Expressions and Print, can be used to find
+a specified string in one file, or in several files simultaneously.
+Options:
+   -v	Variant: all lines but those matching are displayed.
+   -c	Print only the number of matching lines.
+   -l	Only  the  name(s)  of  files  which  contain  the indicated pattern are
+	displayed.
+   -n	Precedes each line displayed by the source file line number.
+   -h	Suppress  display of filename headers in output. Filename header is only
+	displayed when more than one file was specified.
+   -y	Lower-case letters in the pattern will match  upper-case letters  in the
+	input.
+   -e expression   Used in case 'expression' begins with "-".
+.
+a f 7	free input \
+	"lets you complete the command" \
+	j s grep_free
+i	help
+a s 1	select options \
+	"lets you enter the options to get the various options" \
+	e s 1 , j S grep_options
+a s 2	enter expr \
+	"lets you enter an expression to search for" \
+	j p grep_expr
+
+l grep_free
+i	grep_syntax
+i	free_input
+
+l grep_options
+t
+Options:
+   -v	Variant: all lines but those matching are displayed.
+   -c	Print only the number of matching lines.
+   -l	Only  the  name(s)  of  files  which  contain  the indicated pattern are
+	displayed.
+   -n	Precedes each line displayed by the source file line number.
+   -h	Suppress  display of filename headers in output. Filename header is only
+	displayed when more than one file was specified.
+   -y	Lower-case letters in the pattern will match upper-case  letters  in the
+	input.
+.
+i	prompt
+i	nomore
+i	help
+a s 1	display "no match" \
+	"variant: all lines but those matching are displayed" \
+	c r " -v" , e s 1
+a s 2	"# match." lines \
+	"print only the number of matching lines" \
+	c r " -c" , e s 2
+a s 3	file names \
+	"only the name(s) of files which contain the indicated pattern are displayed" \
+	c r " -l" , e s 3
+a s 4	line numbers \
+	"precedes each line displayed by the source file line number" \
+	c r " -n" , e s 4
+a s 5	"no file" headers \
+	"suppress display of filename headers in output" \
+	c r " -h" , e s 5
+a s 6	"low-case" "= upper" \
+	"lower case letters in the pattern will match upper case letters in the input" \
+	c r " -y" , e s 6
+
+l grep_expr
+i	grep_syntax
+i	prompt
+i	help
+a s 1	initial \"-\" \
+"avoid an initial \"-\" in expression to be interpreted to denote an option" \
+	c r " -e" , j p grep_expr.1
+a s 2	enter expr \
+	"lets you enter expression" \
+	j p grep_expr.1
+
+l grep_expr.1
+t
+Grep patterns are limited regular expressions in  the  style of ed(1);  it  uses
+a compact nondeterministic algorithm.
+
+Care should be taken when using the characters $ * [ ^ | ? ' " ( ) and \ in  the
+expression  as they are also meaningful to  the  Shell.  It is safest to enclose
+the entire expression argument in single quotes ' '.
+.
+i help
+p s	"--> enter expression"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p grep_input
+
+l grep_input
+i	grep_syntax
+i	prompt
+i	help
+a s 1	enter files \
+	"lets you enter names of files to be "grepped" on " \
+	j p grep_files
+a s 2	read stdin \
+	"grep reads from standard input" \
+	j p ex_op
+
+
+l grep_files
+p s	"--> enter names of files to be "grepped" on "
+c s	" "
+a f 7	"no more" names \
+	"denote that you are ready with your input" \
+	j s ex_op
+i	help
+-	@(#)group1	1.2
+l group1_text
+t
+FILE CONTENTS:
+ cat	: catenate/print
+ pr	: print file
+ tail	: last n lines
+ head	: first n lines
+ lpr	: off-line print
+ ============================
+ diff	: report diff's
+ cmp	: compare 2 files
+ file	: classify filetype
+ grep	: search pattern
+ wc	: count words
+ ============================
+ ed	: text editor
+ cp	: copy file(s)
+ copy	: copy subtree
+ dd	: convert and copy
+ od	: dump file
+.
+
+l file_contents
+i	group1_text
+i	prompt
+i	help
+a f 6	more "" \
+	"take another subgroup of commands in the softkeys" \
+	j P file_contents.1
+i	nomore
+a s 1	catenate /print \
+	"concatenate one or more files onto standard output" \
+	j s cat
+a s 2	print file \
+	"print file(s) with title, date, and page number on every page" \
+	j s pr
+a s 3	last "n lines" \
+	"deliver the last part of a file" \
+	j s tail
+a s 4	first "n lines" \
+	"deliver the first part of a file" \
+	j s head
+a s 5	off-line print \
+	"cause files to be queued for printing on a line printer" \
+	j s lpr
+
+l file_contents.1
+i	group1_text
+i	prompt
+i	help
+i	nomore
+a f 6	more "" \
+	"take another subgroup of commands in the softkeys" \
+	j P file_contents.2
+a s 1	report diff's \
+	"tell what lines must be changed in 2 files to bring them into agreement" \
+	j s diff
+a s 2	compare "2 files" \
+	"compare two files and report if different" \
+	j s cmp
+a s 3	classify filetype \
+	"determine what kind of information is in a file" \
+	j s file
+a s 4	search pattern \
+	"print all lines in a file that satisfy a pattern, as used in editor ed" \
+	j s grep
+a s 5	count words \
+	"count lines, words, and characters in file" \
+	j s wc
+
+l file_contents.2
+i	group1_text
+i	prompt
+i	help
+i	nomore
+a s 1	text editor \
+	"interactive context editor; random access to all lines of a file" \
+	j s ed
+a s 2	copy file(s) \
+	"copy one file to another, or a set of files to a directory" \
+	j s cp
+a s 3	copy subtree \
+	"copy a subtree of a directory" \
+	j s copy
+a s 4	convert "and copy" \
+	"copy the input file to the the output with possible conversions" \
+	j s dd
+a s 5	dump file \
+	"dump file in one or more selected formats" \
+	j s od
+
+-	@(#)head	1.1
+l head_syntax
+u	"Syntax: head [number] [file]"
+
+l head
+c s	head
+i	head_syntax
+i	prompt
+t
+Syntax: head [-number] [file]
+
+Head copies  the  first 'number' of lines of the named file to the standard out-
+put. (Default number is 10). If no file is named, the standard input is used.
+.
+i	exec_iop
+a f 6	free input \
+	"lets you complete the command" \
+	j s head_free
+a s 1	number "of lines" \
+	"lets you enter the number of lines you want to copy" \
+	e s 1 , j S head_number
+a s 2	enter file \
+	"lets you enter the name of the file to be copied" \
+	j p head_name
+
+l head_number
+p s	"--> enter number of lines you want to copy"
+c s	" -"
+i	input
+
+l head_free
+i	head_syntax
+i	free_input
+
+l head_name
+p s	"--> enter name of the file to be copied"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex_op
+i	help
+-	@(#)lpr	1.1
+l lpr_syntax
+u	"Syntax: lpr [file] ..."
+
+l lpr
+c s	lpr
+i	lpr_syntax
+i	prompt
+t
+Syntax: lpr [file] ...
+
+Lpr causes the files to be queued for printing on a  line printer.  If no  files
+are named, the standard input is read.
+
+Often lpr is used in combination with "pr" as for instance in:
+
+	pr -n file1 file2 | lpr
+.
+i	exec_i
+a f 6	free input \
+	"lets you complete the command" \
+	j s lpr_free
+a s 1	enter names \
+	"lets you enter the names of files to be read" \
+	j p lpr_names
+
+l lpr_free
+i	lpr_syntax
+i	free_input
+
+l lpr_names
+p s	"--> enter names of files to be printed"
+c s	" "
+a f 7	"no more" names \
+	"denote that you are ready with your input" \
+	j p ex
+i	help
+-	@(#)od	1.1
+l od_syntax
+u	"Syntax: od [-bcdox] [file] [[ + ]offset[ . ][ b ]]"
+
+l od
+c s	od
+i	od_syntax
+i	prompt
+t
+Syntax: od [-bcdox] [file] [[ + ]offset[ . ][ b ]
+
+Od dumps file in one or more formats as selected by  the  first argument. If the
+first argument is missing, -o is default.
+Options:
+   b	Interpret bytes in octal.
+   c	Interpret bytes in ASCII. Certain non-graphic characters
+	appear as C escapes: null=\0, backspace=\b, formfeed=\f,
+	newline=\n, return=\r, tab=\t; others appear as 3-digit
+	octal numbers.
+   d	Interpret words in decimal.
+   o	Interpret words in octal.
+   x	Interpret words in hex.
+
+The file argument specifies which file is to be  dumped.  If no file argument is
+specified, the standard input is used.
+The offset  argument  specifies  the offset in the file where dumping is to com-
+mence.
+.
+i	exec_op
+a f 6	free input \
+	"lets you complete the command" \
+	j s od_free
+a s 1	select options \
+	"lets you enter the options to get the various format varieties" \
+	e s 1 , j S od_options
+a s 2	enter file \
+	"lets you enter the name of the file to be dumped" \
+	e s 1 , e s 2 , e s 3  , j S od_file
+a s 3	read stdin \
+	"read from standard input instead of from file" \
+	e s 1 , e s 2 , e s 3 , j p od_plus
+a s 4	offset "" \
+	"specify offset in the file where dumping is to commence" \
+	c s " " , j p od_offset
+
+l od_free
+i	od_syntax
+i	free_input
+
+l od_options
+t
+If no option is specified, -o is default.
+Options:
+   b	Interpret bytes in octal.
+   c	Interpret bytes in ASCII. Certain non-graphic characters
+	appear as C escapes: null=\0, backspace=\b, formfeed=\f,
+	newline=\n, return=\r, tab=\t; others appear as 3-digit
+	octal numbers.
+   d	Interpret words in decimal.
+   o	Interpret words in octal.
+   x	Interpret words in hex.
+.
+c s	" -"
+i	prompt
+i	nomore
+i	help
+a s 1	"bytes in" octal \
+	"interpret bytes in octal" \
+	c r b , e s 1
+a s 2	"bytes in" ASCII \
+	"interpret bytes in ASCII." \
+	c r c , e s 2
+a s 3	"words in" decimal \
+	"interpret words in decimal" \
+	c r d , e s 3
+a s 4	"words in" octal \
+	"interpret words in octal" \
+	c r o , e s 4
+a s 5	"words in" hex \
+	"interpret words in hex" \
+	c r x , e s 5
+
+l od_plus
+i	od_syntax
+i	exec_op
+a f 6	free input \
+	"lets you enter any command text of your own choice" \
+	j s od_free
+a s 4	offset "" \
+	"specify the offset in the file where dumping is to commence" \
+	c s " +" , j p od_offset
+
+l od_offset
+t
+This  argument  is  normally interpreted as octal bytes. If `.' is appended, the
+offset is interpreted in decimal. If `b' is  appended, the offset is interpreted
+in blocks of 512 bytes.  If the  offset starts with 0x then it is interpreted in
+hex and the offsets at the start of each line are printed in hex.
+.
+i	prompt
+i	od_syntax
+i	exec_op
+a s 1	octal offset \
+	"lets you enter an offset in octal" \
+	e s 1 , e s 2 , e s 3 , e s 4 , j S od_octal
+a s 2	hex offset \
+	"lets you enter an offset in hex" \
+	e s 1 , e s 2 , e s 3 , e s 4 , c s "0x" , j S od_hex
+a s 3	decimal offset \
+	"lets you enter an offset in decimal" \
+	e s 1 , e s 2 , e s 3 , e s 4 , j S od_decimal
+a s 4	block offset \
+	"lets you enter an offset in blocks 0f 512 bytes" \
+	e s 1 , e s 2 , e s 3 , e s 4 , j S od_blocks
+
+l od_octal
+p s	"--> enter offset in octal"
+c s	""
+i	input
+
+l od_hex
+p s	"--> enter offset in hex"
+c s	""
+i	input
+
+l od_decimal
+p s	"--> enter offset in decimal"
+c s	""
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	c s "." , j r
+i	help
+
+l od_blocks
+p s	"--> enter offset in blocks of 512 bytes"
+c s	""
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	c s "b" , j r
+i	help
+
+l od_file
+p s	"--> enter name of file to be dumped "
+c s	" "
+i	input
+-	@(#)pr	1.1
+l pr_syntax
+u	"Syntax: pr [-n] [-h string] [-number] [-wnumber] [-lnumber] [file ...]"
+
+l pr_text
+i	pr_syntax
+t
+Syntax: pr [-n] [-h string] [-number] [-wnumber] [-lnumber] [file ...]
+
+Pr produces a printed listing of one or more files. The output is separated into
+pages headed by a date, the name of the file or a specified header, and the page
+number. If there are no file arguments, pr prints its standard input.
+
+Options:
+   -n		Print line numbers.
+   -h		Take the next argument as a page header.
+   -number	Produce `number'-column output.
+   -wnumber	For purposes of multi-column output, take the width  of the page
+		to be `number' characters instead of the default 72.
+   -lnumber	Take the length of the page to be `number' lines instead of  the
+		default 66.
+
+Example:
+	pr -n file1 file2 | lpr
+Produces a listing with line numbers of file1 and file2 on lineprinter.
+.
+
+l pr
+c s	pr
+i	pr_text
+i	prompt
+a f 6	free input \
+	"lets you complete the command" \
+	j s pr_free
+i	exec_iop
+a s 1	select options \
+	"lets you enter the options to get the various format varieties" \
+	e s 1 , j S pr_options
+a s 2	enter file(s) \
+	"lets you enter the names of the files to be printed" \
+	e s 2 , j p pr_files
+
+l pr_options
+i	pr_text
+i	prompt
+i	nomore
+i	help
+a s 1	print lineno-s \
+	"print line numbers in front of each line" \
+	e s 1 , c r " -n"
+a s 2	enter header \
+   	"lets you specify a page header" \
+	e s 2 , j S pr_header
+a s 3	n-column output \
+   	"produce `number'-column output" \
+	e s 3 , j S pr_column
+a s 4	"width of" page \
+	"lets you specify the width of the page (default 72)" \
+	e s 4 , j S pr_width
+a s 5	length "of page" \
+	"lets you specify the length of the page (default 66)" \
+	e s 5 , j S pr_length
+
+l pr_free
+i	pr_text
+i	free_input
+
+l pr_files
+i	pr_text
+p s	"--> enter the names of the files to be printed"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex_op
+i	help
+
+l pr_header
+i	pr_text
+p s	"--> enter the page header"
+c s	" -h \"" 
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	c s "\"" , j r
+i	help
+
+l pr_column
+i	pr_text
+p s	"--> enter the number of columns you wish"
+c s	" -"
+i	input
+
+l pr_width
+i	pr_text
+p s	"--> enter the width of the page in number of characters"
+c s	" -w" 
+i	input
+
+l pr_length
+i	pr_text
+p s	"--> enter the length of the page in number of lines"
+c s	" -l" 
+i	input
+-	@(#)tail	1.1
+l tail_syntax
+u	"Syntax: tail [number] [file]"
+
+l tail
+c s	tail
+i	tail_syntax
+i	prompt
+t
+Syntax: tail [-number] [file]
+
+Tail copies the last 'number' of lines of the named file to the standard output.
+(Default number is 10).  If no file is named, the standard input is used.
+.
+i	exec_iop
+a f 6	free input \
+	"lets you complete the command" \
+	j s tail_free
+a s 1	number "of lines" \
+	"lets you enter the number of lines you want to copy" \
+	e s 1 , j S tail_number
+a s 2	enter file \
+	"lets you enter the name of the file to be copied" \
+	j p tail_name
+
+l tail_number
+p s	"--> enter number of lines you want to copy"
+c s	" -"
+i	input
+
+l tail_free
+i	tail_syntax
+i	free_input
+
+l tail_name
+p s	"--> enter name of the file to be copied"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex_op
+i	help
+-	@(#)wc	1.2
+l wc_syntax
+u	"Syntax: wc [-lwc] [file ...]"
+
+l wc_text
+i	wc_syntax
+t
+Syntax: wc [-lwc] [file ...]
+
+Wc counts lines, words and characters in the named files, or in the standard in-
+put if no name appears.  A word  is a  maximal string of characters delimited by
+spaces, tabs or newlines.
+
+If the optional argument  is  present, just the specified counts  (lines,  words
+or characters) are selected by the letters l, w, or c.
+.
+
+l wc
+c s	wc
+i	wc_text
+i	prompt
+i	exec_iop
+a f 6	free input \
+	"lets you complete the command" \
+	j s wc_free
+a s 1	select options \
+	"lets you enter the options to get the various count varieties" \
+	e s 1 , j S wc_options
+a s 2	enter files \
+	"lets you enter the names of the files to be processed" \
+	j p wc_names
+
+l wc_free
+i	wc_syntax
+i	free_input
+
+l wc_options
+i	wc_text
+c s	" -"
+i	nomore
+i	help
+i	prompt
+a s 1	count lines \
+	"count the number of lines" \
+	c r "l" , e s 1
+a s 2	count words \
+	"count the number of words" \
+	c r "w" , e s 2
+a s 3	count chars. \
+	"count the number of characters" \
+	c r "c" , e s 3
+
+l wc_names
+p s	"--> enter names of files"
+c s	" "
+a f 7	"no more" names \
+	"denote that you are ready with your input" \
+	j s ex_op
+i	help
+-	@(#)cd	1.3
+l cd_syntax
+u	"Syntax: cd [directory]"
+
+l cd
+c s	cd
+i	cd_syntax
+i	prompt
+t
+Syntax: cd [directory]
+
+Directory becomes the new working directory. The default directory is the login-
+directory. The process must have execute (search) permission in directory.
+
+Because  a new process is created to execute each command, cd would be ineffect-
+ive if it  were written as a normal command. It is therefore recognized and exe-
+cuted by the Shell.
+
+A parent directory can be denoted by two periods (..).
+Example:
+   $ pwd			- print working directory
+     /usr/jack/test1
+   $ cd ../test2		- change to the directory: /usr/jack/test2
+   $ pwd
+     /usr/jack/test2
+.
+i	cd_ex
+a s 1	enter dir. \
+	"lets you enter the name of the dir. that should become your working directory" \
+	j p cd_name
+
+l cd_name
+p s	"--> enter the name of the directory that should become your working directory"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p cd_ex
+i	help
+
+l cd_ex
+i	prompt
+a f 7	execute "" \
+	"execute the command" \
+	% , r
+i	help
+-	@(#)chmod	1.2
+l chmod_syntax
+u	"Syntax: chmod [who] <opcode permission>... file ..."
+
+l chmod_text
+t
+Syntax: chmod [who]opcode permission file ...
+
+The  change  mode command is used to alter the access permission modes of one or
+more files or directories. The permissions include read, write, and execute. The
+permissions for 'user' (login owner), a 'group' of users,  and  all 'others' can
+be changed independently.
+
+Who:	u	Login owner (user)
+	g	Group
+	o	All others
+	a	All (default): user, group, and all others
+Op-codes:
+	+	Add permission of files mode
+	-	Remove permission of files mode
+	=	Assign absolute permission for file
+Permissions:
+	r	Read
+	w	Write
+	x	Execute
+.
+i	chmod_syntax
+
+l chmod
+i	chmod_text
+c s	chmod
+i	prompt
+i	help
+a f 7	free input \
+	"lets you complete the command" \
+	j s ls_free
+a s 1	who ""\
+	"lets you specify for whom the permissions is to be altered" \
+	c s " " , j p chmod_who
+a s 2	Op-code perm. \
+	"specify new access permission mode" \
+	c s " " , j p chmod_opc
+
+l chmod_free
+i	chmod_syntax
+i	free_input
+
+l chmod_who
+i	chmod_text
+i	prompt
+i	help
+a f 6	no more \
+	"who part ready" \
+	j p chmod_opc
+a s 1	login owner \
+	"change permissions for 'login owner' part of mode" \
+	c r "u" , e s 1 , e s 4
+a s 2	group "" \
+	"change permissions for 'group' part of mode" \
+	c r "g" , e s 2 , e s 4
+a s 3	all others \
+	"change permissions for 'all others' part of mode" \
+	c r "o" , e s 3 , e s 4
+a s 4	all "" \
+	"change permissions for 'login owner', 'group', 'all others' parts of mode" \
+	c r "a" , j p chmod_opc
+
+l chmod_opc
+i	chmod_text
+p s	"--> select permission op-code "
+i	help
+a s 1	+ "" \
+	"add access permission of files mode " \
+	c s "+" , j p chmod_mode
+a s 2	- "" \
+	"remove access permission of files mode" \
+	c s "-" , j p chmod_mode
+a s 3	= "" \
+	"assign absolute access permission for file" \
+	c s "=" , j p chmod_mode
+	
+l chmod_mode
+i	chmod_text
+p s	"--> select permission you want to alter "
+i	help
+a f 7	no more \
+	"no more permissions are to be altered" \
+	j p chmod_files
+a s 1	read perm. \
+	"alter read permission" \
+	e s 1 , c s "r"
+a s 2	write perm. \
+	"alter write permission" \
+	e s 2 , c s "w"
+a s 3	execute perm. \
+	"alter execute permission" \
+	e s 3 , c s "x"
+
+l chmod_files
+i	chmod_text
+i	prompt
+i	help
+p s	"--> enter names of files of which the permission modes are to be altered"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex
+-	@(#)du	1.1
+l du_syntax
+u	"Syntax: du [-s] [-a] [name ...]"
+
+l du
+c s	du
+i	du_syntax
+i	prompt
+t
+Syntax: du [-s] [-a] [name ...]
+
+Du gives the number of blocks contained in all  files and (recursively) directo-
+ries within each specified directory  or  file name.  If name is missing, `.' is
+used.
+
+Options:
+   -s	Give only the total number of blocks for all files.
+   -a	Display an entry for each file as well.
+
+Absence of either causes an entry to be generated for each directory only.
+
+A file which has two links to it is only counted once.
+.
+i	exec_op
+a f 6	free input \
+	"lets you complete the command" \
+	j s ls_free
+a s 1	report total \
+	"give only the total number of blocks for all files" \
+	c s " -s" , e s 1
+a s 2	each file \
+	"display an entry for each file" \
+	c s " -a" , e s 2
+a s 3	enter names \
+	"lets you enter the names of files or directories" \
+	e s 1 , e s 2 , e s 3 , j S du_names
+
+l du_free
+i	du_syntax
+i	free_input
+
+l du_names
+p s	"--> enter names of files or directories"
+c s	" "
+i	input
+-	@(#)find	1.1
+l find_syntax
+u	"Syntax: find pathname ... -name file -print"
+
+l find_text
+i	find_syntax
+t
+Syntax: find pathname ... -name file -print
+
+The  find command recursively descends the directory hierarchy for each pathname
+in  the pathname-list (i.e., one or more pathnames) seeking the specified files.
+(See also find(1).)
+
+Expressions:
+   -name filename
+	True if  the filename argument  matches the  current file  name.  Normal
+	Shell argument syntax may be used if escaped (watch out for `[', `?' and
+	 `*').
+
+   -print
+	Always true; causes the  current  pathname  to  be printed.
+.
+
+l find
+i	find_text
+c s	find
+i	prompt
+a f 7	free input \
+	"lets you complete the command" \
+	j s find_free
+i	help
+a s 1	enter pathname \
+	"lets you enter the names of directories to be searched" \
+	j p find_dir
+
+l find_free
+i	find_syntax
+i	free_input
+
+l find_dir
+i	find_text
+p s	"--> enter pathnames where seekin should be started"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p find.1
+i	help
+
+l find.1
+i	find_text
+p s	"--> enter name of file to be found"
+c s	" -name '"
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	c s "' -print" , j p ex
+i	help
+-	@(#)group2	1.2
+l group2_text
+t
+MANAGE FILE/DIR
+ ls	: list dir.
+ du	: disk usage
+ find	: find files
+ chmod	: change mode
+ touch	: update date
+ ========================
+ ln	: make a link
+ mv	: move file/dir
+ rm	: remove file(s)
+ ========================
+ cd	: change work dir
+ pwd	: print work dir
+ mkdir	: make new dir
+ rmdir	: remove dir
+.
+
+l manage_file/dir
+i	group2_text
+i	prompt
+i	help
+a f 6	more "" \
+	"take another subgroup of commands in the softkeys" \
+	j P manage_file/dir.1
+i	nomore
+a s 1	list dir. \
+	"list the names of one, several, or all files in one or more directories" \
+	j s ls
+a s 2	disk usage \
+	"print a summary of total space occupied by all files in a hierarchy" \
+	j s du
+a s 3	find files \
+	"search the directory hierarchy, finding every file that meets spec. criteria" \
+	j s find
+a s 4	change mode \
+	"change the permission modes for files and directories" \
+	j s chmod
+a s 5	update date \
+	"update date last modified of a file" \
+	j s touch
+
+l manage_file/dir.1
+i	group2_text
+i	prompt
+i	help
+a f 6	more "" \
+	"take another subgroup of commands in the softkeys" \
+	j P manage_file/dir.2
+i	nomore
+a s 1	"make a" link \
+	"\"link\" another name (alias) to an existing file" \
+	j s ln
+a s 2	move file/dir \
+	"move or rename files and/or directories" \
+	j s mv
+a s 3	remove file(s) \
+	"remove the entries for one or more files from a directory" \
+	j s rm
+
+l manage_file/dir.2
+i	group2_text
+i	prompt
+i	help
+i	nomore
+a s 1	change "work dir" \
+	"change the working directory" \
+	j s cd
+a s 2	print "work dir" \
+	"print the name of your working directory" \
+	j s pwd
+a s 3	"make new" dir \
+	"make a new directory" \
+	j s mkdir
+a s 4	remove dir \
+	"remove entries for the named directories, which must be empty" \
+	j s rmdir
+-	@(#)ln	1.1
+l ln_syntax
+u	"Syntax: ln file1 [file2]"
+
+l ln
+c s	ln
+i	ln_syntax
+i	prompt
+t
+Syntax: ln file1 [file2]
+
+A link is a directory entry referring to a  file; the same file  (together  with
+its size,  all its  protection  information, etc.) may have several links to it.
+There is  no  way  to  distinguish  a link to a file from its original directory
+entry; any changes in the file are  effective independently of the name by which
+the file is known.
+
+Ln creates a link to  an existing  file file1.  If file2  is given, the link has
+that name; otherwise it is placed in the current directory and its name  is  the
+last  component of name1.
+
+It is forbidden to link to a directory or to link across file systems.
+.
+i	help
+a f 7	free input \
+	"lets you complete the command" \
+	j s ln_free
+a s 1	enter file1 \
+	"lets you enter filename of the file to which the link should be made" \
+	j p ln_file1
+
+l ln.1
+i	prompt
+i	execute
+a s 1	enter file2 \
+	"lets you enter name of file to which file1 has to be linked" \
+	e s 1 , j S ln_file2
+
+l ln_free
+i	ln_syntax
+i	free_input
+
+l ln_file1
+i	ln_syntax
+p s	"--> enter name of the file to which the link should be made"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ln.1
+i	help
+
+l ln_file2
+i	ln_syntax
+p s	"--> enter name of file to which file1 has to be linked"
+c s	" "
+i	input
+-	@(#)ls	1.2
+l ls_syntax
+u	"Syntax: ls [-ltasdru] [name] ..."
+
+l ls
+c s	ls
+i	ls_syntax
+i	prompt
+t
+Syntax: ls [-ltasdru] [name] ...
+
+This  command  lists  the contents of a directory.  It displays the names of all
+files  and  directories  in  a  specified  directory,  providing  information on
+read/write permissions, date of last change, etc.
+
+Options:
+   -l	List in long format.
+   -t	List in order of last modification (most recent first).
+   -a	List in all entries, including "." entries.
+   -s	Report the size in blocks (512 characters = one block).
+   -d	Report directory status information.
+   -r	List in reverse order.
+   -u	List in order of last access (most recent first).
+
+Note: Options may be concatenated, e.g., -ltasdru.
+.
+i	exec_op
+a f 6	free input \
+	"lets you complete the command" \
+	j s ls_free
+a s 1	select options \
+	"lets you enter the options to get the various list varieties" \
+	e s 1 , j S ls_options
+a s 2	enter names \
+	"lets you enter the names of files and directories to be listed" \
+	e s 1 , e s 2 , j s ls_names
+
+l ls_free
+i	ls_syntax
+i	free_input
+
+l ls_options
+t
+The  permission mode  printed with the "-l" option contains ten characters to be
+interpreted as follows. If the first character is:
+   d	The entry is a directory;
+   b	The entry is a block-type special file;
+   c	The entry is a character-type special file;
+   -	The entry is a plain file.
+The next nine characters are interpreted as three sets of three characters each.
+The  first set of three  refers to the  owner permissions, the next set indicate
+permissions  to other users  in the same group as the owner, and the last to all
+users. Within each set the three characters indicates permission respectively to
+read, modify, or execute the file as a program. 
+For a  directory,  "execute" permission  means permission is given to search the
+directory  for  a specified filename.  The permission letters are  indicated  as
+follows:
+   r	The file is readable;
+   w	The file is modifiable (writable);
+   x	The file is executable;
+   -	The indicated permission is not granted.
+.
+c s	" -"
+i	prompt
+a f 6	more options \
+	"get the other options in the softkeys" \
+	j p ls_options.1
+i	nomore
+i	help
+a s 1	long list \
+	"list additionally the permissions, #links, owner, size, date of last change" \
+	c r l , e s 1
+a s 2	"sort on" time \
+	"list in order of last modifications" \
+	c r t , e s 2
+a s 3	list all \
+	"list all entries, including \".\" entries" \
+	c r a , e s 3
+a s 4	"size in" blocks \
+	"report the size in blocks (512 characters = one block)" \
+	c r s , e s 4
+a s 5	no contents \
+	"report directory status info, rather than the contents of the directory" \
+	c r d , e s 5
+
+l ls_options.1
+i	nomore
+i	help
+a s 1	reverse sort \
+	"list in reverse order" \
+	c r r , e s 1
+a s 2	access time \
+	"list in order of last access (most recent first)" \
+	c r u , e s 2
+
+l ls_names
+p s	"--> enter names of files and/or directories to be listed "
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j s ex_op
+i	help
+-	@(#)mkdir	1.1
+l mkdir_syntax
+u	"Syntax: mkdir directory ..."
+
+l mkdir
+c s	mkdir
+i	mkdir_syntax
+i	prompt
+t
+Syntax: mkdir directory ...
+
+Mkdir creates specified directories in mode  777.   Standard entries,  `.',  for
+the directory itself, and `..' for its parent, are made automatically.
+
+Mkdir requires write permission in the parent directory.
+.
+a f 7	free input \
+	"lets you complete the command" \
+	j s mkdir_free
+i	help
+a s 1	enter dir. \
+	"lets you enter the names of directories to be made" \
+	j s mkdir_dir
+
+l mkdir_free
+i	mkdir_syntax
+i	free_input
+
+l mkdir_dir
+p s	"--> enter names of directories to be made"
+c s	" "
+a f 7	"no more" names \
+	"denote that you are ready with your input" \
+	j s ex
+i	help
+-	@(#)mv	1.1
+l mv_syntax
+u	"Syntax: mv file1 file2 ; mv file ... directory"
+
+l mv
+c s	mv
+i	mv_syntax
+i	prompt
+t
+Syntax: mv file1 file2
+Syntax: mv file ... directory
+
+Mv moves (changes the name of) file1 to file2.
+
+If file2 already exists,  it  is  removed  before  file1 is moved.  If file2 has
+a mode which forbids writing, mv prints  the mode (see chmod(2)) and  reads  the
+standard  input  to obtain  a  line;  if  the line begins with y, the move takes
+place; if not, mv exits.
+
+In the second form, one or  more  files  are  moved  to the directory with their
+original file-names.
+
+Mv refuses to move a file onto itself.
+
+If file1 and file2 lie on different file  systems,  mv  must copy the  file  and
+delete the original.  In this case the  owner name  becomes  that of the copying
+process and any linking relationship with other files is lost.
+.
+i	help
+a f 7	free input \
+	"lets you complete the command" \
+	j s mv_free
+a s 1	file "to file" \
+	"move (change the name of) file1 to file2" \
+	j p mv_1
+a s 2	file(s) "to dir." \
+	"move file(s) to directory" \
+	j p mv_2
+
+l mv_free
+i	mv_syntax
+i	free_input
+
+l mv_1
+u	"Syntax: mv file1 file2"
+t
+Mv moves (changes the name of) file1 to file2.
+
+If file2 already exists,  it  is  removed  before file1  is moved.  If file2 has
+a mode which forbids writing, mv prints  the mode (see chmod(2)) and  reads  the
+standard  input  to obtain  a  line;  if  the line begins with y, the move takes
+place; if not, mv exits.
+.
+p s	"--> enter name of file to be moved"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p mv_1.1
+i	help
+
+l mv_1.1
+p s	"--> enter name of file to move to"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex
+i	help
+
+l mv_2
+u	"Syntax: mv file ... directory"
+t
+In the second form, one or  more  files  are  moved  to the directory with their
+original file-names.
+.
+p s	"--> enter names of files to be moved"
+c s	" "
+a f 7	"no more" names \
+	"denote that you are ready with your input" \
+	j p mv_2.1
+i	help
+
+
+l mv_2.1
+p s	"--> enter name of directory to move to"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex
+i	help
+-	@(#)pwd	1.1
+l pwd_syntax
+u	"Syntax: pwd"
+
+l pwd
+c s	pwd
+i	pwd_syntax
+i	prompt
+t
+Syntax: pwd
+
+Pwd prints the pathname of the working (current) directory.
+.
+i	execute
+-	@(#)rm	1.2
+l rm_syntax
+u	"Syntax: rm [-fri] file ..."
+
+l rm_text
+t
+Syntax: rm [-fri] file ...
+
+Rm removes the entries for one or more files from  a  directory. If an entry was
+the last link to  the file, the file  is  destroyed.  Removal of a file requires
+write  permission in its directory, but neither read nor write permission on the
+file itself.
+
+If a file has no write permission and  the  standard input  is a  terminal,  its
+permissions are printed and a line is read from the standard input. If that line
+begins with `y' the file is deleted, otherwise the file remains.
+
+Options:
+   -f	Force the removal of files with no write permission.
+   -r	Recursively  delete  the entire contents of the directory as well as the
+	directory itself.
+   -i	Interactively ask to delete each file.
+.
+
+l rm
+c s	rm
+i	rm_syntax
+i	prompt
+i	rm_text
+a f 7	free input \
+	"lets you complete the command" \
+	j s rm_free
+i	help
+a s 1	select options \
+	"lets you select options" \
+	e s 1 , j S rm_options
+a s 2	enter names \
+	"lets you enter the names of files to be removed" \
+	j p rm_names
+
+l rm_free
+i	rm_syntax
+i	free_input
+
+l rm_options
+i	rm_text
+c s	" -"
+i	prompt
+i	help
+i	nomore
+a s 1	force removal \
+	"force the removal of files with no write permission" \
+	c r "f" , e s 1 , e s 3
+a s 2	recurs. delete \
+	"recursively delete the entire contents of the dir. as well as the dir. itself" \
+	c r "r" , e s 2
+a s 3	inter- actively \
+	"interactively ask to delete each file" \
+	c r "i" , e s 1 , e s 3
+
+l rm_names
+p s	"--> enter names of files to be removed"
+c s	" "
+i	help
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex
+-	@(#)rmdir	1.1
+l rmdir_syntax
+u	"Syntax: rmdir directory ..."
+
+l rmdir
+c s	rmdir
+i	rmdir_syntax
+i	prompt
+t
+Syntax: rmdir directory ...
+
+Rmdir removes the entries for the named directories, which must be empty.
+.
+a f 7	free input \
+	"lets you complete the command" \
+	j s rmdir_free
+i	help
+a s 1	enter dir. \
+	"lets you enter the names of directories to be removed" \
+	j s rmdir_dir
+
+l rmdir_free
+i	rmdir_syntax
+i	free_input
+
+l rmdir_dir
+p s	"--> enter names of directories to be removed"
+c s	" "
+a f 7	"no more" names \
+	"denote that you are ready with your input" \
+	j s ex
+i	help
+-	@(#)touch	1.1
+l touch_syntax
+u	"Syntax: touch [-c] file ..."
+
+l touch
+c s	touch
+i	touch_syntax
+i	prompt
+t
+Syntax: touch [-c] file ...
+
+Touch attempts to set the modified date of each  file.  This is  done by reading
+a character from the file and writing it back.
+
+If a file does not exist, an attempt will be made to  create it.
+
+Option:
+   -c	If a file does not exist, do not create file.
+.
+a f 7	free input \
+	"lets you complete the command" \
+	j s touch_free
+i	help
+a s 1	"do not" create \
+	"if a file does not exist, do not create file" \
+	e s 1 , c r " -c"
+a s 2	enter file(s) \
+	"lets you enter the names of files to be touched" \
+	j p touch_files
+
+l touch_free
+i	touch_syntax
+i	free_input
+
+l touch_files
+p s	"--> enter names of files to be touched"
+c s	" "
+i	help
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex
+-	@(#)at	1.2
+l at_syntax
+u	"Syntax: at time [day] [file]"
+
+l at_text
+i	at_syntax
+t
+Syntax: at time [day] [file]
+
+At squirrels away a copy of the named file (standard input  default) to  be used
+as  input  to sh(1)  at a  specified later time.  A cd(1) command to the current
+directory is  inserted at the beginning, followed by assignments to all environ-
+ment variables.  When the script is run, it  uses  the  user and group ID of the
+creator of the copy file.
+
+Standard output or error output is lost unless redirected.
+.
+
+l at
+c s	at
+i	at_syntax
+i	prompt
+i	at_text
+a f 7	free input \
+	"lets you complete the command" \
+	j s at_free
+i	help
+a s 1	enter time \
+	"lets you enter the time at which 'file' should be executed " \
+	j p at_time
+
+l at_free
+i	at_syntax
+i	free_input
+
+l at_time
+t
+The time is 1 to 4 digits, with an optional following `A', `P',  `N'  or `M' for
+AM, PM, noon or midnight. One and two digit numbers are taken to be hours, three
+and four digits to be hours and minutes.  If no letters follow the digits,  a 24
+hour clock time is understood.
+.
+p s	"--> enter the time at which 'file' should be executed"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p at.1
+i	help
+
+l at.1
+i	prompt
+i	at_text
+i	execute
+a f 6	free input \
+	"lets you enter any command text of your own choice" \
+	j s at_free
+a s 1	enter day \
+	"lets you enter the day at which 'file' should be executed " \
+	e s 1 , j S at_day
+a s 2	enter file \
+	"lets you enter the name of the file which should be executed " \
+	e s 1 , e s 2 , j S at_file
+
+l at_day
+i	at_syntax
+t
+The optional day is either
+   (1) a month name  followed  by  a day  number, or
+   (2) a day of the week;
+if the word `week' follows invocation is moved seven days further off.  
+Names of months and days may be recognizably truncated.
+Examples of legitimate commands are
+
+     at 8am jan 24
+     at 1530 fr week
+.
+p s	"--> enter the day at which 'file' should be executed"
+c s	" "
+i	input
+
+
+l at_file
+i	at_syntax
+p s	"--> enter the name of the file which should be executed"
+c s	" "
+i	input
+-	@(#)echo	1.1
+l echo_syntax
+u	"Syntax: echo [-n] [arg] ..."
+
+l echo
+c s	echo
+i	echo_syntax
+i	prompt
+t
+Syntax: echo [-n] [arg] ...
+
+Echo  writes its arguments separated by blanks and terminated by  a  newline  on
+the standard output.  If the flag -n is used, no newline is added to the output.
+
+Echo  is useful for  producing  diagnostics  in  shell  programs and for writing
+constant data on pipes.  To send  diagnostics  to  the  standard error file,  do
+`echo ... 1>&2'.
+.
+i	exec_op
+a f 6	free input \
+	"lets you complete the command" \
+	j p echo_free
+a s 1	no newline \
+	"do not add a newline to the output" \
+	c r " -n" , e s 1
+a s 2	enter arg's \
+	"lets you enter the arguments to be echoed" \
+	e s 1 , e s 2 , j S echo_args
+
+l echo_free
+i	echo_syntax
+i	free_input
+
+l echo_args
+p s	"--> enter arguments to be echoed"
+c s	" "
+i	input
+-	@(#)group3	1.2
+l group3_text
+t
+PROGRAM CONTROL:
+ ps	: process status
+ kill	: kill process
+ wait	: wait for process
+ sleep	: suspend exec
+ ==========================
+ sh	: shell
+ echo	: echo arguments
+ time	: time a command
+ at	: run later
+.
+
+l program_control
+i	group3_text
+i	prompt
+i	help
+a f 6	more "" \
+	"take another subgroup of commands in the softkeys" \
+	j P program_control.1
+i	nomore
+a s 1	process status \
+	"print information about active processes" \
+	j s ps
+a s 2	kill process \
+	"terminate a process with extreme prejudice" \
+	j s kill
+a s 3	"wait for" process \
+	"wait for termination of asynchronously running processes" \
+	j s wait
+a s 4	suspend exec \
+	"suspend execution for a specified time" \
+	j s sleep
+
+l program_control.1
+i	group3_text
+i	prompt
+i	help
+i	nomore
+a s 1	shell "" \
+	"cmd progr. language that executes cmds read from a terminal or a file" \
+	j s sh
+a s 2	"echo ar-" guments \
+	"print the remainder of the command line; useful for diagnostics" \
+	j s echo
+a s 3	"time a" command \
+	"run a command and report timing information on it" \
+	j s time
+a s 4	run later \
+	"execute commands in spec. file at spec. time on spec. day" \
+	j s at
+-	@(#)kill	1.1
+l kill_syntax
+u	"Syntax: kill [-signalnumber] procesid ..."
+
+l kill_text
+t
+Syntax: kill [-signalnumber] procesid ...
+
+Kill sends signal 15 (terminate) to the specified processes. If a  signal number
+preceded by `-' is given as first argument, that signal is sent instead of  ter-
+minate (see signal(2)). This will  kill  processes that do not catch the signal;
+in particular `kill -9 ...' is a sure kill.
+
+By  convention, if  process  number 0 is specified, all members in  the  process
+group (i.e. processes resulting from the current login) are signaled.
+
+The  killed  processes  must  belong to the current user unless he is the super-
+user. To shut the system down and bring it up single user the super-user may use
+`kill  -1  1'; see init(8).
+
+The process number of an asynchronous process  started  with `&' is  reported by
+the shell. Process numbers can also be found by using ps(1).
+.
+
+l kill
+c s	kill
+i	kill_syntax
+i	prompt
+i	kill_text
+a f 7	free input \
+	"lets you complete the command" \
+	j s kill_free
+i	help
+a s 1	enter signalnr \
+	"lets you enter the signal number which is sent to the specified processes" \
+	e s 1 , j S kill_signal
+a s 2	enter procesid \
+	"lets you enter the procesid's (PID) of processes that should be killed" \
+	j p kill_pids
+
+l kill_free
+i	kill_syntax
+i	free_input
+
+l kill_signal
+i	kill_text
+p s	"--> enter signal number"
+c s	" -"
+i	help
+i	input
+
+l kill_pids
+p s	"--> enter the processid's of processes which should be killed"
+i	kill_text
+c s	" "
+i	help
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex
+-	@(#)ps	1.1
+l ps_syntax
+u	"Syntax: ps [alx]"
+
+l ps
+c s	"ps "
+i	ps_syntax
+i	prompt
+t
+Syntax: ps [alx]
+
+Ps is used to provide status information for currently active system processes.
+
+Options:
+   a	For all processe associated with a terminal"
+   l	Long listing format.
+   x	For all processes not associated with a terminal.
+
+If no options are specified, a short form listing of processes  associated  with
+your login terminal will be given. A short form listing contains the process ID,
+tty letter, the cumulative execution time of the process and an approximation to
+the command line.
+
+A  process  that has exited and has a parent, but has not yet been waited for by
+the parent is marked <defunct>.
+.
+a f 5	help longlist \
+	"shows you more information about the long list option" \
+	j S ps_long
+a f 6	free input \
+	"lets you complete the command" \
+	j s ps_free
+i	exec_op
+i	help
+a s 1	"proc" "with tty" \
+	"list information for all processes associated with a terminal" \
+	c r "a" , e s 1
+a s 2	long list \
+	"long listing format is displayed" \
+	c r "l" , e s 2
+a s 3	"proc not" "with tty" \
+	"list information for all processes not associated with a terminal" \
+	c r "x" , e s 3
+
+
+l ps_free
+i	ps_syntax
+i	free_input
+
+l ps_long
+i	prompt
+t
+F	Flags associated with the process. 01: in core; 02: system process;
+	04: locked in core (e.g. for physical I/O); 10: being swapped;
+	20: being traced by another process.
+S	The state of the process. 0: nonexistent; S: sleeping; W: waiting;
+	R: running; I: intermediate; Z: terminated; T: stopped.
+UID	The user ID of the process owner.
+PID	The process ID of the process; as in certain cults it is possible
+	to kill a process if you know its true name.
+PPID	The process ID of the parent process.
+CPU	Processor utilization for scheduling.
+PRI	The priority of the process; high numbers mean low priority.
+NICE	Used in priority computation.
+ADDR	The core address of the process if resident, otherwise the disk address.
+SZ	The size in blocks of the core image of the process.
+WCHAN	The event for which the process is waiting or sleeping; if blank,
+	the process is running.
+TTY	The controlling tty for the process.
+.
+h e
+a f 8	ready return \
+	"" \
+	j r
+-	@(#)sh	1.1
+l sh_syntax
+u	"Syntax: sh	(invoke a sub-shell; see for more information sh(1))"
+
+l sh
+c s	sh
+i	sh_syntax
+i	prompt
+t
+Syntax: sh	(invoke a sub-shell; see for more information sh(1))
+
+The shell, or command language interpreter.
+- Supply arguments to and run any executable program.
+- Redirect standard input, standard output, and standard error files.
+- Pipes: simultaneous  execution  with  output  of  one process connected to the
+	input of another.
+- Compose compound commands using the following:
+	if ... then ... else; case swithes; while loops; for loops over lists;
+	break, continue, and exit; parantheses for grouping.
+- Initiate background processes.
+- Perform shell programs, i.e., command scripts with subtitutable arguments.
+- Construct argument lists from all filenames satisfying specified patterns.
+- Take special action on traps and interrupts.
+- User-settable search path for finding commands.
+- Executes user-settable profile upon login.
+- Optionally announces presence of mail as it arrives.
+- Provides variables and parameters with default setting.
+.
+i	execute
+-	@(#)sleep	1.1
+l sleep_syntax
+u	"Syntax: sleep time"
+
+l sleep_text
+t
+Syntax: sleep time
+
+Sleep  suspends  execution for time seconds.  It  is  used  to execute a command
+after a certain amount of time as in:
+
+     (sleep 105; command)&
+
+or to execute a command every so often, as in:
+
+     while true
+     do
+          command
+          sleep 37
+     done
+.
+
+l sleep
+c s	sleep
+i	sleep_syntax
+i	prompt
+i	sleep_text
+a f 7	free input \
+	"lets you complete the command" \
+	j p sleep_free
+i	help
+a s 1	enter time \
+	"lets you enter the time in seconds to suspend execution" \
+	j p sleep_time
+
+l sleep_free
+i	sleep_syntax
+i	free_input
+
+l sleep_time
+i	sleep_text
+p s	"--> enter the time in seconds to suspend execution"
+c s	" "
+i	help
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex
+-	@(#)time	1.1
+l time_syntax
+u	"Syntax: time command"
+
+l time
+c s	time
+i	time_syntax
+i	prompt
+t
+Syntax: time command
+
+The given command is executed; after it  is  complete, time prints  the  elapsed
+time  during  the  command,  the time spent in the system, and the time spent in
+execution of the command. Times are reported in seconds.
+
+The execution time can depend on what  kind  of  memory the program  happens  to
+land in; the user time in MOS is often half what it is in core.
+
+The times are printed on the diagnostic output stream.
+.
+a f 7	free input \
+	"lets you complete the command" \
+	j p time_free
+i	help
+a s 1	command "" \
+	"lets you enter the command to be timed" \
+	c s " " , j p start
+
+l time_free
+i	time_syntax
+i	free_input
+-	@(#)wait	1.1
+l wait_syntax
+u	"Syntax: wait"
+
+l wait
+c s	wait
+i	wait_syntax
+i	prompt
+t
+Syntax: wait
+
+Wait  until  all  processes  started in background (with &) have completed,  and
+report on abnormal terminations.
+
+Because the wait(2) system call  must  be  executed in the parent  process,  the
+Shell itself executes wait, without creating a new process.
+.
+i	execute
+-	@(#)date	1.1
+l date_syntax
+u	"Syntax: date"
+
+l date
+c s	date
+i	date_syntax
+i	prompt
+t
+Syntax: date
+
+Date command displays the current date and time of day.
+Example of date output:
+   Mon Jul 16 08:54:58 MDT 1984
+.
+i	exec_op
+-	@(#)group4	1.2
+l group4_text
+t
+MISCELLANEOUS:
+ date	: display date
+ who	: who's on system
+ tar	: tape archiver
+ passwd	: change password
+ ===========================
+ mount	: mount filesyst
+ umount	: unmount filesyst
+ stty	: set terminal
+ tty	: terminal name
+.
+
+l miscellaneous
+i	group4_text
+i	prompt
+i	help
+a f 6	more "" \
+	"take another subgroup of commands in the softkeys" \
+	j P miscellaneous.1
+i	nomore
+a s 1	display date \
+	"print and set the date and time" \
+	j s date
+a s 2	"who's on" system \
+	"list on-line user's login name, terminal, and login" \
+	j s who
+a s 3	tape archiver \
+	"save and restore files on streamer tape" \
+	j s tar
+a s 4	change password \
+	"change your password for logging in" \
+	j s passwd
+
+l miscellaneous.1
+i	group4_text
+i	prompt
+i	help
+i	nomore
+a s 1	mount filesyst \
+	"attach a device containing a file system to the tree of directories" \
+	j s mount
+a s 2	unmount filesyst \
+	"remove the file system contained on a device from the tree of directories" \
+	j s umount
+a s 3	set terminal \
+	"report setting of options or set options of a terminal" \
+	j s stty
+a s 4	terminal name \
+	"print your working terminal name" \
+	j s tty
+-	@(#)mount	1.4
+l mount_syntax
+u	"Syntax: mount [special name [-r]]"
+
+l mount_text
+i	mount_syntax
+t
+Syntax: mount [special name [-r]]
+
+Mount announces to the system that a removable  file  system is  present  on the
+device `special'.
+Device `special' should be the name of a block type special (device) file in the
+directory '/dev'.
+The file `name' must exist already;  it must be a directory  (unless the root of
+the mounted file  system  is  not a directory). It becomes the name of the newly
+mounted root.
+
+Option:
+   -r	Indicate that the file system is to be mounted read-only.
+
+`Mount' and `umount' maintain a  table  of  mounted  devices.
+If invoked without an argument, mount prints the table.
+.
+
+l mount
+c s	/etc/mount
+i	mount_text
+i	prompt
+i	execute
+a f 6	free input \
+	"lets you complete the command" \
+	j s mount_free
+a s 1	special "" \
+	"lets you enter the device `special' on which a file system is present" \
+	j p mount.1
+
+l mount_free
+i	mount_syntax
+i	free_input
+
+l mount.1
+i	mount_text
+p s	"--> enter the device `special' on which a removable file system is present"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p mount.2
+i	help
+
+l mount.2
+i	mount_text
+p s	"--> enter the `name' which becomes the root of the newly mounted file system"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p mount.3
+i	help
+
+l mount.3
+i	mount_text
+i	prompt
+i	execute
+a s 1	mount readonly \
+	"indicate that the file system is to be mounted read-only" \
+	c r " -r" , e s 1
+-	@(#)passwd	1.1
+l passwd_syntax
+u	"Syntax: passwd"
+
+l passwd
+c s	passwd
+i	passwd_syntax
+i	prompt
+t
+Syntax: passwd
+
+This command changes (or  installs)  a  password associated with your user name.
+
+The program prompts for the old password and then for the new  one.  The  caller
+must supply both. The new password  must be  typed twice, to forestall mistakes.
+
+New passwords must be at least  four characters long if  they use a sufficiently
+rich alphabet  and  at least six characters long  if monocase.  These rules  are
+relaxed if you are insistent enough.
+
+Only the owner of the name or the super-user  may  change  a password; the owner
+must prove he knows the old password.
+.
+i	execute
+-	@(#)stty	1.4
+l stty_syntax
+u	"Syntax: stty [>/dev/tty..]"
+
+l stty_text
+i	stty_syntax
+t
+Syntax: stty [>/dev/tty..]
+
+Stty  is used  to set up  the I/O options  for a new terminal or to change these
+options. This command  with no arguments reports  the current settings  for your
+terminal.
+For setting of the I/O options see stty(1).
+
+Example:
+   stty >/dev/tty01
+
+displays the current settings for "/dev/tty01".
+.
+
+l stty
+c s	stty
+i	stty_text
+i	prompt
+i	execute
+a f 6	free input \
+	"lets you complete the command" \
+	j s stty_free
+a s 1	other port \
+	"lets you enter the name of the port for which you want to know the setting" \
+	c s " >/dev/tty" , e s 1 , j S stty_port
+
+l stty_free
+i	stty_syntax
+i	free_input
+
+l stty_port
+i	stty_text
+p s	"--> enter the name of the port for which you want to know the current setting"
+c s	""
+i	input
+-	@(#)tar	1.1
+l tar_syntax
+u	"Syntax: tar <funtion letter>[function modifier] [name ...]"
+p r	"--> enter command text with help of help texts"
+
+l tar
+i	tar_syntax
+c s	"tar "
+t
+Syntax: tar [key] [name ...]    ( key ::= <function letter>[function modifier] )
+
+Tar  saves and  restores files on magtape. Its actions are controlled by the key
+argument.  The key  is  a string of characters  containing  at most one function
+letter  and  possibly one or more function  modifiers.  Other arguments  to  the
+command  are  file or directory names specifying which files are to be dumped or
+restored.  In all cases,  appearance of a directory name refers to the files and
+(recursively) subdirectories of that directory.
+
+For this command the softkey package only will give you some help texts.
+.
+h e
+i	exec_op
+a s 1	function letter \
+	"this key lets you see a help text about the funtion letters" \
+	j S tar_letter
+a s 2	function modifier \
+	"this key lets you see a help text about the funtion modifiers" \
+	j S tar_modifier
+
+l tar_letter
+i	tar_syntax
+t
+The function portion of the key is specified by one of the following letters:
+
+   x	The named files are extracted from the tape. If the named file matches a
+	directory  whose contents had been written onto the tape, this directory
+	is  (recursively) extracted.  The owner, modification time, and mode are
+	restored (if possible). If no file argument is given, the entire content
+	of the tape is extracted.  Note  that if multiple entries specifying the
+	same file are on the tape, the last one overwrites all earlier.
+
+   t	The names  of the specified files are listed each time they occur on the
+	tape.  If  no file argument  is given,  all of the names on the tape are
+	listed.
+
+   c	Create a new tape;  writing  begins on the beginning of the tape instead
+	of after the last file.
+.
+h e
+a f 8	ready return \
+	"" \
+	j r
+
+l tar_modifier
+i	tar_syntax
+t
+The following characters may be used in addition to the function letter:
+   v	Normally tar does its work silently. The v (verbose) option causes it to
+	type  the  name of each file  it treats preceded by the function letter.
+	With  the t function,  v gives  more  information about the tape entries
+	than just the name.
+   w	causes  tar  to print the action to be taken followed by file name, then
+	wait for  user confirmation.  If a word beginning with `y' is given, the
+	action is performed. Any other input means don't do it.
+   f	causes  tar  to use the next argument as the name of the archive instead
+	of /dev/rstr.  If the name  of the file  is `-',  tar writes to standard
+	output or reads from standard input, whichever is appropriate. Thus, tar
+	can  be used as the head or tail of a filter chain .Tar can also be used
+	to move hierarchies with the command:
+		cd fromdir; tar cf - . | (cd todir; tar xf -)
+   b	causes  tar  to use  the next argument  as  the blocking factor for tape
+	records. The default is 1, the maximum is 20. This option should only be
+	used  with  raw  magnetic tape archives (See f above). The block size is
+	determined automatically when reading tapes (key letters `x' and `t').
+.
+h e
+a f 8	ready return \
+	"" \
+	j r
+-	@(#)tty	1.1
+l tty_syntax
+u	"Syntax: tty"
+
+l tty
+c s	tty
+i	tty_syntax
+i	prompt
+t
+Syntax: tty
+
+Tty prints the pathname of the user's terminal.
+.
+i	exec_op
+-	@(#)umount	1.4
+l umount_syntax
+u	"Syntax: umount special"
+
+l umount_text
+i	umount_syntax
+t
+Syntax: umount special
+
+Umount announces to the system that the removable file system previously mounted
+on device `special' is to be removed.
+
+Device `special' should be the name of a block type special (device) file in the
+directory '/dev'.
+.
+
+l umount
+c s	/etc/umount
+i	umount_text
+i	prompt
+i	help
+a f 7	free input \
+	"lets you complete the command" \
+	j s umount_free
+a s 1	special "" \
+	"lets you enter the device `special' on which a file system is present" \
+	j p umount.1
+
+l umount_free
+i	umount_syntax
+i	free_input
+
+l umount.1
+i	umount_text
+p s	"--> enter the device `special' on which a removable file system is present"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex
+i	help
+-	@(#)who	1.2
+l who_syntax
+u	"Syntax: who [am I]"
+
+l who
+c s	who
+i	who_syntax
+i	prompt
+t
+Syntax: who [am I]
+
+Who,  without  an argument,  lists the login name, terminal name, and login time
+for each current UNIX user.
+
+With two arguments, as in `who am  I'  (and  also  `who are you'), who tells who
+you are logged in as.
+.
+i	exec_op
+a s 1	who "am I" \
+	"tells you as whom you are logged in" \
+	c s " am I" , e s 1
+-	@(#)getport	1.3
+l getport_syntax
+u	"Syntax: get/putport [-sspeed] port [file]"
+
+l getport_text
+i	getport_syntax
+t
+Syntax: get/putport [-sspeed] port [file]
+
+- In conjunction, getport and putport transfer a file from one (UNIX) system  to
+  another. The transfer of data is checked  for errors and in case of a detected
+  error a  retransmission will be done.
+- Getport takes data from the terminal port specified by  port and sends data to
+  standard output or if specified to file.
+- Putport  takes  data  from standard input or if specified from file  and sends
+  data to the terminal port specified by port.
+- Getport  should always  be started before putport.  Port (two characters to be
+  appended to `/dev/tty') specifies the terminal.
+
+Option:
+   -sspeed The -s option may be used to specify  the  baudrate  in decimal  (out
+	of the list specified in  tty(4), default 4800).
+
+For more options see GETPORT.1. (SEE ALSO REMOTE.1)
+.
+
+l getport
+c s	getport
+i	getport_text
+i	prompt
+a f 7	free input \
+	"lets you complete the command" \
+	j s getport_free
+i	help
+a s 1	specify baudrate \
+	"lets you specify the baudrate (default 4800)" \
+	e s 1 , j S getport_baud
+a s 2	enter port \
+	"lets you enter the port name to specify the line" \
+	j p getport.1
+
+l getport_free
+i	getport_text
+i	free_input
+
+l getport.1
+i	getport_text
+p s	"--> enter port name (two characters to be appended to `/dev/tty')"
+c s	" "
+i	help
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p getport.2
+
+l getport.2
+i	getport_syntax
+i	prompt
+t
+Getport sends data to standard output or ,if specified, to a file.
+.
+i	exec_op
+a s 1	enter file \
+	"lets you enter name of file to which you want to send data" \
+	j p getport_file
+
+l getport_file
+i	getport_text
+p s	"--> enter name of file to which you want to send data"
+c s	" "
+i	help
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex
+
+l getport_baud
+i	getport_text
+p s	"enter baudrate (50,75,110,134.5,150,200,300,600,1200,1800,2400,4800,9600)"
+c s	" -s"
+i	input
+-	@(#)group5	1.2
+l group5_text
+t
+COMMUNICATION:
+ mail	: mail a message
+ write	: write to user
+ mesg	: inhibit messages
+ ==========================
+ remote	: call up a system
+ getport: get file (port)
+ putport: put file (port)
+.
+
+l communication
+i	group5_text
+i	prompt
+i	help
+a f 6	more "" \
+	"take another subgroup of commands in the softkeys" \
+	j P communication.1
+i	nomore
+a s 1	"mail a" message \
+	"send or receive electronic mail among users" \
+	j s mail
+a s 2	"write to" user \
+	"establish direct terminal communication with another user" \
+	j s write
+a s 3	inhibit messages \
+	"permit or deny messages from WRITE" \
+	j s mesg
+
+l communication.1
+i	group5_text
+i	prompt
+i	help
+i	nomore
+a s 1	"call up" "a system" \
+	"call up another system; transparent interface to remote machine" \
+	j s remote
+a s 2	"get file" (port) \
+	"get a file from another system" \
+	j s getport
+a s 3	"put file" (port) \
+	"transfer a file to another system" \
+	j s putport
+-	@(#)mail	1.1
+l mail_syntax
+u	"Syntax: mail [user ...]"
+
+l mail
+c s	mail
+i	mail_syntax
+i	prompt
+t
+Syntax: mail [user ...]
+
+- Mail makes it possible to communicate with other users in your system.
+- Mail  with  no argument  prints a user's mail, message-by-message, in last-in,
+  first-out order. Mail asks what to do. '?' causes  printing of  a command sum-
+  mary.
+- When 'users' are named, mail takes the standard input up to an end-of-file (or
+  a line with just `.') and adds it to each user's `mail'  file. The message  is
+  preceded by the sender's name and  a postmark.  Lines that look like postmarks
+  are  prepended  with `>'.  A  'user' is  usually  a  user name  recognized  by
+  login(1).
+- Each user owns his own mailbox, which  is  by  default  generally readable but
+  not writable. The command does not  delete  an empty  mailbox  nor  change its
+  mode, so a  user  may
+  make it unreadable if desired.
+- When a user logs in he is informed of the presence of mail.
+.
+i	execute
+a f 6	free input \
+	"lets you complete the command" \
+	j p mail_free
+a s 1	enter users \
+	"lets you enter one or more names of users you want to send mail to" \
+	j p mail_users
+
+l mail_free
+i	mail_syntax
+i	free_input
+
+l mail_users
+i	mail_syntax
+p s	"--> enter the names of users you want to send mail to"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex_i
+i	help
+-	@(#)mesg	1.1
+l mesg_syntax
+u	"Syntax: mesg [n | y]"
+
+l mesg
+c s	mesg
+i	mesg_syntax
+i	prompt
+t
+Mesg with argument 'n' forbids  messages via write(1) by revoking non-user write
+permission on the user's terminal.
+
+Mesg with argument 'y' reinstates permission.
+
+All by itself, mesg reports the current state without changing it.
+.
+a f 6	free input \
+	"lets you complete the command" \
+	j s mesg_free
+i	execute
+a s 1	deny messages \
+	"forbid messages via write(1) " \
+	c r " n" , e s 1 , e s 2
+a s 2	permit messages \
+	"reinstate messages via write(1) " \
+	c r " y" , e s 1 , e s 2
+
+
+l mesg_free
+i	mesg_syntax
+i	free_input
+-	@(#)putport	1.3
+l putport
+c s	putport
+i	getport_text
+i	prompt
+a f 7	free input \
+	"lets you complete the command" \
+	j s getport_free
+i	help
+a s 1	specify baudrate \
+	"lets you specify the baudrate (default 4800)" \
+	e s 1 , j S getport_baud
+a s 2	enter port \
+	"lets you enter the port name to specify the line" \
+	j p putport.1
+
+l putport.1
+i	getport_text
+p s	"--> enter port name (two characters to be appended to `/dev/tty')"
+c s	" "
+i	help
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p putport.2
+
+l putport.2
+i	getport_syntax
+i	prompt
+t
+Putport takes data from standard input or if specified from file.
+.
+i	execute
+a s 1	enter file \
+	"lets you enter the name of the file from which data should be read" \
+	j p putport_file
+
+l putport_file
+i	getport_text
+p s	"--> enter the name of the file from which data should be read"
+c s	" "
+i	help
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex
+-	@(#)remote	1.3
+l remote_syntax
+u	"Syntax: remote [-sspeed] [-h] [-o | -e] port"
+
+l remote
+c s	remote
+i	remote_syntax
+i	prompt
+t
+Syntax: remote [-sspeed] [-h] [-o | -e] port
+
+Remote calls up another UNIX system, a terminal, or possibly a non-UNIX  system.
+It  manages  an  interactive conversation with possible transfers of files  (see
+remote.1).
+
+Options:
+   -s	Specify the baudrate in decimal (out  of  the list specified in tty(4)).
+	4800 is the default value.
+   -h	Emulate  local echo,  supporting calls  to other computer systems  which
+	expect terminals to be in half-duplex mode.
+  -e|-o	Generate  even (odd) parity  for  data  sent to  the remote  (default no
+	parity).
+
+Portname (two characters to be appended to `/dev/tty') specifies the terminal.
+
+SEE ALSO manual pages of REMOTE(1).
+.
+a f 7	free input \
+	"lets you complete the command" \
+	j s remote_free
+i	help
+a s 1	specify baudrate \
+	"lets you specify the baudrate (default 4800)" \
+	e s 1 , j S remote_baud
+a s 2	local echo \
+	"emulate local echoing" \
+	e s 2 , c r " -h"
+a s 3	even parity \
+	"generate even parity for data sent to the remote" \
+	e s 3 , e s 4 , c r " -e"
+a s 4	odd parity \
+	"generate odd parity for data sent to the remote" \
+	e s 3 , e s 4 , c r " -o"
+a s 5	enter port \
+	"lets you enter the port name to specify the terminal" \
+	j p remote.1
+
+l remote_free
+i	remote_syntax
+i	free_input
+
+l remote.1
+i	remote_syntax
+p s	"--> enter port name (two characters, to be appended to `/dev/tty')"
+c s	" "
+i	help
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p ex
+
+l remote_baud
+i	remote_syntax
+p s	"enter baudrate (50,75,110,134.5,150,200,300,600,1200,1800,2400,4800,9600)"
+c s	" -s"
+i	input
+-	@(#)write	1.4
+l write_syntax
+u	"Syntax: write user [ttyname]"
+
+l write_text
+i	write_syntax
+t
+Syntax: write user [ttyname]
+
+- Write  copies lines  from your terminal  to that of another user.  When  first
+  called, it sends the message
+     Message from yourname yourttyname...
+- The  recipient of the message  should write back at this point.  Communication
+  continues  until an end of file  is read  from the terminal or an interrupt is
+  sent. At that point write writes `EOT' on the other terminal and exits.
+- If  you want  to write  to a user who is logged in more than once, the ttyname
+  argument may be used to indicate the appropriate terminal name.
+- Permission to write may be denied or granted by use of the mesg command.
+- The following protocol  is suggested for using write:  when you first write to
+  another user,  wait for him  to write back before starting to send. Each party
+  should  end each message with a distinctive signal - (o) for `over' is conven-
+  tional - that the other may reply. (oo) for `over and out'  is suggested  when
+  conversation is about to be terminated.
+.
+
+l write
+c s	write
+i	write_text
+i	prompt
+a f 7	free input \
+	"lets you complete the command" \
+	j p write_free
+i	help
+a s 1	enter user \
+	"lets you enter the name of the user you want to communicate with" \
+	j p write_user
+
+l write_free
+i	write_text
+i	free_input
+
+l write_user
+i	write_text
+p s	"--> enter the name of the user you want to communicate with"
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j p write.1
+i	help
+
+l write.1
+i	write_text
+i	prompt
+i	execute
+a s 1	enter ttyname \
+	"lets you enter the terminal name of the recipient" \
+	e s 1 , j S write_tty
+
+l write_tty
+i	write_text
+p s \
+"--> enter the terminal name of the recipient (console, tty00, ...) "
+c s	" "
+a f 7	input ready \
+	"denote that you are ready with your input" \
+	j r
+i	help
+-	@(#)comp_asmb	1.4
+-	---------- c_host ----------
+l	c_host
+i	c_host_syntax
+i	prompt
+i	help
+a f 7	free input \
+	"lets you enter any command of your own choice" \
+	j p c_host_free
+a s 1	"load mod" name \
+	"specify a name for the load module, instead of 'a.out'"\
+	e s 1 , e s 2 , j S comb_object
+a s 2	phase option \
+	"instead of generating a load module, specify an earlier phase to stop" \
+	e s 1 , e s 2 , j S c_host_phase
+a s 3	cpp options \
+	"select options for the C preprocessor" \
+	e s 3 , j S cpp
+a s 4	link options \
+	"select options for the linker" \
+	e s 4 , j S c_host_ld
+a s 5	verbose options \
+	"specify the verbosity of the compiler" \
+	e s 5 , j S comb_verbose
+a s 6	source names \
+	"specify a list of source file names and libraries to be compiled" \
+	j s src_names ack_execute
+-	---------- c_host_free ----------
+l	c_host_free
+i	c_host_syntax
+i	free_kill
+-	---------- c_host_phase ----------
+l	c_host_phase
+i	c_host_syntax
+i	prompt
+i	help
+a s 1	cpp only \
+	"run only the C preprocessor" \
+	c s " -c.i" , j r
+a s 2	"up to" assembly \
+	"generate assembly code" \
+	c s " -c.s" , j r
+a s 3	"up to" object \
+	"generate object code, but don't link" \
+	c s " -c" , j r
+-	---------- c_host_ld ----------
+l	c_host_ld
+i	prompt
+i	help
+i	nomore
+a s 1	strip namelist \
+	"strip the namelist off the load module after linking" \
+	e s 1 , c r " -s"
+a s 2	shared text \
+	"generate a load module with sharable and write-protected text segment" \
+	e s 2 , e s 3 , c r " -n"
+a s 3	separate i-d \
+	"generate a load module with separate instruction and data address spaces" \
+	e s 2 , e s 3 , c r " -i"
+-	---------- c_host_syntax ----------
+l	c_host_syntax
+u	"syntax: cc [-o name][-c[.phase]][-vnumber][cpp flags][link flags] source ..."
+-	---------- hll_X ----------
+l	hll_X
+i	hll_X_syntax
+i	prompt
+i	help
+a f 7	free input \
+	"lets you enter any command of your own choice" \
+	j p hll_X_free
+a s 1	"load mod" name \
+	"specify a name for the load module, instead of 'a.out'"\
+	e s 1 , e s 2 , j S comb_object
+a s 2	phase option \
+	"instead of generating a load module, specify an earlier phase to stop" \
+	e s 1 , e s 2 , j S hll_X_phase
+a s 3	cpp options \
+	"select options for the C preprocessor" \
+	e s 3 , j S cpp
+a s 4	combine options \
+	"select options for the combiner" \
+	e s 4 , j S comb
+a s 5	verbose options \
+	"specify the verbosity of the compiler" \
+	e s 5 , j S comb_verbose
+a s 6	source names \
+	"specify a list of source file names and libraries to be compiled" \
+	j s src_names ack_execute
+-	---------- hll_X_free ----------
+l	hll_X_free
+i	hll_X_syntax
+i	free_kill
+-	---------- hll_X_phase ----------
+l	hll_X_phase
+i	hll_X_syntax
+i	prompt
+i	help
+a s 1	cpp only\
+	"run only the C preprocessor" \
+	c s " -c.i" , j r
+a s 2	"up to" assembly \
+	"generate assembly code, but don't combine" \
+	c s " -c" , j r
+-	---------- comb ----------
+l	comb
+i	prompt
+i	help
+i	nomore
+a s 1	symbolic info \
+	"specify the kind of symbolic debug info generated" \
+	e s 1 , j S comb_symb
+a s 2	listing control \
+	"specify the kind of listing generated by the combiner" \
+	e s 2 , j S comb_list
+-	---------- comb_symb ----------
+l	comb_symb
+t
+The "-s" option controls the amount of symbolic debug information generated. The
+"-s" should be followed  by an octal number.   The bits in this number  have the
+following meaning:
+
+    001: external symbols
+    002: local symbols
+    003: local, compiler generated lables
+    010: symbols defined in .symb pseudo instructions
+    020: records for .line and .file statements
+    040: section names
+
+The default is 073: all except local compiler labels.
+.
+p s	"--> enter octal code for symbolic debug info generation "
+c s	" -s"
+i	input
+-	---------- comb_list ----------
+l	comb_list
+t
+The "-d" option  controls the listing.  The default is no listing.  It should be
+followed by an octal number. Each bit controls part of the listing as follows:
+
+    0001: addresses in pass 1
+    0002: generated code in pass 1
+    0004: not used
+    0010: addresses is pass 2
+    0020: generated code in pass 2
+    0040: source lines in pass 2
+    0100: addresses in pass 3
+    0200: generated code in pass 3
+    0400: source lines in pass 3
+    1000: force .list and ignore .nolist
+
+Bits 0 to 8 control the listing format  and bit 9 forces a complete listing.  If
+the octal number is omitted or is 0000, it is interpreted as 0700. If it is 1000
+it is interpreted as 1700.  Note that "-d" alone is not enough to get a listing.
+A .list pseudo is also needed (unless bit 9 in the octal number is set).
+.
+p s	"--> enter octal code for listing generation "
+c s	" -d"
+i	input
+-	---------- hll_X_syntax ----------
+l	hll_X_syntax
+u	"syntax: name [-o name][-c[.phase]][-vnumber][cpp flags][comb flags] source ..."
+-	---------- comb_object ----------
+l	comb_object
+p s	"--> enter a name for the load module "
+c s	" -o "
+i	input
+-	---------- comb_verbose ----------
+l	comb_verbose
+i	prompt
+i	help
+a s 1	no verbose \
+	"no feedback about the transformations in progress" \
+	c s " -v0" , j r
+a s 2	file names \
+	"give file name for transformed arguments" \
+	c s " -v1" , j r
+a s 3	"names +" transf. \
+	"give transformation and file name per transformation" \
+	c s " -v2" , j r
+a s 4	all argum. \
+	"give complete argument list per transformation" \
+	c s " -v3" , j r
+a s 5	argum. only \
+	"complete argument list per transformation, but transf. are not carried out" \
+	c s " -v4" , j r
+-	---------- cpp ----------
+l	cpp
+i	prompt
+i	help
+i	nomore
+a s 1	define symbol \
+	"allows you to define a symbol, as with a '#define' statement" \
+	c s " -D" , j s cpp_symbol
+a s 2	undefine symbol \
+	"allows you to undefine a symbol, as with a '#undef' statement" \
+	c s " -U" , j s cpp_symbol
+a s 3	include dir \
+	"specify a directory where '#include' files should be looked for" \
+	c s " -I" , j s cpp_name
+-	---------- cpp_symbol ----------
+l	cpp_symbol
+t
+The -D option can have two formats:
+    -Dname=definition
+    -Dname
+
+Both formats define the name to the preprocessor, as if by "#define". If no def-
+inition is given, the name is defined as 1.
+
+The -U option has one format:
+	-Uname
+
+This removes an initial definition of name.
+.
+p s	"--> enter symbol "
+c s	""
+i	input
+-	---------- cpp_name ----------
+l	cpp_name
+p s	"--> enter name of directory where '#include' files should be taken from "
+c s	""
+i	input
+-	---------- src_names ----------
+l	src_names
+p s	"--> enter the names of the source files and libraries to be transformed "
+c s	" "
+i	input
+-	---------- ack_execute ----------
+l	ack_execute
+i	prompt
+i	exec_kill
+-	---------- pas ----------
+l	pas
+i	pas_syntax
+i	prompt
+i	help
+a f 7	free input \
+	"lets you enter any command of your own choice" \
+	j p pas_free
+a s 1	enter name \
+	"lets you enter the name of a source module to be compiled" \
+	j s pas_name pas_option
+-	---------- pas_option ----------
+l	pas_option
+i	pas_syntax
+i	prompt
+i	exec_kill
+a f 6	free input \
+	"lets you enter any command of your own choice" \
+	j p pas_free
+a s 1	select options \
+	"lets you select options for the invokation of the compiler" \
+	e s 1 , j S pas_opt_1
+-	---------- pas_opt_1 ----------
+l	pas_opt_1
+i	pas_syntax
+i	prompt
+i	help
+i	nomore
+a f 6	more "" \
+	"have more options shown by the softkeys" \
+	j P pas_opt_2
+a s 1	check option \
+	"specify whether run-time checks have to be performed" \
+	e s 1 , j S pas_opt_check
+a s 2	object option \
+	"specify options for the object and debug file" \
+	e s 2 , j S pas_opt_object
+a s 3	list options \
+	"specify options for the listing" \
+	e s 3 , j S pas_opt_list
+a s 4	list destin. \
+	"specify the destination of the listing" \
+	c r " lisd" , e s 4 , j S listing_dir
+a s 5	report option \
+	"specify whether you want an error report on your terminal" \
+	e s 5 , j S pas_opt_report
+-	---------- pas_opt_2 ----------
+l	pas_opt_2
+i	pas_syntax
+i	prompt
+i	help
+i	nomore
+a f 6	more "" \
+	"have more options shown by the softkeys" \
+	j P pas_opt_1
+a s 1	include spec. \
+	"specify the mapping from an %INCLUDE statement to a directory" \
+	j S pas_opt_incl_name
+a s 2	stack option \
+	"specify the stack size" \
+	e s 2 , j S pas_opt_stack
+a s 3	heap option \
+	"specify the heap size" \
+	e s 3 , j S pas_opt_heap
+a s 4	map option \
+"print a data and statement map for the prog. block and each proc. and func." \
+	c r " map" , e s 4
+a s 5	real precis. \
+	"specify the precicion of the reals used" \
+	e s 5 , j S pas_opt_real
+-	---------- pas_name ----------
+l	pas_name
+i	pas_syntax
+p s	"--> enter the name of a source module to be compiled"
+c s	" "
+i	help
+a f 7	name ready \
+	"select this one when you've finished entering a name" \
+	j r
+-	---------- pas_opt_check ----------
+l	pas_opt_check
+i	prompt
+i	help
+a s 1	check "" \
+	"perform run-time checks as specified by %CHECK and %NOCHECK" \
+	c r " check" , j r
+a s 2	nocheck "" \
+	"don't perform run-time checks" \
+	c r " nocheck" , j r
+-	---------- pas_opt_object ----------
+l	pas_opt_object
+i	pas_syntax
+i	prompt
+i	help
+a s 1	obj "" \
+	"create an object (':o') file" \
+	c r " obj=." , j r
+a s 2	objdeb "" \
+	"create an object (':o') and a debug (':a') file" \
+	c r " objdeb=." , j r
+a s 3	noobj "" \
+	"don't create an object or a debug file" \
+	c r " noobj" , j r
+-	---------- pas_opt_list ----------
+l	pas_opt_list
+i	pas_syntax
+i	prompt
+i	help
+i	nomore
+a s 1	list object \
+	"produce an object listing as specified by %LISO and %NOLISO" \
+	c r " liso" , e s 1 , e s 2
+a s 2	"no list" object \
+	"don't produce an object listing (default)" \
+	c r " noliso" , e s 1 , e s 2
+a s 3	list include \
+"list source lines from include files as specified by %LISI and %NOLISI" \
+	c r " lisi" , e s 3 , e s 4
+a s 4	"no list" include \
+	"don't list source lines from include files" \
+	c r " nolisi" , e s 3 , e s 4
+a s 5	list source \
+	"list source statements as specified by %LISS and %NOLISS (default)" \
+	c r " liss" , e s 5 , e s 6
+a s 6	"no list" source \
+	"don't list source statements" \
+	c r " noliss" , e s 5 , e s 6
+-	---------- pas_opt_report ----------
+l	pas_opt_report
+i	pas_syntax
+i	prompt
+i	help
+a s 1	report "" \
+	"produce an error report on the vdu" \
+	c r " report" , j r
+a s 2	no report \
+	"don't produce an error report on the vdu" \
+	c r " noreport" , j r
+-	---------- pas_opt_incl_name ----------
+l	pas_opt_incl_name
+i	pas_syntax
+p s	"--> enter the symbolic name used in an %INCLUDE statement "
+c s	" "
+i	help
+a f 7	name ready \
+	"select this one when you've finished entering a name" \
+	j p pas_opt_incl_dir
+-	---------- pas_opt_incl_dir ----------
+l	pas_opt_incl_dir
+i	pas_syntax
+p s	"--> enter directory name "
+c s	=
+i	help
+a f 7	name ready \
+	"select this one when you've finished entering a name" \
+	j r
+-	---------- pas_opt_stack ----------
+l	pas_opt_stack
+p s	"--> enter the desired stack size in bytes "
+c s	" stack="
+i	pas_syntax
+i	input
+-	---------- pas_opt_heap ----------
+l	pas_opt_heap
+p s	"--> enter the desired heap size in bytes "
+c s	" heap="
+i	pas_syntax
+i	input
+-	---------- pas_opt_real ----------
+l	pas_opt_real
+i	pas_syntax
+i	prompt
+i	help
+a s 1	single "" \
+	"specify single precision for reals" \
+	c r " single" , j r
+a s 2	double "" \
+	"specify double precision for reals" \
+	c r " double" , j r
+a s 3	extended "" \
+	"specify extended precision for reals" \
+	c r " extended" , j r
+-	---------- pas68000 ----------
+l	pas68000
+i	prompt
+i	help
+a s 1	target compiler \
+	"invoke the target pascal compiler for the 68000" \
+	c r pas68000 , j p pas
+i	pas_other
+-	---------- pas6809 ----------
+l	pas6809
+i	prompt
+i	help
+a s 1	target compiler \
+	"invoke the target pascal compiler for the 6809" \
+	c r pas6809 , j p pas
+i	pas_other
+-	---------- pas8085 ----------
+l	pas8085
+i	prompt
+i	help
+a s 1	target compiler \
+	"invoke the target pascal compiler for the 8085" \
+	c r pas8085 , j p pas
+i	pas_other
+-	---------- pas_other ----------
+l	pas_other
+a s 2	host compiler \
+	"invoke the pascal compiler for the host" \
+	c r pashost , j p pas
+a s 3	ipascal "" \
+	"invoke the interpreter for pascal on the host" \
+	j p ipascal_exec
+-	---------- ipascal_exec ----------
+l	ipascal_exec
+c s	ipascal
+i	prompt
+i	exec_kill
+-	---------- pas_free ----------
+l	pas_free
+i	pas_syntax
+i	free_kill
+-	---------- pas_syntax ----------
+l	pas_syntax
+u	"syntax: pas<name> source [option] ..."
+-	---------- ack_as ----------
+l	ack_as
+i	ack_as_syntax
+i	prompt
+i	help
+a f 7	free input \
+	"lets you enter any command of your own choice" \
+	j p ack_as_free
+a s 1	"load mod" name \
+	"specify a name for the load module, instead of 'a.out'"\
+	e s 1 , j S comb_object
+a s 2	verbose options \
+	"specify the verbosity of the assembler" \
+	e s 2 , j S comb_verbose
+a s 3	symbolic info \
+	"specify the kind of symbolic debug info generated" \
+	e s 3 , j S comb_symb
+a s 4	listing control \
+	"specify the kind of listing generated by the assembler" \
+	e s 4 , j S comb_list
+a s 5	source names \
+	"specify a list of source file names and libraries to be assembled" \
+	j s src_names ack_execute
+-	---------- ack_as_free ----------
+l	ack_as_free
+i	ack_as_syntax
+i	free_kill
+-	---------- ack_as_syntax ----------
+l	ack_as_syntax
+u	"syntax: name [-o name][-vnumber][-snumber][-dnumber] source ..."
+-	---------- asm ----------
+l	asm
+i	asm_help
+i	asm_syntax
+i	prompt
+i	help
+a f 7	free input \
+	"lets you enter any command of your own choice" \
+	j p asm_free
+a s 1	enter name \
+	"lets you enter the name of a source module to be assembled" \
+	j s asm_name asm_option
+-	---------- asm_option ----------
+l	asm_option
+i	asm_help
+i	asm_syntax
+i	prompt
+i	exec_kill
+a f 6	free input \
+	"lets you enter any command of your own choice" \
+	j p asm_free
+a s 1	object option \
+	"lets you specify options for the object and assembler debug file" \
+	e s 1 , j S asm_object
+a s 2	list option \
+	"lets you specify options for the listing file" \
+	e s 2 , j S asm_list
+a s 3	search option \
+	"lets you specify where to search for macros" \
+	e s 3 , j S asm_search
+-	---------- asm_object ----------
+l	asm_object
+t
+The  object option  allows  you to specify that you either want or don't want to
+get an object file and an assembler debug file.
+
+The possible values are 'obj', 'objdeb' and 'noobj'.
+
+In  the first case  you get an object file '<name>:o', where <name> is the first
+parameter of the asm command.
+
+In the second case you get an object file and also a debug file '<name>:a'. This
+is the default case.
+
+In the third case you don't get an object or a debug file.
+.
+i	asm_syntax
+i	prompt
+i	help
+a s 1	obj "" \
+	"create an object (':o') file" \
+	c r " obj=." , j r
+a s 2	objdeb "" \
+	"create an object (':o') and a assembler debug (':a') file" \
+	c r " objdeb=." , j r
+a s 3	noobj "" \
+	"don't create an object or a assembler debug file" \
+	c r " noobj" , j r
+-	---------- asm_list ----------
+l	asm_list
+t
+The list option allows you to specify what kind of listing file you want or that
+you don't  want to get  a listing file.  The listing file may contain a assembly
+listing, a cross-reference listing and error messages.
+The listing file is named '<name>:p', where <name> is the first parameter of the
+assemble command.
+
+The  possible option values are  'lis', 'lisx', 'lise' and 'nolis'.  The default
+value is 'lis'.
+
+The table shows what you get in the listing file for each of these values.
+
+            assembly listing    cross ref    error mesg
+    lis         X                                X
+    lisx        X                   X            X
+    lise                                         X
+    nolis       no listing file is produced
+.
+i	asm_syntax
+i	prompt
+i	help
+a s 1	lis "" \
+	"get standard listing file" \
+	c r " lis" , j p listing_dir
+a s 2	lisx ""\
+	"get listing file with cross reference" \
+	c r " lisx" , j p listing_dir
+a s 3	lise ""\
+	"get listing file with error messages only" \
+	c r " lise" , j p listing_dir
+a s 4	"no list" file \
+	"select this one if you don't want a listing file" \
+	c r " nolis" , j r
+-	---------- asm_search ----------
+l	asm_search
+t
+The  search option  allows  you to specify  the directories  where the assembler
+should look for macro files.  You can also specify that  no searching  should be
+done.
+
+The possible option values are 'src[=<directory list>]' and 'nosrc'.
+
+In the first case there is an optional directory list parameter. The default for
+this parameter is '=.', so if you select 'src' without a parameter, searching is
+done in your working directory.
+The directory list is a comma separated list of up to three directory names. The
+list may not be empty.
+
+If you  select  'nosrc',  no searching for macros  is done.  This is the default
+option value.
+.
+i	asm_syntax
+i	prompt
+i	help
+a s 1	src "" \
+	"search in working directory for macros" \
+	c r " src" , j r
+a s 2	"src with" "dir list" \
+	"search in specified directories for macros" \
+	c r " src=" , j p asm_dirlist
+a s 3	nosrc "" \
+	"don't search for macros" \
+	c r " nosrc" , j r
+-	---------- asm_name ----------
+l	asm_name
+t
+You should enter the name of the source module to be assembled. Exactly one name
+should be specified.
+
+The  name of the file  on which  the source module resides should end in ':s' or
+':S'.
+
+In specifying the name here, this extension can be omitted. In this case ':s' is
+assumed to be the extension.
+
+The  name is used  for the object,  debug and listing files as well.  Instead of
+':s', these files get the extensions ':o', ':a' and ':p' respectively.
+.
+i	asm_syntax
+p s	"--> enter name of source module to be assembled"
+c s	" "
+i	help
+a f 7	name ready \
+	"select this one when you've finished entering a name" \
+	j r
+-	---------- asm_dirlist ----------
+l	asm_dirlist
+t
+You  should  enter  a comma separated list of at least one and at most three di-
+rectory names where searching for macros should be performed.
+
+The list should not contain any spaces.
+.
+p s	"--> enter directory list "
+c s	""
+i	help
+a f 7	list ready \
+	"select this one when you've finished entering the list" \
+	j r
+-	---------- asm_help ----------
+l	asm_help
+t
+The assembler creates an object module out of a source module.
+
+The  assembler is an interactive program.  The commands which can be used in the
+dialogue  with  the assembler  are  explained  in  the User Manual Vol 1 and the
+manuals for each particular assembler.
+.
+-	---------- asm_free ----------
+l	asm_free
+i	asm_syntax
+i	free_kill
+-	---------- asm_syntax ----------
+l	asm_syntax
+u	"Syntax: asm<type> name [option] ..."
+-	@(#)debug	1.2
+-	---------- deb ----------
+l	deb
+t
+.
+i	deb_syntax
+i	prompt
+i	exec_kill
+a f 6	free input \
+	"lets you enter any command of your own choice" \
+	j p deb_free
+a s 1	debug units \
+	"allows you to select up to 4 debug units" \
+	e s 1 , j S deb_select
+-	---------- deb_select ----------
+l	deb_select
+t
+.
+i	deb_syntax
+p s	"--> enter debugger codes ('/dn', where n=0,1,2,3), separated by spaces"
+c s	" "
+i	input
+-	---------- deb_free ----------
+l	deb_free
+i	deb_syntax
+i	free_kill
+-	---------- deb_syntax ----------
+l	deb_syntax
+u	"syntax: deb<name> [/dn] ..."
+-	@(#)edit	1.2
+-	---------- ed ----------
+l ed_syntax
+u	"Syntax: ed [-r] [file]"
+
+l ed
+c s	ed
+i	ed_syntax
+i	prompt
+t
+Syntax: ed [-r] [file]
+
+Interactive context editor. Random access to all lines of a file.
+   - Find lines by number or pattern. Patterns may include the following:
+     specified characters, don't care characters, choices among characters,
+     repetitions of these constructs, beginning of line, end of line.
+   - Add, delete, change, copy, move or join lines.
+   - Permute or split contents of a line.
+   - Replace one or all instances of a pattern within a line.
+   - Combine or split files.
+   - Escape to shell (command language) during editing.
+   - Do any of above operations on every pattern-selected line in a given range.
+   - Optional encryption for extra security.
+
+The -r flag tells ed to attempt to recover the most recent previous edit of  the
+given file which was terminated by a system crash; a file name must be given
+
+SEE ALSO manual pages of ed(1).
+.
+i	execute
+a f 6	free input \
+	"lets you complete the command" \
+	j s ed_free
+a s 1	recover previous \
+	"recover the most recent previous edit of the given file" \
+	c r " -r" , e s 1
+a s 2	enter file \
+	"lets you enter the name of the file to be edited" \
+	e s 1 , e s 2 , j S ed_names
+
+l ed_free
+i	ed_syntax
+i	free_input
+
+l ed_names
+p s	"--> enter name of file to be edited"
+c s	" "
+i	input
+
+-	---------- hcre ----------
+l hcre_syntax
+u	"Syntax: e [-r] [file]"
+
+l hcre
+c s	e
+i	hcre_syntax
+i	prompt
+t
+Syntax: e [-r] [file]
+.
+i	execute
+a f 6	free input \
+	"lets you complete the command" \
+	j s hcre_free
+a s 1	recover previous \
+	"recover the most recent previous edit of the given file" \
+	c s " -r" , e s 1
+a s 2	enter file \
+	"lets you enter the name of the file to be edited" \
+	e s 1 , e s 2 , j S ed_names
+
+l hcre_free
+i	hcre_syntax
+i	free_input
+-	@(#)group6	1.4
+l group6_text
+t
+DEVELOPMENT:
+ edit source : call an editor to enter or to edit a source text
+ compile     : call a compiler you have at your system
+ assemble    : call a assembler you have at your system
+ link	     : call the linker to link object modules together
+	       into a load file
+ debug	     : call a debug processor you have at the system
+ prom proc.  : call the prom processor
+.
+
+l	development
+i	group6_text
+i	prompt
+i	help
+a s 1	edit source \
+	"call an editor to enter or to edit a source text" \
+	j s edit
+a s 2	compile "" \
+	"call a compiler you have at your system" \
+	j s compile
+a s 3	assemble "" \
+	"call a assembler you have at your system" \
+	j s assemble
+a s 4	link "" \
+	"call the linker to link object modules together into a load file" \
+	j s link
+a s 5	debug "" \
+	"call a debug processor you have at the system" \
+	j s debug
+a s 6	prom proc. \
+	"call the prom processor" \
+	j s prom
+
+-	---------- free_kill ----------
+l	free_kill
+t
+This mode allows you to enter a command without any intervention
+of the softkey package.
+.
+p s	"--> enter any command text of your own choice"
+c s	""
+i	exec_kill
+
+-	---------- exec_kill ----------
+l	exec_kill
+i	help
+a f 7	execute "" \
+	"execute command" \
+	x , k
+-	@(#)link	1.3
+-	---------- link ----------
+l	link
+i	link_help
+i	link_syntax
+c s	link
+i	prompt
+i	help
+a f 7	free input \
+	"lets you enter any command of your own choice" \
+	j p link_free
+a s 1	enter name \
+	"lets you enter a name for the output files of the linker" \
+	j s link_name link_option
+-	---------- link_option ----------
+l	link_option
+i	link_help
+i	link_syntax
+i	prompt
+i	exec_kill
+a f 6	free input \
+	"lets you enter any command of your own choice" \
+	j p link_free
+a s 1	debug option \
+	"lets you specify options for the linker debug file" \
+	e s 1 , j S link_debug
+a s 2	list option \
+	"lets you specify options for the listing file" \
+	e s 2 , j S link_list
+a s 3	search option \
+	"lets you specify where to search for unresolved external references" \
+	e s 3 , j S link_search
+-	---------- link_name ----------
+l	link_name
+t
+You should enter a name which will be used for the output files of the linker.
+
+The  load module which contains the linked together object modules will be named
+'<name>:m', where <name> is what you enter now.
+
+Depending on the options you give to the linker there may also be a listing file
+and a linker debug file.
+These will be named '<name>:p' and '<name>:b' respectively.
+.
+i	link_syntax
+p s	"--> enter name of load module to be created"
+c s	" "
+i	help
+a f 7	name ready \
+	"select this one when you've finished entering a name" \
+	j r
+-	---------- link_debug ----------
+l	link_debug
+t
+The debug option allows you to specify that you either want or don't want to get
+a linker debug file.
+
+The possible values are 'deb' and 'nodeb'.
+
+In  the first case  you get  a debug  file '<name>:b', where <name> is the first
+parameter of the link command.  his is the default case.
+
+In the second case you don't get a linker debug file.
+.
+i	link_syntax
+i	prompt
+i	help
+a s 1	debug file \
+	"select this one if you want a linker debug file" \
+	c r " deb" , j r
+a s 2	"no debug" file \
+	"select this one if you don't want a linker debug file" \
+	c r " nodeb" , j r
+-	---------- link_list ----------
+l	link_list
+t
+The list option allows you to specify what kind of listing file you want or that
+you don't want to get a listing file. The listing file may contain a window map,
+a memory map, a cross-reference listing and  a symbolic reference listing.  Also
+error messages are put into the listing file.
+The listing file is named '<name>:p', where <name> is the first parameter of the
+link command.
+
+The  possible option values  are 'lis', 'lisx', 'lisa', 'lise' and 'nolis'.  The
+default value is 'lis'.
+
+The table shows what you get in the listing file for each of these values.
+
+            window map    memory map    cross ref    symbolic ref    error mesg
+    lis         X             X                                          X
+    lisx        X             X             X                            X
+    lisa        X             X             X            X               X
+    lise                                                                 X
+    nolis       no listing file is produced
+.
+i	link_syntax
+i	prompt
+i	help
+a s 1	lis "" \
+	"get standard listing file" \
+	c r " lis" , j p listing_dir
+a s 2	lisx ""\
+	"get listing file with cross reference" \
+	c r " lisx" , j p listing_dir
+a s 3	lisa ""\
+	"get listing file with cross reference and symbolic reference" \
+	c r " lisa" , j p listing_dir
+a s 4	lise ""\
+	"get listing file with error messages only" \
+	c r " lise" , j p listing_dir
+a s 5	"no list" file \
+	"select this one if you don't want a listing file" \
+	c r " nolis" , j r
+-	---------- link_search ----------
+l	link_search
+t
+The  search option allows you to specify the directories where the linker should
+look for files that resolve as yet unresolved external references.  You can also
+specify that no searching should be done.
+
+The possible option values are 'src[=<directory list>]' and 'nosrc'.
+
+In the first case there is an optional directory list parameter. The default for
+this parameter is '=.', so if you select 'src' without a parameter, searching is
+done in your working directory.  The directory list is a comma separated list of
+up to three directory names. The list may not be empty.
+
+If you select 'nosrc',  no searching for unresolved external references is done.
+This is the default option value.
+.
+i	link_syntax
+i	prompt
+i	help
+a s 1	src "" \
+	"search in working directory for unresolved external references" \
+	c r " src" , j r
+a s 2	"src with" "dir list" \
+	"search in specified directories for unresolved external references" \
+	c r " src=" , j p link_dirlist
+a s 3	nosrc "" \
+	"don't search for unresolved external references" \
+	c r " nosrc" , j r
+-	---------- link_dirlist ----------
+l	link_dirlist
+t
+You  should enter  a comma separated list  of at least one and at most three di-
+rectory  names where searching for unresolved external references should be per-
+formed.
+
+The list should not contain any spaces.
+.
+p s	"--> enter directory list "
+c s	""
+i	help
+a f 7	list ready \
+	"select this one when you've finished entering the list" \
+	j r
+-	---------- link_help ----------
+l	link_help
+t
+The  linker creates a load module  out of object modules generated by assemblers
+or  compilers.  The  load module  can be used  as a program to run on the target
+microprocessor either  under control  of a debugger  or after is has been burned
+into a prom.
+
+The  linker is  an interactive  program.  The  commands which can be used in the
+dialog with the linker are explained in the User Manual Vol 1.
+.
+-	---------- link_free ----------
+l	link_free
+i	link_syntax
+i	free_kill
+-	---------- link_syntax ----------
+l	link_syntax
+u	"Syntax: link name [option] ..."
+-	---------- listing_dir ----------
+l	listing_dir
+t
+The listing can be put either on the line printer or on a file.   If you want it
+to be put on a file,  you should specify  in which directory this file should be
+created.   For convenience,  we have included  a separate softkey for specifying
+that you want  the listing file created in your working directory,  as this is a
+common case.
+.
+i	prompt
+i	help
+a s 1	"list on" printer \
+	"print the listing on the line printer (default)" \
+	j r
+a s 2	working direct. \
+	"put the listing on a file in your working directory" \
+	c r "=." , j r
+a s 3	other direct. \
+	"lets you specify a directory where the listing file should be put" \
+	j p listing_dir_name
+-	---------- listing_dir_name ----------
+l	listing_dir_name
+p s	\
+"--> enter the name of a directory where the listing file should be put "
+c s	=
+i	input
+-	@(#)prom	1.3
+-	---------- prom ----------
+l	prom
+t
+Syntax: sprom [command file]
+
+Sprom is a screen oriented interactive prom processor,  supporting  several prom
+programmer types and prom types.
+
+Commands  are read from standard input.  Output to the user  will be at standard
+output. 
+
+When  an argument file  is specified when the prom processor is called, the com-
+mands in the  argument file  will be executed before the prom processor switches
+to terminal input.  When  a command in the file is executed, the command will be
+shown at the screen.
+.
+i	prom_syntax
+c s	sprom
+i	prompt
+i	exec_kill
+a f 6	free input \
+	"lets you enter any command of your own choice" \
+	j p prom_free
+a s 1	command file \
+	"specify a file to read commands from instead of standard input" \
+	e s 1 , j S prom_name
+-	---------- prom_name ----------
+l	prom_name
+t
+When  an argument file  is specified when the prom processor is called, the com-
+mands in the  argument file  will be executed before the prom processor switches
+to terminal input.  When  a command in the file is executed, the command will be
+shown at the screen.
+.
+i	prom_syntax
+p s	"--> enter name of file to read commands from"
+c s	" "
+i	input
+-	---------- prom_free  ----------
+l	prom_free 
+i	prom_syntax
+i	free_kill
+-	---------- prom_syntax ----------
+l	prom_syntax
+u	"syntax: sprom [command file]"

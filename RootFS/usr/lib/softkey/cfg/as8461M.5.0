@@ -1,0 +1,5 @@
+-	@(#)as8461M.5.0	1.2
+a s X \
+	8048 "" \
+	"invoke the assembler for the 8048 (PM8461M)" \
+	c s 8048 , j s ack_as

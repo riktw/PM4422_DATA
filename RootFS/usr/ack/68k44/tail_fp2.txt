@@ -1,0 +1,535 @@
+!<ar>!
+!<ar:comment.txt            0>!
+ @(#)tail_fp2.txt	1.2
+
+This file discribes the interface between the code generator
+(used with the -f2 flag) and the library tail_fp2.
+The library tail_fp2 is a user written library to do floating
+point calculations.
+
+Below is a list of modules with their input and output parameters
+which must be present in the library.
+For each function we give the C equivalent of the actions which
+have to be performed.
+The pascal equivalent is not given because the pascal language
+does not leave the user enough room for an easy description
+or implementation of these functions.
+
+
+val4	means the type of a 4 byte floating point value
+val8	means the type of a 8 byte floating point value
+val16	means the type of a 16 byte floating point value
+
+special Notes:
+     1) The functions _fif4(), _fif8() and _fif16() use two
+	local functions which have the following meanings:
+	1) The function intpart() returns the integer part of 
+	   a normalised floating point value.
+	   Example: intpart(5.34e1) = 5.3e1
+	2) The function fractpart() returns the fraction part of 
+	   a normalised floating point value.
+	   Example: fractpart(5.34e1) = 4.0e-1
+
+     2) The functions _fef4(), _fef8() and _fef16() use two
+	local functions which have the following meanings:
+	1) The function exponent() returns the the exponent of
+	   a normalised floating point value.
+	   Example: exponent(0.2 * 2**5) = 5
+	2) The function mantissa() returns the mantissa of 
+	   a normalised floating point value.
+	   Example: mantissa(0.2 * 2**5) = 0.2
+
+     3) If the implementation of this library is done with
+	recursive calls to the library functions, be sure
+	that those calls do not destroy already calculated
+	intermediate results.
+
+     4) All functions return a pointer to the result exept the
+	compare functions. They return an integer.
+
+!<ar:adf4.txt               0>!
+val4 *
+_adf4(a, b) val4 a,b;
+{
+	static	val4 tmp;
+	tmp = b + a;
+	return(&tmp);
+}
+!<ar:adf8.txt               0>!
+val8 *
+_adf8(a, b) val8 a,b;
+{
+	static	val8 tmp;
+	tmp = b + a;
+	return(&tmp);
+}
+!<ar:adf16.txt              0>!
+val16 *
+_adf16(a, b) val16 a,b;
+{
+	static	val16 tmp;
+	tmp = b + a;
+	return(&tmp);
+}
+!<ar:sbf4.txt               0>!
+val4 *
+_sbf4(a, b) val4 a,b;
+{
+	static	val4 tmp;
+	tmp = b - a;
+	return(&tmp);
+}
+!<ar:sbf8.txt               0>!
+val8 *
+_sbf8(a, b) val8 a,b;
+{
+	static	val8 tmp;
+	tmp = b - a;
+	return(&tmp);
+}
+!<ar:sbf16.txt              0>!
+val16 *
+_sbf16(a, b) val16 a,b;
+{
+	static	val16 tmp;
+	tmp = b - a;
+	return(&tmp);
+}
+!<ar:mlf4.txt               0>!
+val4 *
+_mlf4(a, b) val4 a,b;
+{
+	static	val4 tmp;
+	tmp = b * a;
+	return(&tmp);
+}
+!<ar:mlf8.txt               0>!
+val8 *
+_mlf8(a, b) val8 a,b;
+{
+	static	val8 tmp;
+	tmp = b * a;
+	return(&tmp);
+}
+!<ar:mlf16.txt              0>!
+val16 *
+_mlf16(a, b) val16 a,b;
+{
+	static	val16 tmp;
+	tmp = b * a;
+	return(&tmp);
+}
+!<ar:dvf4.txt               0>!
+val4 *
+_dvf4(a, b) val4 a,b;
+{
+	static	val4 tmp;
+	tmp = b / a;
+	return(&tmp);
+}
+!<ar:dvf8.txt               0>!
+val8 *
+_dvf8(a, b) val8 a,b;
+{
+	static	val8 tmp;
+	tmp = b / a;
+	return(&tmp);
+}
+!<ar:dvf16.txt              0>!
+val16 *
+_dvf16(a, b) val16 a,b;
+{
+	static	val16 tmp;
+	tmp = b / a;
+	return(&tmp);
+}
+!<ar:ngf4.txt               0>!
+val4 *
+_ngf4(a) val4 a;
+{
+	static	val4 tmp;
+	tmp = -a;
+	return(&tmp);
+}
+!<ar:ngf8.txt               0>!
+val8 *
+_ngf8(a) val8 a;
+{
+	static	val8 tmp;
+	tmp = -a;
+	return(&tmp);
+}
+!<ar:ngf16.txt              0>!
+val16 *
+_ngf16(a) val16 a;
+{
+	static	val16 tmp;
+	tmp = -a;
+	return(&tmp);
+}
+!<ar:fif4.txt               0>!
+typedef struct {
+		val4	fl1;
+		val4	fl2;
+	    } str4;
+str4 *
+_fif4(a, b) val4 a,b;
+{
+	str4 tmp;
+	tmp.fl1 = intpart(b * a);
+	tmp.fl2 = fractpart(b * a);
+	return(&tmp);
+}
+!<ar:fif8.txt               0>!
+typedef struct {
+		val8	fl1;
+		val8	fl2;
+	    } str8;
+str8 *
+_fif8(a, b) val8 a,b;
+{
+	str8 tmp;
+	tmp.fl1 = intpart(b * a);
+	tmp.fl2 = fractpart(b * a);
+	return(&tmp);
+}
+!<ar:fif16.txt              0>!
+typedef struct {
+		val16	fl1;
+		val16	fl2;
+	    } str16;
+str16 *
+_fif16(a, b) val16 a,b;
+{
+	str16 tmp;
+	tmp.fl1 = intpart(b * a);
+	tmp.fl2 = fractpart(b * a);
+	return(&tmp);
+}
+!<ar:fef4.txt               0>!
+typedef struct {
+		int	exp;
+		val4	fl1;
+	    } str4;
+str4 *
+_fef4(a) val4 a;
+{
+	str4 tmp;
+	tmp.exp = exponent(a);
+	tmp.fl1 = mantissa(a);
+	return(&tmp);
+}
+!<ar:fef8.txt               0>!
+typedef struct {
+		int	exp;
+		val8	fl1;
+	    } str8;
+str8 *
+_fef8(a) val8 a;
+{
+	str8 tmp;
+	tmp.exp = exponent(a);
+	tmp.fl1 = mantissa(a);
+	return(&tmp);
+}
+!<ar:fef16.txt              0>!
+typedef struct {
+		int	exp;
+		val16	fl1;
+	    } str16;
+str16 *
+_fef16(a) val16 a;
+{
+	str16 tmp;
+	tmp.exp = exponent(a);
+	tmp.fl1 = mantissa(a);
+	return(&tmp);
+}
+!<ar:zrf4.txt               0>!
+val4 *
+_zrf4(a) val4 a;
+{
+	static	val4 tmp;
+	tmp = 0.0;
+	return(&tmp);
+}
+!<ar:zrf8.txt               0>!
+val8 *
+_zrf8(a) val8 a;
+{
+	static	val8 tmp;
+	tmp = 0.0;
+	return(&tmp);
+}
+!<ar:zrf16.txt              0>!
+val16 *
+_zrf16(a) val16 a;
+{
+	static	val16 tmp;
+	tmp = 0.0;
+	return(&tmp);
+}
+!<ar:cmf4.txt               0>!
+int
+_cmf4(a, b) val4 a,b;
+{
+	if (b <  a) return(-1);
+	if (b == a) return( 0);
+	if (b >  a) return( 1);
+}
+!<ar:cmf8.txt               0>!
+int
+_cmf8(a, b) val8 a,b;
+{
+	if (b <  a) return(-1);
+	if (b == a) return( 0);
+	if (b >  a) return( 1);
+}
+!<ar:cmf16.txt              0>!
+int
+_cmf16(a, b) val16 a,b;
+{
+	if (b <  a) return(-1);
+	if (b == a) return( 0);
+	if (b >  a) return( 1);
+}
+!<ar:cff48.txt              0>!
+val8 *
+_cff48(a) val4 a;
+{
+	static	val8 tmp;
+	tmp = (val8)a;
+	return(&tmp);
+}
+!<ar:cff416.txt             0>!
+val16 *
+_cff416(a) val4 a;
+{
+	static	val16 tmp;
+	tmp = (val16)a;
+	return(&tmp);
+}
+!<ar:cff84.txt              0>!
+val4 *
+_cff84(a) val8 a;
+{
+	static	val4 tmp;
+	tmp = (val4)a;
+	return(&tmp);
+}
+!<ar:cff816.txt             0>!
+val16 *
+_cff816(a) val8 a;
+{
+	static	val16 tmp;
+	tmp = a;
+	tmp = (val16)a;
+}
+!<ar:cff164.txt             0>!
+val4 *
+_cff164(a) val16 a;
+{
+	static	val4 tmp;
+	tmp = (val4)a;
+	return(&tmp);
+}
+!<ar:cff168.txt             0>!
+val8 *
+_cff168(a) val16 a;
+{
+	static	val8 tmp;
+	tmp = (val8)a;
+	return(&tmp);
+}
+!<ar:cfi42.txt              0>!
+short *
+_cfi42(a) val4 a;
+{
+	static	short tmp;
+	tmp = (short)a;
+	return(&tmp);
+}
+!<ar:cfu42.txt              0>!
+unsigned short *
+_cfu42(a) val4 a;
+{
+	static	unsigned short tmp;
+	tmp = (unsigned short)a;
+	return(&tmp);
+}
+!<ar:cfi44.txt              0>!
+long *
+_cfi44(a) val4 a;
+{
+	static	long tmp;
+	tmp = (long)a;
+	return(&tmp);
+}
+!<ar:cfu44.txt              0>!
+unsigned long *
+_cfu44(a) val4 a;
+{
+	static	unsigned long tmp;
+	tmp = (unsigned long)a;
+	return(&tmp);
+}
+!<ar:cfi82.txt              0>!
+short *
+_cfi82(a) val8 a;
+{
+	static	short tmp;
+	tmp = (short)a;
+	return(&tmp);
+}
+!<ar:cfu82.txt              0>!
+unsigned short *
+_cfu82(a) val8 a;
+{
+	static	unsigned short tmp;
+	tmp = (unsigned short)a;
+	return(&tmp);
+}
+!<ar:cfi84.txt              0>!
+long *
+_cfi84(a) val8 a;
+{
+	static	long tmp;
+	tmp = (long)a;
+	return(&tmp);
+}
+!<ar:cfu84.txt              0>!
+unsigned long *
+_cfu84(a) val8 a;
+{
+	static	unsigned long tmp;
+	tmp = (unsigned long)a;
+	return(&tmp);
+}
+!<ar:cfi162.txt             0>!
+short *
+_cfi162(a) val16 a;
+{
+	static	short tmp;
+	tmp = (short)a;
+	return(&tmp);
+}
+!<ar:cfu162.txt             0>!
+unsigned short *
+_cfu162(a) val16 a;
+{
+	static	unsigned short tmp;
+	tmp = (unsigned short)a;
+	return(&tmp);
+}
+!<ar:cfi164.txt             0>!
+long *
+_cfi164(a) val16 a;
+{
+	static	long tmp;
+	tmp = (long)a;
+	return(&tmp);
+}
+!<ar:cfu164.txt             0>!
+unsigned long *
+_cfu164(a) val16 a;
+{
+	static	unsigned long tmp;
+	tmp = (unsigned long)a;
+	return(&tmp);
+}
+!<ar:cif24.txt              0>!
+val4 *
+_cif24(a) short a;
+{
+	static	val4 tmp;
+	tmp = (val4)a;
+	return(&tmp);
+}
+!<ar:cuf24.txt              0>!
+val4 *
+_cuf24(a) unsigned short a;
+{
+	static	val4 tmp;
+	tmp = (val4)a;
+	return(&tmp);
+}
+!<ar:cif28.txt              0>!
+val8 *
+_cif28(a) short a;
+{
+	static	val8 tmp;
+	tmp = (val8)a;
+	return(&tmp);
+}
+!<ar:cuf28.txt              0>!
+val8 *
+_cuf28(a) unsigned short a;
+{
+	static	val8 tmp;
+	tmp = (val8)a;
+	return(&tmp);
+}
+!<ar:cif216.txt             0>!
+val16 *
+_cif216(a) short a;
+{
+	static	val16 tmp;
+	tmp = (val16)a;
+	return(&tmp);
+}
+!<ar:cuf216.txt             0>!
+val16 *
+_cuf216(a) short a;
+{
+	static	val16 tmp;
+	tmp = (val16)a;
+	return(&tmp);
+}
+!<ar:cif44.txt              0>!
+val4 *
+_cif44(a) long a;
+{
+	static	val4 tmp;
+	tmp = (val4)a;
+	return(&tmp);
+}
+!<ar:cuf44.txt              0>!
+val4 *
+_cuf44(a) unsigned long a;
+{
+	static	val4 tmp;
+	tmp = (val4)a;
+	return(&tmp);
+}
+!<ar:cif48.txt              0>!
+val8 *
+_cif48(a) long a;
+{
+	static	val8 tmp;
+	tmp = (val8)a;
+	return(&tmp);
+}
+!<ar:cuf48.txt              0>!
+val8 *
+_cuf48(a) unsigned long a;
+{
+	static	val8 tmp;
+	tmp = (val8)a;
+	return(&tmp);
+}
+!<ar:cif416.txt             0>!
+val16 *
+_cif416(a) long a;
+{
+	static	val16 tmp;
+	tmp = (val16)a;
+	return(&tmp);
+}
+!<ar:cuf416.txt             0>!
+val16 *
+_cuf416(a) unsigned long a;
+{
+	static	val16 tmp;
+	tmp = (val16)a;
+	return(&tmp);
+}

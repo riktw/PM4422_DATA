@@ -1,0 +1,41 @@
+c/c0/f007c.c:		d5=matchp-emlines;
+c/c0/f007c.c:			matchp+=emrepplen-d5;
+c/c0/f007c.c:			ddebmsg1("matchp=0x%x\n",matchp);
+c/c0/f007c.c:		matchp-=emrepplen;
+c/c0/f007c.c:		ddebmsg1("matchp=0x%x\n",matchp);
+c/c0/f007c.c:			matchp[d7].t_token=lf8e4;
+c/c0/f007c.c:			ddebmsg2("matchp[%d].t_token=0x%x\n",d7,lf8e4);
+c/c0/f007c.c:				matchp[d7].t_att[0].ai=0;
+c/c0/f007c.c:				ddebmsg1("matchp[%d].t_att[0].ai=0\n",d7);
+c/c0/f007c.c:				matchp[d7].t_att[1].ai=0;
+c/c0/f007c.c:				ddebmsg1("matchp[%d].t_att[1].ai=0\n",d7);
+c/c0/f007c.c:				matchp[d7].t_att[0].ai=1;
+c/c0/f007c.c:				ddebmsg1("matchp[%d].t_att[0].ai=1\n",d7);
+c/c0/f007c.c:				matchp[d7].t_att[1].as=longtos(result.e_att.ai);
+c/c0/f007c.c:				ddebmsg2("matchp[%d].t_att[1].as=0x%x\n",d7,matchp[d7].t_att[1].as);
+c/c0/f007c.c:				matchp[d7].t_att[2].ai=result.e_att.ai;
+c/c0/f007c.c:				ddebmsg2("matchp[%d].t_att[2].ai=0x%x\n",d7,result.e_att.ai);
+c/c0/f007c.c:				matchp[d7].t_att[0].ai=2;
+c/c0/f007c.c:				ddebmsg1("matchp[%d].t_att[0].ai=2\n",d7);
+c/c0/f007c.c:				matchp[d7].t_att[1].as=result.e_att.as;
+c/c0/f007c.c:				ddebmsg2("matchp[%d].t_att[1].as=0x%x\n",d7,result.e_att.as);
+c/c3/f3b26.c:	while (emlines-matchp+nemlines<15)
+c/c6/f6f7c.c:		if (*arg1++!=matchp[d7].t_token)
+c/c6/f6f7c.c:		if (matchp[d7].t_att[0].ai==0)
+c/c6/f6f7c.c:		else if ((eac00[d7].e_typ=f719a(matchp[d7].t_token))==EV_INT)
+c/c6/f6f7c.c:			eac00[d7].e_att.ai=matchp[d7].t_att[2].ai;
+c/c6/f6f7c.c:			eac00[d7].e_att.ai=matchp[d7].t_att[1].ai;
+c/c6/f6f7c.c:			fprintf(stderr," %3.3s",&emmnemos[matchp[d7].t_token-1]);
+c/c6/f6f7c.c:	ead68=matchp;
+c/c6/f6f7c.c:	matchp+=d6;
+c/c7/f71e2.c:		if (nemlines!=0 && matchp>emlines)
+c/c7/f71e2.c:			nemlines -= matchp-emlines;
+c/c7/f71e2.c:				*a4++= *matchp++;
+c/c7/f71e2.c:			matchp=emlines;
+c/c7/f71e2.c:	lfff6[0]=matchp[0].t_token;
+c/c7/f71e2.c:	lfff6[1]=(lfff6[0]<<4)^matchp[1].t_token;
+c/c7/f71e2.c:	lfff6[2]=(lfff6[1]<<4)^matchp[2].t_token;
+c/c7/f7fe4.c:	arg->matchp=matchp;
+c/c7/f7fe4.c:	arg->oldmatchp=oldmatchp;
+c/c8/f80ce.c:	matchp=arg->matchp;
+c/c8/f80ce.c:	oldmatchp=arg->oldmatchp;

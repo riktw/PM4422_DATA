@@ -1,0 +1,75 @@
+c/c0/f007c.c:		if (stackheight>13)
+c/c0/f007c.c:		a4= &stack[stackheight-1];
+c/c0/f007c.c:		for (d7=0; d7<tokpatlen && a4>=stack; a4--)
+c/c0/f007c.c:		a4= &stack[stackheight-1];
+c/c0/f007c.c:		for (d7=0; d7<tokpatlen && a4>=stack; d7++,a4--)
+c/c0/f007c.c:			a4= &stack[stackheight-1];
+c/c0/f007c.c:			for (d7=0,nregneeded=0; d7<tokpatlen && a4>=stack; d7++,a4--)
+c/c0/f007c.c:						lf964[d5]-=(a4-stack)+1;
+c/c0/f007c.c:			if (stackheight<tokpatlen)
+c/c0/f007c.c:				lf8dc=tokpatlen-stackheight;
+c/c0/f007c.c:				for (d5=stackheight-1; d5>=0; d5--)
+c/c0/f007c.c:					stack[lf8dc+d5]=stack[d5];
+c/c0/f007c.c:					ddebmsg2("stack[%d]=stack[%d]\n",lf8dc+d5,d5);
+c/c0/f007c.c:					stack[d5].t_token=0;
+c/c0/f007c.c:					ddebmsg1("stack[%d].t_token=0\n",d5);
+c/c0/f007c.c:				stackheight+=lf8dc;
+c/c0/f007c.c:				ddebmsg1("stackheight=0x%x\n",stackheight);
+c/c0/f007c.c:				a4= &stack[lf8dc-1];
+c/c0/f007c.c:				while (d7<tokpatlen && a4>=stack)
+c/c0/f007c.c:						for (d7=0; d7<stackheight-lf8dc; d7++)
+c/c0/f007c.c:							stack[d7]=stack[lf8dc+d7];
+c/c0/f007c.c:							ddebmsg2("stack[%d]=stack[%d]\n",d7,lf8dc+d7);
+c/c0/f007c.c:						stackheight-=lf8dc;
+c/c0/f007c.c:						ddebmsg1("stackheight=0x%x\n",stackheight);
+c/c0/f007c.c:						addcost+=f8e22(&stack[stackheight-1],arg2,arg3);
+c/c0/f007c.c:						addcost+=f8e22(&stack[0],arg2,arg3);
+c/c0/f007c.c:		for (a4= &stack[stackheight-tokpatlen-1]; a4>=stack; a4--)
+c/c0/f007c.c:		for (a4= &stack[stackheight-tokpatlen-1]; a4>=stack; a4--)
+c/c0/f007c.c:					if (tokpatlen>=stackheight)
+c/c0/f007c.c:					addcost+=f8e22(stack,arg2,arg3);
+c/c0/f007c.c:		if (tokpatlen>stackheight)
+c/c0/f007c.c:			assert("stackheight>=tokpatlen");
+c/c0/f007c.c:				f8c84(&stack[stackheight-1],-1);
+c/c0/f007c.c:				stackheight--;
+c/c0/f007c.c:				ddebmsg1("stackheight=0x%x\n",stackheight);
+c/c0/f007c.c:			if (stackheight>=20)
+c/c0/f007c.c:				assert("stackheight<MAXFSTACK");
+c/c0/f007c.c:			stack[stackheight]=lf8ec[d7];
+c/c0/f007c.c:			ddebmsg2("stack[%d]=lf8ec[%d]\n",stackheight,d7);
+c/c0/f007c.c:			stackheight++;
+c/c0/f007c.c:			ddebmsg1("stackheight=0x%x\n",stackheight);
+c/c2/f2786.c:/* Vermoeden: heeft te maken met stackconfiguratie */
+c/c2/f2786.c:                tp= &stack[stackheight-node->ex_lnode];
+c/c2/f2786.c:            tp= &stack[stackheight-node->ex_lnode];
+c/c3/f3d96.c:		lffd0=f8e22(&stack[stackheight-1],lookahead,1);
+c/c6/f6148.c:			tp= &stack[stackheight-d4];
+c/c6/f6148.c:			tp= &stack[stackheight-d4];
+c/c6/f6bc8.c:        stack[stackheight]= *arg2;
+c/c6/f6bc8.c:        stack[stackheight+1]= *arg1;
+c/c6/f6bc8.c:        stackheight+=2;
+c/c6/f6bc8.c:        stackheight-=2;
+c/c7/f75bc.c:	for (a4=stack; a4<&stack[stackheight]; a4++)
+c/c7/f7cec.c:	for (tp=stack; tp<&stack[stackheight]; tp++)
+c/c7/f7fe4.c:	arg->stackheight=stackheight;
+c/c7/f7fe4.c:	copy(stack,arg->stack,stackheight*sizeof(struct tokatt));
+c/c8/f80ce.c:	stackheight=arg->stackheight;
+c/c8/f80ce.c:	copy(arg->stackheight,stack,stackheight*sizeof(struct tokatt));
+c/c8/f831e.c:		tp= &stack[stackheight-inp->in_info[0]];
+c/c8/f85ea.c:		d6=stackheight;
+c/c8/f85ea.c:		stackheight=tp-stack+1;
+c/c8/f85ea.c:		stackheight=d6;
+c/c8/f89c0.c:		if (stackheight==0)
+c/c8/f89c0.c:	if (d5>stackheight)
+c/c8/f89c0.c:		d5=stackheight;
+c/c8/f89c0.c:	else if (d5!=stackheight && d6==2)
+c/c8/f89c0.c:	for (a4= &stack[stackheight-1],d7=0; d5>d7; d7++,a4--)
+c/c8/f8d14.c:	a5= &stack[stackheight-1];
+c/c8/f8d14.c:	stackheight-=diff;
+c/c8/f8d14.c:		stack[stackheight]=lff60[d7];
+c/c8/f8d14.c:		stackheight++;
+c/c8/f8e22.c:	for (a5=stack; a5<=arg1; arg1--)
+c/c8/f8e22.c:			lfebc= &stack[stackheight-1];
+c/c8/f8e22.c:			stackheight-=d5;
+c/c8/f8e22.c:				stack[stackheight]=lfec0[d7];
+c/c8/f8e22.c:				stackheight++;

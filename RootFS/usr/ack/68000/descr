@@ -1,0 +1,60 @@
+# @(#)descr	1.7
+var	w=0
+var	p=0
+var	i=0
+var	s=0
+var	l=0
+var	f=0
+var	d=0
+var	CPU=mc68000
+var	PATH={ACKDIR}/68000
+
+name	pack
+from	.s
+to	.u
+path	{PATH}/pack
+flag	-M* PACKFLAGS={PACKFLAGS?} -M*
+args	{PACKFLAGS?} <
+prop	>
+prop	m
+end
+
+name	as
+from	.u
+to	.o
+path	{PATH}/as
+flag	-b  AS1FLAGS={AS1FLAGS?} -b
+flag	-d* AS1FLAGS={AS1FLAGS?} -d*
+flag	-M* AS1FLAGS={AS1FLAGS?} -M*
+args	{AS1FLAGS?} -o > <
+prop	a
+end
+
+name	as
+from	.s
+to	.o
+path	{PATH}/as
+flag	-b  AS2FLAGS={AS2FLAGS?} -b
+flag	-d* AS2FLAGS={AS2FLAGS?} -d*
+flag	-M* AS2FLAGS={AS2FLAGS?} -M*
+args	{AS2FLAGS?} -o > <
+prop	am
+end
+
+name	asld
+from	.s.a
+to	a.out
+path	{PATH}/asld
+flag	-l* LIBPATH={PATH}/tail_*
+args	-o > <
+prop	Cm
+end
+
+name	ld
+from	.o
+to	a.out
+path	{PATH}/ld
+flag	-l* LIBPATH={PATH}/tail_*.oa
+args	-o > <
+prop	Ca
+end

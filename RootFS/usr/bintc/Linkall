@@ -1,0 +1,12 @@
+set -e
+
+for i in `ls /usr/bintc`
+do
+	case $i in
+	Linkall|tcm)	continue;;
+	esac
+	echo rm -f /usr/bin/$i
+	rm -f /usr/bin/$i
+	echo ln /usr/bin/tcpm /usr/bin/$i
+	ln /usr/bin/tcpm /usr/bin/$i
+done

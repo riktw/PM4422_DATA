@@ -1,0 +1,6 @@
+hdir='/usr/ack/host'
+flags='-o emmatch'
+headers='head_em head_cc data_1.s fill_1.s data_2.s'
+files="emmatch.s"
+tails="$hdir/tail_cc $hdir/tail_fp $hdir/tail_em"
+host_asld $flags $headers $files $tails

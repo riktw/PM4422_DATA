@@ -1,0 +1,27 @@
+c/c0/f007c.c:		d5=e24dc-emlines;
+c/c0/f007c.c:			if (emrepplen+nemlines-d5>=20)
+c/c0/f007c.c:				assert("nemlines+emrepplen-j<MAXEMLINES");
+c/c0/f007c.c:			for (d7=nemlines; d7>=0; d7--)
+c/c0/f007c.c:				emlines[emrepplen+d7-d5]=emlines[d7];
+c/c0/f007c.c:				ddebmsg2("emlines[%d]=emlines[%d]\n",emrepplen+d7-d5,d7);
+c/c0/f007c.c:			nemlines+=emrepplen-d5;
+c/c0/f007c.c:			ddebmsg1("nemlines=0x%x\n",nemlines);
+c/c3/f3b26.c:	while (emlines-matchp+nemlines<15)
+c/c3/f3b26.c:		if (nemlines>=20)
+c/c3/f3b26.c:			assert("nemlines<MAXEMLINES");
+c/c3/f3b26.c:			emlines[nemlines].t_token=0;
+c/c3/f3b26.c:		a5= &emlines[nemlines];
+c/c3/f3b26.c:		nemlines++;
+c/c3/f3b26.c:				nemlines--;
+c/c3/f3b26.c:				nemlines--;
+c/c3/f3d96.c:	if (e9c2c==0 || nemlines>0)
+c/c3/f3d96.c:		d7=emlines[0].t_token;
+c/c7/f71e2.c:		if (nemlines!=0 && matchp>emlines)
+c/c7/f71e2.c:			nemlines -= matchp-emlines;
+c/c7/f71e2.c:			for (d7=0,a4=emlines; d7<nemlines; d7++)
+c/c7/f71e2.c:			matchp=emlines;
+c/c7/f7cec.c:	for (a2=emlines; a2<&emlines[nemlines]; a2++)
+c/c7/f7fe4.c:	arg->nemlines=nemlines;
+c/c7/f7fe4.c:	copy(emlines,arg->emlines,nemlines*sizeof(struct tokatt));
+c/c8/f80ce.c:	nemlines=arg->nemlines;
+c/c8/f80ce.c:	copy(arg->emlines,emlines,nemlines*sizeof(struct tokatt));

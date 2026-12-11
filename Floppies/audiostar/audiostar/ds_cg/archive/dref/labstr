@@ -1,0 +1,14 @@
+c/c3/f3d96.c:			sprintf(labstr,"hol%d",e0f3c);
+c/c3/f3d96.c:				f66c0(labstr,lffe0);	/* slaat labstr en
+c/c3/f3d96.c:			labstr[0]=0;
+c/c5/f52cc.c:		fprintf(ostream,"%s:.space\t%d",labstr,arg1);
+c/c5/f52cc.c:		labstr[0]=0;
+c/c5/f5542.c:	if (labstr[0]!=0)
+c/c5/f5542.c:		assert("labstr[0]==0");
+c/c5/f5542.c:	a5=labstr;
+c/c5/f559a.c:	if (labstr[0]==0)
+c/c5/f559a.c:	fprintf(ostream,"%s:",labstr);
+c/c5/f559a.c:	labstr[0]='\0';
+c/c5/f55f6.c:prlabstr()
+c/c5/f55f6.c:	if (labstr[0]==0)
+c/c5/f55f6.c:	fprintf(ostream,"%s:",labstr);

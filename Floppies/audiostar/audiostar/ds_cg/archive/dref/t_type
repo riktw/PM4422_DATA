@@ -1,0 +1,24 @@
+f007c:	if (lf9f8->t_type[d7]==2)
+f007c:	if (lf9f8->t_type[d7]==2)
+f2786:	lffe8.e_typ=tokens[tp->t_token].t_type[node->ex_rnode-1];
+f6148:	switch(tokens[tp->t_token].t_type[fldno-1])
+f6536:	switch(tp->t_type[d7-1])
+f6bc8:	if (lfff0->t_type[d6]!=EV_REG)
+f7420:	if (a4->t_type[d7]==EV_REG && arg==a5->r_contents.t_att[d7].ai)
+f75bc:	if (a3->t_type[d7]==EV_REG)
+f7cec:	if (lfff0->t_type[d7]==EV_STR)
+f7cec:	if (lfff0->t_type[d7]==EV_STR)
+f831e:	if (tokens[tp->t_token].t_type[inp->in_info[1]-1]!=EV_REG)
+f831e:	assert("tokens[tp->t_token].t_type[inp->in_info[1]-1] == EV_REG");
+f831e:	if (tokens[token->t_token].t_type[d7]!=0)
+f831e:	assert("tokens[token->t_token].t_type[i]==0");
+f831e:	if (tokens[token->t_token].t_type[d7]!=result.e_typ)
+f831e:	assert("tokens[token->t_token].t_type[i]==result.e_typ");
+f85ea:	if (tokens[tp->t_token].t_type[inp->in_info[1]-1]!=EV_REG)
+f85ea:	assert("tokens[tp->t_token].t_type[inp->in_info[1]-1] == EV_REG");
+f85ea:	if (tokens[token->t_token].t_type[d7]!=0)
+f85ea:	assert("tokens[token->t_token].t_type[i]==0");
+f85ea:	if (tokens[token->t_token].t_type[d7]!=result.e_typ)
+f85ea:	assert("tokens[token->t_token].t_type[i]==result.e_typ");
+f8894:	switch(a5->t_type[d7])
+f8c84:	if (a5->t_type[d7]==EV_REG)

@@ -1,0 +1,67 @@
+: '@(#)newuser.sh	1.4'
+if test ! -w /etc/passwd
+then	echo 'must be superuser'; exit 1
+fi
+
+case $# in
+[123])	name=$1
+        group=${2-usr}
+        pdir=${3-/usr}
+	;;
+*)	echo "usage: $0 name [group [parent_directory]]";exit 1;;
+esac
+
+case $name in
+?????????*)	echo "name must not exceed 8 characters";exit 1;;
+*[A-Z]*)	echo "name must not contain upper case";exit 1;;
+esac
+
+if grep "^$name:" /etc/passwd
+then echo "name $name already exists"; exit 1
+fi
+
+last=`tail -1 /etc/passwd`
+uid=`expr $last : '.*:.*:\(.*\):.*:.*:.*:.*'`
+uid=`expr $uid + 1`
+
+if grep -s ".*:.*:$uid:.*:.*:.*:.*" /etc/passwd
+then echo '/etc/passwd not sorted on uid'; exit 1
+fi
+
+if test ! -d $pdir
+then echo "$pdir not a directory"; exit 1
+fi
+
+gr_entry=`grep "^$group:" /etc/group`
+if expr "$gr_entry"
+then set -e
+     gid=`expr $gr_entry : '.*:.*:\(.*\):.*'`
+else echo "group '$group' doesn't exist"; exit 1
+fi
+
+set -e
+
+home=$pdir/$name
+mkdir $home
+echo 'stty erase "^h"; umask 022' > $home/.profile
+cat >> $home/.profile << \!
+echo '
+For an introduction on the softkeys type
+	sk intro
+and press the <return> key.
+To start softkey support for command building type
+	sk
+and also press <return>.
+'
+case $TERM in
+tnrow|tn100)
+	SOFTKEYS=':KM=56781234:k1=\EOT:k2=\EOU:k3=\EOV:k4=\EOW:k5=\EOP:k6=\EOQ:k7=\EOR:k8=\EOS'
+	export SOFTKEYS
+	;;
+esac
+!
+chown $uid $home $home/.profile
+chgrp $gid $home $home/.profile
+echo "$name::$uid:$gid::$home:"
+echo "$name::$uid:$gid::$home:" >>/etc/passwd
+passwd $name

@@ -1,0 +1,4 @@
+c/c0/f007c.c:	struct structx *lf8d8,*lf8d4,*lf8d0;
+c/c3/f3868.c:struct structx *f3868(arg1,arg2)
+c/c3/f394c.c:	struct structx *a5;
+c/c3/f394c.c:		a5=(struct structx *)getmem(sizeof(struct structx));

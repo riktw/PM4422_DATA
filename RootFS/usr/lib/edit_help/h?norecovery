@@ -1,0 +1,10 @@
+This error message indicates that the editor cannot find the remains
+of the "crashed" edit that you have asked it to recover.  Check that
+you have typed the name of the file correctly;  try again to be sure.
+The recovery arrangements cannot recover the last few things that
+happened in your edit;  if your file is very small and you have done
+very little editing so far, the "last few things" may be the entire edit.
+
+Failing that, either the edit was completely lost in the crash
+(this is possible but unlikely) or the recovery system is malfunctioning.
+This should be reported to your system administrator. 

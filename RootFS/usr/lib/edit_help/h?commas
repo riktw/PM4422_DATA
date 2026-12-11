@@ -1,0 +1,2 @@
+This error message indicates that you gave a command too many addresses
+separated by commas;  two address separated by one comma is the maximum.

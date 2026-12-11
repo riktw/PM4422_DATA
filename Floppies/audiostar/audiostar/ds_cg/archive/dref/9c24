@@ -1,0 +1,5 @@
+c/c3/f3868.c:	e9c24=0;
+c/c3/f3868.c:	return(e9c24);
+c/c3/f394c.c:		for (a5=e9c24; a5!=0; a5=a5->p0000)
+c/c3/f394c.c:		a5->p0000=e9c24;
+c/c3/f394c.c:		e9c24=a5;

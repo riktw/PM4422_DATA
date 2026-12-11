@@ -1,0 +1,3 @@
+This error message indicates that you tried to write an empty file.
+This is usually an error;  if you really mean it, you can do it by
+typing "0,$w" (or "0,$W") rather than just "w" (or "W").

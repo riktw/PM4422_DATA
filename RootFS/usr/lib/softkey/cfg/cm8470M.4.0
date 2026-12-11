@@ -1,0 +1,9 @@
+-	@(#)cm8470M.4.0	1.1
+a s X \
+	8085 "" \
+	"invoke the cross compiler for 8085 (PM8470M)" \
+	c s 8085 , j s hll_X
+a s X \
+	z80 "" \
+	"invoke the cross compiler for z80 (PM8470M)" \
+	c s z80 , j s hll_X

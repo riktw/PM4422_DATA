@@ -1,0 +1,10 @@
+The 'ods' and 'odr' commands set and unset the "dualcase" option;  when
+it is set, pattern matching is altered so that letters are matched
+regardless of whether they are UPPERCASE or lowercase.  If the "r"
+(RT-11) option is also set, the dualcase option has a further meaning:
+all text entered as input to an "a" (append) or "i" (insert) command
+will be translated from lowercase to UPPERCASE.
+
+The dualcase option is ordinarily off when the editor starts up.
+(However, it will be turned on if the editor was started up using the
+name "rted" instead of "ed".)

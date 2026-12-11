@@ -1,0 +1,9 @@
+c/c0/f007c.c: * arg5 wordt intern en (via lf9ac) in refcount() (arg1), f7368() (arg1) en
+c/c0/f007c.c:			f7368(lf9dc.t_att[0].ar,-1,1);
+c/c0/f007c.c:				f7368(lf9dc.t_att[d7].ar,-1,1);
+c/c0/f007c.c:					f7368(lff08[d5],1,0);
+c/c0/f007c.c:		f7368(lf9ac,1,0);
+c/c0/f007c.c:			f7368(allocregs[d7],-1,0);
+c/c8/f8c84.c:		f7368(arg1->t_att[0].ar,arg2,0);
+c/c8/f8c84.c:			f7368(arg1->t_att[d7].ar,arg2,0);
+c/c8/f8e22.c:				f7368(allocregs[0],1,0);

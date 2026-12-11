@@ -1,0 +1,9 @@
+-	@(#)headas	1.1
+-	---------- assemble ----------
+l	assemble
+t
+The assemblers shown below are the ones that are available on your system.
+Select one of these.
+.
+i	prompt
+i	help

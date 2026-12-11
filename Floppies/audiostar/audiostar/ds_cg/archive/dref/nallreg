@@ -1,0 +1,21 @@
+c/c0/f007c.c:		nallreg=0;
+c/c0/f007c.c:					allocregs[nallreg]=lff08[d5];
+c/c0/f007c.c:					ddebmsg2("allocregs[%d]=0x%x\n",nallreg,allocregs[nallreg]);
+c/c0/f007c.c:					nallreg++;
+c/c0/f007c.c:					ddebmsg1("nallreg=0x%x\n",nallreg);
+c/c0/f007c.c:		allocregs[nallreg]=lf9ac;
+c/c0/f007c.c:		ddebmsg2("allocregs[%d]=0x%x\n",nallreg,lf9ac);
+c/c0/f007c.c:		nallreg++;
+c/c0/f007c.c:		ddebmsg1("nallreg=0x%x\n",nallreg);
+c/c0/f007c.c:		for (d7=0; d7<nallreg; d7++)
+c/c6/f6148.c:			if (regno<=0 || regno>nallreg)
+c/c6/f6148.c:				assert("regno>=1 && regno<=nallreg");
+c/c7/f7fe4.c:	arg->nallreg=nallreg;
+c/c7/f7fe4.c:	copy(allocregs,arg->allocregs,nallreg*sizeof(int));
+c/c8/f80ce.c:	nallreg=arg->nallreg;
+c/c8/f80ce.c:	copy(arg->allocregs,allocregs,nallreg*sizeof(int));
+c/c8/f8d14.c:	nallreg=0;
+c/c8/f8e22.c:			d4=nallreg;
+c/c8/f8e22.c:				nallreg=1;
+c/c8/f8e22.c:				nallreg=0;
+c/c8/f8e22.c:			nallreg=d4;

@@ -1,0 +1,5 @@
+The 'b' command browses through text by printing one "page" at a time.
+Just 'b' prints a page starting at the current line (or the line given
+as an address);  'b-' prints a page ending at that line.
+
+For help on advanced features of 'b', try typing "h bb".

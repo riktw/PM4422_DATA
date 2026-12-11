@@ -1,0 +1,11 @@
+c/c2/f2786.c:            return(eac00[node->ex_lnode-1]);
+c/c2/f2786.c:            leaf2=eac00[node->ex_lnode];
+c/c2/f2786.c:            leaf1=eac00[node->ex_lnode];
+c/c6/f6148.c:			fprintf(ostream,"%ld",eac00[d3-1].e_att.ai);
+c/c6/f6148.c:			fprintf(ostream,"%s",eac00[d3-1].e_att.as);
+c/c6/f6f7c.c:			eac00[d7].e_typ=0;
+c/c6/f6f7c.c:		else if ((eac00[d7].e_typ=f719a(matchp[d7].t_token))==EV_INT)
+c/c6/f6f7c.c:			eac00[d7].e_att.ai=matchp[d7].t_att[2].ai;
+c/c6/f6f7c.c:			eac00[d7].e_att.ai=matchp[d7].t_att[1].ai;
+c/c7/f7fe4.c:	copy(eac00,arg->s8,5*sizeof(struct leaf));
+c/c8/f80ce.c:	copy(arg->s8,eac00,5*sizeof(struct leaf));

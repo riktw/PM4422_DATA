@@ -1,0 +1,12 @@
+Gap tussen local base en saved registers (m.a.w. grootte van het stack-
+frame) wordt bepaald door frontend en wordt via pseudo em-operatie aan
+codegenerator doorgegeven. Dat zou willen zeggen dat de tijdelijke stack-
+variabelen die de codegenerator zo nu en dan produceert door frontend
+veroorzaakt worden. Wellicht: door frontend als permanente variabele be-
+doeld, maar door codegenerator meestentijds in register gehouden.
+
+cg() zet bij NEXTEM nallreg=0. Wil waarschijnlijk zeggen dat nallreg al-
+leen de tijdelijke registers betreft. Kunnen tijdelijke registers niet
+gedurende meerdere em-instructies gealloceerd blijven?
+
+Gang van zaken met a5 en stackp in f8e22() vreemd!!

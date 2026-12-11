@@ -1,0 +1,6 @@
+This error message indicates that the editor was expecting white space
+(blanks or tabs) in a command but did not see it.  This often means
+that you are trying to type text without doing an 'a', 'i', or 'c'
+first.  Failing this, be sure that what you have typed is really what
+you intended;  try again to be certain.  Also check the editor manual
+to be sure of the exact form of the command you are trying to use.

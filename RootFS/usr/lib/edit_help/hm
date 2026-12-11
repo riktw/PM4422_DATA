@@ -1,0 +1,4 @@
+The 'm' command moves the current line (or the range of lines given as
+addresses) to a new position after a destination line.  The destination
+line address must be given immediately following the 'm'.  0 is a valid
+destination line address;  it denotes the beginning of the buffer.

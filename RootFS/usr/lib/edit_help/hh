@@ -1,0 +1,20 @@
+The 'h' command attempts to provide help to the confused user.  Typing
+"h topic" will bring you whatever information 'h' has on "topic".
+Suitable topics include the name of an editor command (which will bring
+a quick explanation of the purpose and use of the command), and the text
+of an editor error message (which will bring an explanation of the reason
+for the message, and possibly some hints on what to do next).
+
+Suitable topics can be the ed(1) subcommands. Some examples:
+a - append text		c - change text		d - delete text
+f - filename		i - insert		j - join lines
+p - print buffer	q - quit		r - read other files
+s - substitute text	t - copy lines		u - undo last command
+w - write to disk	! - UNIX commands
+Also the special characters (like $,?,.,*,&) can be specified as topics
+after the 'h' command, since they can have special meanings.
+
+If you do not specify a topic, 'h' will tell you about the most recent
+editor error message you have been given, if any.
+
+P.S.:	'h' is spelled just 'h', not 'help'.

@@ -1,0 +1,9 @@
+-	@(#)headcm	1.1
+-	---------- compile ----------
+l	compile
+t
+The compilers shown below are the ones that are available on your system.
+Select one of these.
+.
+i	prompt
+i	help

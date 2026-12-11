@@ -1,0 +1,11 @@
+The 'h' command attempts to provide help to the confused user.  Typing
+"h topic" will bring you whatever information 'h' has on "topic".
+Suitable topics include the name of an editor command (which will bring
+a quick explanation of the purpose and use of the command), and the text
+of an editor error message (which will bring an explanation of the reason
+for the message, and possibly some hints on what to do next).
+
+If you do not specify a topic, 'h' will tell you about the most recent
+editor error message you have been given, if any.
+
+P.S.:  'h' is spelled just 'h', not 'help'.

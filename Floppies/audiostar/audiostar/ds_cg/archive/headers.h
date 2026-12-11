@@ -1,0 +1,5 @@
+#include "define.h"
+#include "vars2.h"
+#include "struct.h"
+#include "extern.h"
+#include "functyp.h"

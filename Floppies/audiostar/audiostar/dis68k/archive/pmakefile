@@ -1,0 +1,71 @@
+.SUFFIXES! .u
+HFILES=globdef.h
+DFILES=pmakefile
+dis68k! add.s andmuladdexg.s asqsdbcc.s bccbsr.s bit_imm.s cantdis.s \
+	cmpeor.s condstr.s control_reg.s disinstr.s do_eff.s do_misc.s \
+	eff_addr.s getinstrbits.s imm_data.s imm_eff.s index.s main.s \
+	miscel.s move.s movemregs.s moveq.s ordivsbcd.s reladdr.s \
+	shiftrot.s signx.s sub.s procentry.s estdio.s
+	cc -.c -d1700 -o dis68k \
+	add.s andmuladdexg.s asqsdbcc.s bccbsr.s bit_imm.s cantdis.s \
+	cmpeor.s condstr.s control_reg.s disinstr.s do_eff.s do_misc.s \
+	eff_addr.s getinstrbits.s imm_data.s imm_eff.s index.s main.s \
+	miscel.s move.s movemregs.s moveq.s ordivsbcd.s reladdr.s \
+	shiftrot.s signx.s sub.s procentry.s estdio.s 1>dis68k.p
+
+add.s! add.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II add.c
+andmuladdexg.s! andmuladdexg.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II andmuladdexg.c
+asqsdbcc.s! asqsdbcc.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II asqsdbcc.c
+bccbsr.s! bccbsr.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II bccbsr.c
+bit_imm.s! bit_imm.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II bit_imm.c
+cantdis.s! cantdis.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II cantdis.c
+cmpeor.s! cmpeor.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II cmpeor.c
+condstr.s! condstr.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II condstr.c
+control_reg.s! control_reg.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II control_reg.c
+disinstr.s! disinstr.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II disinstr.c
+do_eff.s! do_eff.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II do_eff.c
+do_misc.s! do_misc.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II do_misc.c
+eff_addr.s! eff_addr.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II eff_addr.c
+getinstrbits.s! getinstrbits.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II getinstrbits.c
+imm_data.s! imm_data.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II imm_data.c
+imm_eff.s! imm_eff.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II imm_eff.c
+index.s! index.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II index.c
+main.s! main.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II main.c
+miscel.s! miscel.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II miscel.c
+move.s! move.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II move.c
+movemregs.s! movemregs.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II movemregs.c
+moveq.s! moveq.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II moveq.c
+ordivsbcd.s! ordivsbcd.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II ordivsbcd.c
+reladdr.s! reladdr.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II reladdr.c
+shiftrot.s! shiftrot.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II shiftrot.c
+signx.s! signx.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II signx.c
+sub.s! sub.c $(HFILES)
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II sub.c
+estdio.s! estdio.c
+	cc -c.s -Rcc-Xp -Rcpp-DPMDS_II estdio.c

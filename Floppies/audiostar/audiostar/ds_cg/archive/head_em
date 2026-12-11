@@ -1,0 +1,67 @@
+! @(#)head_em.s	host version
+! (modified disassembly)
+! Customized for codegenerator experiments!!!!
+! definition bss (ram data) entries
+.define	hol0,.lino,.trppc,.trpim,.reghp,.limhp,_e_x_i_t
+
+
+! external bss entries
+.extern ebss
+
+
+! section definition
+	.sect	.text
+	.sect	.data_1		! contains .data of original cg
+	.base	0		! for separate I & D
+	.sect	.fill_1		! filler
+	.sect	.data_2		! contains .bss of C-functions
+	.sect	.data_3		! contains .data of C-functions
+	.sect	.data		! contains .data of library functions
+	.sect	.bss		! contains .bss of library functions
+	.sect	.text
+
+! initialise bss entries
+	move.l	#ebss,.reghp	! heap starts after bss section
+	move.l	#ebss,.limhp	! empty heap for a start
+
+!	move.l	#0,.lino	! reset line number
+!	move.l	#0,.trppc	! no installed trap handler
+!	move.l	#0,.trpim	! no interrupts masked
+
+! init stack
+
+	move.l	sp,d0		!adjust to 4-byte boundary
+	btst	#1,d0
+	beq	0f
+	clr.w	-(sp)
+	move.l	2(sp),(sp)	!argc
+	move.l	6(sp),4(sp)	!argv
+	move.l	10(sp),8(sp)	!envp
+0:
+	tst.b	-0x8000(sp)
+	sub.l	#0x8000,sp
+	tst.b	-0x8000(sp)	!reserve 64kbytes stack space (static allo-
+	add.l	#0x8000,sp	!cation because the cross compiler does not
+				!generate tst.b instructions for enlarging
+				!the stack.
+! call program
+
+	bsr	_m_a_i_n
+
+! handle program termination
+_e_x_i_t:
+	move.l	d0,-(sp)
+	clr.l	-(sp)
+	trap	#0
+	.data2	1
+
+
+! bss entries
+	.sect .data_2
+hol0:
+.lino:	.data4 0	! line number (hll)
+.filn:	.data4 0	! pointer to file name (hll)
+.reghp:	.data4 0	! heap pointer
+.limhp:	.data4 0	! end of current heap space
+.trppc:	.data4 0	! address of installed trap handler
+.trpim:	.data4 0	! trap interrupt mask

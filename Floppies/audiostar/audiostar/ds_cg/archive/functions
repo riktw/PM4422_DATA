@@ -1,0 +1,134 @@
+-f3b1a()
+Lege functie
+-f5b42()
+Zet regnr en andere int op 0
+-f5a94()
+int a0d4 wordt gelijk arg
+-f54da()
+f54f2(0)
+-f7be8()
+free(arg)
+-f6516()
+f9374(10,ea0d8)
+-f7406()
+f7420(arg)
+-f8c1c()
+retourneert int op offset 0 van structure (12 bytes) die op plaats arg
+in array 5f20 staat.
+-f9352()
+retourneert grootste van de 2 argumenten
+-f73de()
+retourneert int op offset 8 van structure (32 bytes) die op plaats arg
+in array 4998 (rstructs) staat.
+-f60e4()
+flush/close
+-f564a()
+genereert .data4 0x...
+-f6116()
+test of io-error is opgetreden. Zo ja: "write error on output"
+-f6930()
+Heeft te doen met vrijgeven van geheugen (f7be8())
+-f57cc()
+Generatie .data4 voor icon/ucon
+-f7bb4()
+Aanvragen geheugen
+-f51ac()
+Generatie code voor symbolisch debuggen
+-f6b94()
+aritmetiek
+-f268a()
+string operatie (strlen(), strcpy())
+-f7584()
+Schrijft 1 op plaats aangewezen door een element van structure uit
+array op 4998 (rstructs)
+-f51d6()
+Generatie code voor symbolisch debuggen
+-f5170()
+string copy, vaste src en dst
+-f55f6()
+genereert output als part_size==0
+-f7740()
+kopieert (o.a.) argumenten naar nieuw gealloceerd stuk geheugen, retour-
+neert pointer daarnaar
+-f7c00()
+heeft te maken met vrijgeven geheugen
+-f719a()
+retourneert 1 of 3 afh. van lower 4 bits van element (1 byte) uit array
+op 2214, geselecteerd door arg-1.
+-f559a()
+genereert output als part_size==0
+-f6740()
+vergelijkt arg-string met string structuur waarnaar door 1c90 gewezen
+wordt.
+Structuur: { struct *p; char *s};
+Als s niet matcht met arg-string: string in door p aangewezen struct
+wordt geprobeerd enz., tot p==0 of match. Retourneert: 0 als geen
+match, pointer naar string in struct als wel match.
+-f8c3e()
+Retourneert afh. van arg een element uit element van 4998 (rstructs)
+of een element uit element van 4bb8 (tokens).
+-f54f2()
+genereert .sect ... output
+-f5274()
+genereert symbolic debug output
+-f3abc()
+opent input file en checkt formaat
+-f5542()
+kopieert string van 9d44 naar 9e44 (labstr) als labstr[0]==0
+-f522a()
+genereert symbolic debug output
+-f7c3c()
+Maakt nieuwe entry in string table. Retourneert pointer naar nieuwe
+entry.
+-f589a()
+floating point
+-f7c90()
+vergelijkt waardes waarnaar door arg1 en arg2 gewezen wordt. Mogen niet
+gelijk zijn.
+-f68e6()
+recursief matchen van arg-waarde met string structuur aangewezen door
+1ca8. Ongeveer zelfde manier als bij f6740()
+-f48d8()
+Zo te zien: leest argument in en test op argumenttype
+Retourneert argument
+-f5002()
+genereert symbolic debug info
+-f752a()
+zet allerlei dingen in 4998 (rstructs) op 0
+-f6880()
+kopieert string-arg naar nieuw gealloceerd geheugen
+-f5078()
+genereert symbolic debug info
+-f81bc()
+intern kopieren van aantal shorts
+-f5fea()
+codegeneratie: .define ...
+-f580c()
+codegeneratie: .datf.. ...
+-f7368()
+r_refcount en (afh. van args) r_tcount van door arg1 aangewezen element
+van rstructs[] worden opgehoogd.
+-f6054()
+openen/creeren output stream
+-50ec()
+waarschijnlijk codegeneratie voor pseudo's
+-f9744()
+er wordt iets met resten van delingen van args uitgespookt
+-f66c0()
+kopieren arg naar nieuw gealloceerd stuk geheugen, gevolgd door andere
+kopieeroperaties
+-f2618()
+maakt nieuwe entry in string table en kopieert 2 arg-strings daar naar
+toe.
+-f6780()
+kopieren naar nieuw gealloceerd geheugen
+-f6804()
+recursieve string compare
+-f8c84()
+ophogen r_refcount/r_tcount
+-f795c()
+genereert symbolic debug info mbv 82cc, 8300 en 58d8
+-f80ce()
+kopieert stack-structure naar globale structures
+-f7fe4()
+kopieert globale structures naar stack structure (tegenhanger van f80ce())

@@ -1,0 +1,37 @@
+0202: N_MAGIC
+0100: oh_stamp
+0300: oh_flags
+01: oh_nsect
+00: oh_nsegm
+0000: oh_nrelo
+0200: oh_nname
+0000 0000: oh_nemit
+1000 0000: oh_nchar
+
+0000 0000: os_base
+0000 0000: os_size
+2800 0000: os_foff
+0000 0000: os_flen
+0200 0000: os_lign
+
+4000 0000: on_foff: "trybase.s"
+0004: on_type: S_MOD, assembly source file item
+0000: on_desc
+0000 0000: on_valu
+
+4a00 0000: on_foff: ".text"
+8201: on_type: S_EXT, section 0, S_SCT: section name
+0000: on_desc
+0000 0000: on_valu
+
+7472 7962 6173 652e 7300
+2e74 6578 7400
+
+0202: eh_magic
+0000: eh_stamp
+0000: oh_nsegm
+0100: oh_nallo
+
+0272: ea_type: S_BAS+2
+0000: ea_desc:
+3412 0000: ea_valu: 0x1234

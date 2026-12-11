@@ -1,0 +1,4 @@
+c/c0/f007c.c:					addcost+=f8d14(a4,lf940,lookah,arg3,0);
+c/c0/f007c.c:						addcost+=f8d14(a4,lf940,lookah,arg3,0);
+c/c0/f007c.c:					cost+=f8d14(lf964[d7],lf954[d7],lookah,0,lf8d8->i0004[d7]);
+c/c0/f007c.c:				addcost+=f8d14(lf964[d7],lf954[d7],lookah,arg3,lf8d0->i0004[d7]);

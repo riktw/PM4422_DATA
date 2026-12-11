@@ -1,0 +1,27 @@
+if test $# != 1
+then
+	echo 'Usage: austdeb debugfile'
+	exit 1
+fi
+debfile=`basename $1 :m`:m
+if test ! -r $debfile
+then
+	echo "austdeb: cannot read $debfile"
+	exit 1
+fi
+TERMCAP=$aust/deb/termcap
+PMDSCAP=$aust/deb/pmdscap
+export PMDSCAP
+export TERMCAP
+deb68010<<!
+mode sp
+map sp 0 3fff proto
+map sp 4000 7fff emem 0 rom
+map sd 0 3fff proto rom
+map sd 4000 7fff emem 0 rom
+map sp 8000 bfff proto
+map sd 8000 ffff proto ram
+load $debfile
+me byte
+clock mds 8
+!

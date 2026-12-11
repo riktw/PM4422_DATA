@@ -1,0 +1,7 @@
+If no filename is given to 'W', the current filename, if any, is used.
+
+If the name given to 'W' begins with '!', the rest of the name is taken
+as a Unix command;  it is executed and the text to be written is fed
+to it as input.
+
+'W' will write an empty text if explicit addresses are given.

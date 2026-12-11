@@ -1,0 +1,22 @@
+.SUFFIXES! .u
+HFILES=h/extern.h h/define.h h/extdcl.h h/extidcl.h h/6840.h \
+       h/6522.h h/plotter.h h/froscan.h
+deb/austop:m! out/austop.out
+	o_to_m out/austop.out deb/austop
+	anm -gn out/austop.out>deb/austop.n
+out/austop.out! s/pwrup.s s/main.s s/decl.s s/init.s s/oper.s s/input.s \
+  s/leddip.s s/skey.s s/mkey.s s/miscel.s s/params.s s/screen.s s/alloc.s \
+  s/markers.s s/setptr.s s/updtra.s s/video.s s/7220fix.s s/7220var.s \
+  s/7220cmd.s s/icopy.s s/plot.s s/print.s s/plotter.s s/tstfro.s s/tstdspl.s\
+  s/averag.s s/froscan.s s/dipbits.s s/vectors.s s/intrh.s \
+  s/syserr.s s/stop.s s/ptrini.s s/wait30ms.s
+	su_to_o -o out/austop s/alloc.s s/pwrup.s s/main.s s/decl.s s/init.s s/oper.s \
+	s/input.s s/leddip.s s/skey.s s/mkey.s s/miscel.s s/params.s \
+	s/screen.s s/markers.s s/setptr.s s/updtra.s s/video.s \
+	s/averag.s s/froscan.s s/dipbits.s s/vectors.s s/intrh.s s/wait30ms.s \
+	s/syserr.s s/stop.s s/icopy.s s/plot.s s/print.s s/plotter.s s/ptrini.s \
+	s/tstfro.s s/tstdspl.s
+s/decl.s! c/decl.c h/define.h h/inidcl.h h/mextdcl.h
+	c_to_s -Rcc-l -Rcpp-P c/decl.c
+h/mextdcl.h! h/extdcl.h mextgen
+	sed -f mextgen <h/extdcl.h >h/mextdcl.h

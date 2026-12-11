@@ -1,0 +1,15 @@
+The 'z' command allows a simple form of visual editing suitable for
+slow-speed or hardcopy terminals.  The 'z' command prints the line to
+be edited and then waits for input.  You may then select a position
+on the line by spacing or tabbing to the desired location.  Characters
+may be deleted by typing '#'.  Characters are replaced simply by
+typing.  Characters are inserted by typing '^' followed by the characters
+to insert.  After each change, you press RETURN, and the editor types
+out the changed line.  You may then make additional changes.  When you
+are satisfied with the changes, press RETURN again to terminate the 'z'
+command.  For example, to delete characters from a line with 'z':
+      editor types:  the quixxck brown fox
+      you respond:          ##<RETURN>
+      editor types:  the quick brown fox
+      you respond:   <RETURN>
+      editor is now ready for the next command.

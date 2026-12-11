@@ -1,0 +1,6 @@
+If no filename is given to 'e', the current filename, if any, is used.
+
+If the name given to 'e' begins with '!', the rest of the name is taken
+as a Unix command;  it is executed and the output from the command is
+taken as the new text.  In this case, the current filename, if any,
+is lost.

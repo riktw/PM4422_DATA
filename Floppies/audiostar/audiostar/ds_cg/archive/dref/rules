@@ -1,0 +1,7 @@
+c/c0/f007c.c:					cost=codegen(&e24e4[lff70[d7]],arg2,0,mincost,0);
+c/c0/f007c.c:		arg1= &e24e4[lffe0];
+c/c0/f007c.c:		ddebmsg2("arg1=0x%x (&e24e4[%d])\n",arg1,lffe0);
+c/c6/f6bc8.c:        d7=codegen(&e24e4[a5->i0010],arg3,arg4,arg5,0);
+c/c8/f89c0.c:	a5= &e24e4[arg];
+c/c8/f8d14.c:	d5=codegen(&e24e4[arg2[3]],arg3,arg4,0x7fff,arg5);
+c/c8/f8e22.c:			d6+=codegen(&e24e4[a4->i000c],arg2,arg3,0x7fff,0);

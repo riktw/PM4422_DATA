@@ -1,0 +1,14 @@
+Dear Geoff,
+
+A short list of changes of Audio* and GSI50 firmware version 11, com-
+pared to the previous version (being: v10 for GSI, v9 for Audio*):
+
+-Addition of firmware for the computer interface (see separate docu-
+ ment).
+-Changed relay switching of the stimulator to get rid of clicks when
+ turning stim level or mask level rotary.
+-Some minor changes to the implementation, that are not apparent to
+ the user.
+
+Kind regards,
+Rob Schreuder, Matrix.

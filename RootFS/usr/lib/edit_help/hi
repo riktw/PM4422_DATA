@@ -1,0 +1,5 @@
+The 'i' command inserts text before the current line (or the line you
+specify as an address).  The text is whatever lines follow the 'i'
+command, ended by a line consisting solely of a '.'.
+
+For help on advanced features of 'i', try typing "h ii".

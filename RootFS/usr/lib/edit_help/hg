@@ -1,0 +1,7 @@
+The 'g' ("global") command does a given editor command on every line (or
+every line within the range given as addresses) that matches a pattern.
+The pattern is given immediately after the 'g', preceded and followed
+by '/'.  The command to be done on the matching lines is given following
+the second '/'.  If no command is given, the 'p' command is assumed.
+
+For help on advanced features of 'g', try typing "h gg".

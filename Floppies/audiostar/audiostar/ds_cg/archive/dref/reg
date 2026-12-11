@@ -1,0 +1,154 @@
+c/c0/f007c.c:#define	nregneeded	lf974
+c/c0/f007c.c:	int lf99c,lf998,lf994,lf990,lf98c,lf978[5],nregneeded;
+c/c0/f007c.c:		nallreg=0;
+c/c0/f007c.c:			for (d7=0,nregneeded=0; d7<tokpatlen && a4>=stack; d7++,a4--)
+c/c0/f007c.c:					for (d5=0; d5<nregneeded; d5++)
+c/c0/f007c.c:				if (nregneeded>=4)
+c/c0/f007c.c:					assert("nregneeded<MAXCREG");
+c/c0/f007c.c:				lf964[nregneeded]=a4;
+c/c0/f007c.c:				ddebmsg2("lf964[%d]=0x%x\n",nregneeded,a4);
+c/c0/f007c.c:				lf954[nregneeded]=lf940;
+c/c0/f007c.c:				ddebmsg2("lf954[%d]=0x%x\n",nregneeded,lf940);
+c/c0/f007c.c:				lf944[nregneeded]=ead70;
+c/c0/f007c.c:				ddebmsg2("lf944[%d]=0x%x\n",nregneeded,ead70);
+c/c0/f007c.c:				nregneeded++;
+c/c0/f007c.c:				ddebmsg1("nregneeded=0x%x\n",nregneeded);
+c/c0/f007c.c:				for (d5=0; d5<nregneeded; d5++)
+c/c0/f007c.c:						for (d5=0; d5<nregneeded; d5++)
+c/c0/f007c.c:					if (nregneeded>=4)
+c/c0/f007c.c:						assert("nregneeded<MAXCREG");
+c/c0/f007c.c:					lf964[nregneeded]=a4;
+c/c0/f007c.c:					ddebmsg2("lf964[%d]=0x%x\n",nregneeded,a4);
+c/c0/f007c.c:					lf954[nregneeded]=lf940;
+c/c0/f007c.c:					ddebmsg2("lf954[%d]=0x%x\n",nregneeded,lf940);
+c/c0/f007c.c:					lf944[nregneeded]=ead70;
+c/c0/f007c.c:					ddebmsg2("lf944[%d]=0x%x\n",nregneeded,ead70);
+c/c0/f007c.c:					nregneeded++;
+c/c0/f007c.c:					ddebmsg1("nregneeded=0x%x\n",nregneeded);
+c/c0/f007c.c:			if (nregneeded==0)
+c/c0/f007c.c:			lf8d8=f3868(lf944,nregneeded);
+c/c0/f007c.c:				for (d7=0,cost=0; d7<nregneeded && mincost<=cost; d7++)
+c/c0/f007c.c:			for (d7=0; d7<nregneeded; d7++)
+c/c0/f007c.c:			for (d7=0; d7<nregneeded; d7++)
+c/c0/f007c.c:							faterr("No regs available");
+c/c0/f007c.c:					allocregs[nallreg]=lff08[d5];
+c/c0/f007c.c:					ddebmsg2("allocregs[%d]=0x%x\n",nallreg,allocregs[nallreg]);
+c/c0/f007c.c:					nallreg++;
+c/c0/f007c.c:					ddebmsg1("nallreg=0x%x\n",nallreg);
+c/c0/f007c.c:		allocregs[nallreg]=lf9ac;
+c/c0/f007c.c:		ddebmsg2("allocregs[%d]=0x%x\n",nallreg,lf9ac);
+c/c0/f007c.c:		nallreg++;
+c/c0/f007c.c:		ddebmsg1("nallreg=0x%x\n",nallreg);
+c/c0/f007c.c:		for (d7=0; d7<nallreg; d7++)
+c/c0/f007c.c:			chgreftcount(allocregs[d7],-1,0);
+c/c2/f2786.c:            result.e_att.ar=allocregs[node->ex_lnode-1];
+c/c3/f3d96.c:	int lffd0,offset,lffc8,regtype,lffc0;
+c/c3/f3d96.c:				case sdc_reg:
+c/c3/f3d96.c:				procbegin(1); /* Save all perm regs */
+c/c3/f3d96.c:				regtype=emnum;
+c/c3/f3d96.c:				if (regtype<0 || regtype>3)
+c/c3/f3d96.c:					error("Bad type in register message");
+c/c3/f3d96.c:				f778a(newregpars(offset,lffc8,regtype,lffc0),regtype);
+c/c3/f3d96.c:			setgap(emnum); /* gap between local base and saved regs */
+c/c3/f3d96.c:			freeregplst();
+c/c5/f5b42.c:inisavreg()
+c/c5/f5b42.c:	regnr=0;
+c/c5/f5b42.c:	nsavreg=0;
+c/c5/f5b5a.c:savereg(regname,loffset,size)
+c/c5/f5b5a.c:char *regname;
+c/c5/f5b5a.c: * NREG registers available for permanent allocation in a function
+c/c5/f5b5a.c:	if (regnr>=9)
+c/c5/f5b5a.c:		assert("regnr < NREG");
+c/c5/f5b5a.c:	savregs[regnr].regname=regname;
+c/c5/f5b5a.c:	savregs[regnr].loffset=loffset;
+c/c5/f5b5a.c:	savregs[regnr].size=size;
+c/c5/f5b5a.c:	regnr++;
+c/c5/f5b5a.c:			fprintf(ostream,".symb\t'%s',%ld,%d\n",regname,arg3,sdc_rgt);
+c/c5/f5b5a.c:		if (nsavreg==0)
+c/c5/f5b5a.c:			fprintf(ostream,"Save all regvars for nonlocal goto\n");
+c/c5/f5b5a.c:			nsavreg++;
+c/c5/f5b5a.c:			fprintf(ostream,"Parameter %ld into %s\n",loffset,regname);
+c/c5/f5b5a.c:			fprintf(ostream,"Local %ld into %s\n",loffset,regname);
+c/c5/f5cb6.c:	struct reg *a5;
+c/c5/f5cb6.c:	if (sdcbodflg && regnr!=0)
+c/c5/f5cb6.c:	if (regnr>=2)
+c/c5/f5cb6.c:		a5=savregs;
+c/c5/f5cb6.c:			fprintf(ostream,"%s",a5->regname);
+c/c5/f5cb6.c:			if (a5== &savregs[regnr])
+c/c5/f5cb6.c:		for (a5=savregs; a5<&savregs[regnr]; a5++)
+c/c5/f5cb6.c:			fprintf(ostream,"move.l\t%s,-(sp)",a5->regname);
+c/c5/f5cb6.c:	for (a5=savregs; a5<&savregs[regnr]; a5++)
+c/c5/f5cb6.c:		if (a5->loffset>=0)	/* reg for parameter */
+c/c5/f5cb6.c:			fprintf(ostream,"move.l\t%ld(a6), %s",a5->loffset,a5->regname);
+c/c5/f5e8c.c:	struct reg *a5;
+c/c5/f5e8c.c:	if (regnr>=2)
+c/c5/f5e8c.c:		a5=savregs;
+c/c5/f5e8c.c:			fprintf(ostream,"%s",a5->regname);
+c/c5/f5e8c.c:			if (a5== &savregs[regnr])
+c/c5/f5e8c.c:		for (a5= &savregs[regnr-1]; a5>=savregs; a5--)
+c/c5/f5e8c.c:			fprintf(ostream,"move.l\t(sp)+,%s\n",a5->regname);
+c/c6/f6148.c:#define	regno		d5
+c/c6/f6148.c:	int d7,fldno,regno,d4,d3,dummy;
+c/c6/f6148.c:				fprintf(ostream,"%s",e58d8[rstructs[tp->t_att[0].ar].regnamidx]);
+c/c6/f6148.c:				fprintf(ostream,"%s",e58d8[rstructs[tp->t_att[fldno-1].ar].regnamidx]);
+c/c6/f6148.c:			regno= *arg++;
+c/c6/f6148.c:			if (regno<=0 || regno>nallreg)
+c/c6/f6148.c:				assert("regno>=1 && regno<=nallreg");
+c/c6/f6148.c:			regno=allocregs[regno-1];
+c/c6/f6148.c:			fprintf(ostream,"%s",e58d8[rstructs[regno].regnamidx]);
+c/c6/f643c.c:		fprintf(ostream,"%s",e58d8[rstructs[lfff8.e_att.ar].regnamidx]);
+c/c6/f6536.c:			fprintf(ostream,"%s",e58d8[rstructs[arg->t_att[d7-1].ar].regnamidx]);
+c/c6/f6b94.c:register unsigned int arg1,arg2;
+c/c6/f6b94.c:	register unsigned int d7;
+c/c6/f6bc8.c:    register struct struct28 *a5;
+c/c6/f6bc8.c:    register struct rstruct *a4;
+c/c7/f7740.c: * Add new element to list of register parameters.
+c/c7/f7740.c:struct regplelem *newregpars(offset,size,type,arg4)
+c/c7/f7740.c:	struct regplelem *a5;
+c/c7/f7740.c:	a5=(struct regplelem *)getmem(sizeof(struct regplelem));
+c/c7/f7740.c:	a5->p0000=regphead;
+c/c7/f7740.c:	regphead=a5;
+c/c7/f778a.c:f778a(arg1,regtype)
+c/c7/f778a.c:struct regplelem *arg1;
+c/c7/f778a.c:	struct regplelem *a3;
+c/c7/f778a.c:	if (regtype!=0 && e82cc[regtype]!=0)
+c/c7/f778a.c:		if (arg1->size!=rstructs[*e8300[regtype]].size)
+c/c7/f778a.c:			d6=cvhllrefc(arg1->offset,arg1->size,arg1->type,arg1->hllrefcnt,regtype);
+c/c7/f778a.c:		a5=e8310[regtype];
+c/c7/f778a.c:		if (d6>a5[e82cc[regtype]-1].i0004)
+c/c7/f778a.c:			a3=a5[e82cc[regtype]-1].p0000;
+c/c7/f778a.c:			for (d7=e82cc[regtype]-1; d7>0; d7--)
+c/c7/f795c.c:			f522a(e58d8[rstructs[d5].regnamidx],rstructs[d5].size,sdc_reg,d5);
+c/c7/f79e8.c:	int regtype,d6;
+c/c7/f79e8.c:	struct regplelem *a5;
+c/c7/f79e8.c:	inisavreg();
+c/c7/f79e8.c:	for (regtype=0; regtype<=3; regtype++)
+c/c7/f79e8.c:		for (d6=0; d6<e82cc[regtype]; d6++)
+c/c7/f79e8.c:			if (gtoflg) /* Save all regs for non-local goto */
+c/c7/f79e8.c:				lfff0= &rstructs[e8300[regtype][d6]];
+c/c7/f79e8.c:				savereg(e58d8[lfff0->regnamidx],-1,lfff0->size);
+c/c7/f79e8.c:			else if (e8310[regtype][d6].i0004>0)
+c/c7/f79e8.c:				a5=e8310[regtype][d6].regparp;
+c/c7/f79e8.c:				a5->regidx=e8300[regtype][d6];
+c/c7/f79e8.c:				savereg(e58d8[rstructs[a5->regidx].regnamidx],a5->offset,a5->size);
+c/c7/f7b06.c:	struct regplelem *a5;
+c/c7/f7b06.c:	for (a5=regphead; a5!=0; a5=a5->next)
+c/c7/f7b3e.c:freeregplst()
+c/c7/f7b3e.c:	struct regplelem *a5,*a3;
+c/c7/f7b3e.c:	for (a5=regphead; a5!=0; a5=a3)
+c/c7/f7b3e.c:	regphead=0;
+c/c7/f7fe4.c:	arg->nallreg=nallreg;
+c/c7/f7fe4.c:	copy(allocregs,arg->allocregs,nallreg*sizeof(int));
+c/c8/f80ce.c:	nallreg=arg->nallreg;
+c/c8/f80ce.c:	copy(arg->allocregs,allocregs,nallreg*sizeof(int));
+c/c8/f81bc.c:register short *arg1,*arg2;
+c/c8/f831e.c:		d6=allocregs[inp->in_info[0]];
+c/c8/f8d14.c:	nallreg=0;
+c/c8/f8e22.c:			d4=nallreg;
+c/c8/f8e22.c:				lfea0[d7]=allocregs[d7];
+c/c8/f8e22.c:				nallreg=1;
+c/c8/f8e22.c:				allocregs[0]=a2-rstructs;
+c/c8/f8e22.c:				chgreftcount(allocregs[0],1,0);
+c/c8/f8e22.c:				nallreg=0;
+c/c8/f8e22.c:			nallreg=d4;
+c/c8/f8e22.c:				allocregs[d7]=lfea0[d7];

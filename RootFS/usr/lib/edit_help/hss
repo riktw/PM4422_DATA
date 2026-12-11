@@ -1,0 +1,14 @@
+The characters marking the beginning and end of the pattern and the end
+of the new text need not be '/';  so long as they are the same, they can
+be almost any character.
+
+If 'g' is typed after the last '/', 's' changes ALL occurrences of the
+pattern per line.  If a number (call it "n") is typed between the 's' and
+the first '/', 's' starts substituting only at the "nth" occurrence of
+the pattern in each line, instead of the first.
+
+In the new text, '&' stands for "the entire text matched by the pattern",
+so "s/foo/%&%/" puts percents around "foo".  A real '&' must be typed
+as '\&'.
+
+For help on more advanced features of 's', try typing "h sss".

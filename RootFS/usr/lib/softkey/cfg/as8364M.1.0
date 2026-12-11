@@ -1,0 +1,5 @@
+-	@(#)as8364M.1.0	1.2
+a s X \
+	asm7500 "" \
+	"invoke the assembler for the 7500 family (PM8364M)" \
+	c s asm7500 , j s asm

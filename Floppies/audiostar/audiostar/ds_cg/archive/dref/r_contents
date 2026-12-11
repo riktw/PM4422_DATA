@@ -1,0 +1,28 @@
+c/c0/f007c.c:			if (f8218(&a2->r_contents,&e5f20[lfa04],d3))
+c/c0/f007c.c:				a2->r_contents.t_token=0;
+c/c0/f007c.c:				ddebmsg1("0x%x->r_contents.t_token=0\n",a2);
+c/c0/f007c.c:					if (f8894(&a2->r_contents,&lf9dc)==0)
+c/c0/f007c.c:				if (f8894(&rstructs[ruleidxs[d7]].r_contents,&lf9cc)==0)
+c/c3/f3868.c:			    f8894(&rstructs[d7].r_contents,&rstructs[d6].r_contents)!=0)
+c/c6/f6bc8.c:            if (f8894(&rstructs[arg1->t_att[0].ai].r_contents,
+c/c6/f6bc8.c:                        &rstructs[arg2->t_att[0].ai].r_contents)!=0
+c/c6/f6bc8.c:                && rstructs[arg1->t_att[0].ai].r_contents.t_token!=0)
+c/c6/f6bc8.c:                rstructs[arg2->t_att[0].ai].r_contents=rstructs[arg1->t_att[0].ai].r_contents;
+c/c6/f6bc8.c:                rstructs[arg1->t_att[0].ai].r_contents=rstructs[arg2->t_att[0].ai].r_contents;
+c/c6/f6bc8.c:            if (f8894(&rstructs[arg2->t_att[0].ai].r_contents,arg1)!=0)
+c/c6/f6bc8.c:            rstructs[arg2->t_att[0].ai].r_contents= *arg1;
+c/c6/f6bc8.c:            if (a4->r_contents.t_token!=0)
+c/c6/f6bc8.c:                if (a4->r_contents.t_token<=0)
+c/c6/f6bc8.c:                    assert("rp->r_contents.t_token > 0");
+c/c6/f6bc8.c:                lfff0= &tokens[a4->r_contents.t_token];
+c/c6/f6bc8.c:                    if (a4->r_contents.t_att[d6].ar!=arg2->t_att[0].ar)
+c/c6/f6bc8.c:        if (f8894(arg2,&rstructs[arg1->t_att[0].ar].r_contents)!=0)
+c/c6/f6bc8.c:        rstructs[arg1->t_att[0].ar].r_contents= *arg2;
+c/c7/f7420.c:	a5->r_contents.t_token=0;
+c/c7/f7420.c:		a5->r_contents.t_att[d7].ai=0;
+c/c7/f7420.c:		if (a5->r_contents.t_token== -1 && arg==a5->r_contents.t_att[0].ai)
+c/c7/f7420.c:			a4= &tokens[a5->r_contents.t_token];
+c/c7/f7420.c:				if (a4->t_type[d7]==EV_REG && arg==a5->r_contents.t_att[d7].ai)
+c/c7/f752a.c:		a5->r_contents.t_token=0;
+c/c7/f752a.c:			a5->r_contents.t_att[d7].ai=0;
+c/c7/f7cec.c:		tp= &lffec->r_contents;

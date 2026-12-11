@@ -1,0 +1,7 @@
+A single line of text may be given to the 'c' command on the same line as
+the command, separated from the 'c' by a single space or tab.  A tab is
+considered part of the text;  a space is not.
+
+The 'c' command does not actually delete the old line(s) until the input
+of text is complete;  if a 'c' is interrupted, the old text will still
+be present.

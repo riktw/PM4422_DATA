@@ -1,0 +1,28 @@
+: '@(#)newgroup.sh	1.3'
+if test ! -w /etc/group
+then	echo 'must be superuser'; exit 1
+fi
+
+case $# in
+1)	group=$1;;
+*)	echo "usage: $0 group"; exit 1;;
+esac
+
+case $group in
+?????????*)	echo "group must not exceed 8 characters";exit 1;;
+*[A-Z]*)	echo "group must not contain upper case";exit 1;;
+esac
+
+if grep -s "^$group:" /etc/group
+then echo group already exists; exit 1
+fi
+
+last=`tail -1 /etc/group`
+gid=`expr $last : '.*:.*:\(.*\):.*'`
+gid=`expr $gid + 1`
+if grep -s ".*:.*:$gid:.*" /etc/group
+then echo /etc/group not sorted on gid; exit 1
+fi
+
+echo "$group::$gid:"
+echo "$group::$gid:" >>/etc/group

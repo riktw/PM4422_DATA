@@ -1,0 +1,18 @@
+c/c3/f3d96.c:		fprintf(ostream,"%s:",e9d44);
+c/c3/f3d96.c:					ea054=stofilnam(e9d44);
+c/c3/f3d96.c:			fprintf(ostream,".extern %s",e9d44);
+c/c3/f3d96.c:			fprintf(ostream,".extern %s",e9d44);
+c/c3/f3d96.c:			fprintf(ostream,"%s: ",e9d44);
+c/c4/f4ee4.c:			sprintf(e9d44,"I%03x%x",procnum,e9c3c);
+c/c4/f4ee4.c:			sprintf(e9d44,"_%d",e9c40);
+c/c4/f4ee4.c:			sprintf(e9d44,"#%ld",e9c3c);
+c/c4/f4ee4.c:			a5=e9d44;
+c/c4/f4ee4.c:			a5=e9d44;
+c/c4/f4ee4.c:	return(newstring(e9d44));
+c/c5/f5078.c:	fprintf(ostream,".symb\t'%s',%s,%d",arg,e9d44,ea050);
+c/c5/f50ec.c:			a5=e9d44;
+c/c5/f50ec.c:			sprintf(e9d44,"_%d",e9c40);
+c/c5/f5392.c:		fprintf(ostream,".data4\t%s\n",e9d44);
+c/c5/f5392.c:		fprintf(ostream,".data4\t%s\n",e9d44);
+c/c5/f5542.c:	a4=e9d44;
+c/c5/f5fea.c:			fprintf(ostream,".define %s\n",e9d44);

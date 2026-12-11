@@ -1,0 +1,4 @@
+c/c3/f3d96.c:lffe0[] op in list structuur waarnaar door 1c90 gewezen wordt. */
+c/c6/f66c0.c:	a5->p0000=e1c90;
+c/c6/f66c0.c:	e1c90=a5;
+c/c6/f6740.c:	a5=e1c90;	/* 1c90 wijst naar begin van lijst	*/

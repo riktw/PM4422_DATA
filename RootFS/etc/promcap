@@ -1,0 +1,243 @@
+* @(#)promcap	1.2
+* ==============================================================================
+*
+*	This file contains prom programmer specifications as 
+*	needed by sprom(1). See Unix manual progcap(5)
+*	for more information.
+*
+*	
+* ==============================================================================
+*
+*
+*
+*
+*	Note that the code specified in the line "	C=..."
+*	is the code to be sent to your prom programmer to select
+*	a prom type. (for most programmers: family and pinout code)
+*	Your prom programmer may need other codes than specified in this list.
+*	
+*	
+*	
+* ==============================================================================
+*	5 1 2  x 8              M O S
+* ==============================================================================
+*
+*	Intel                               	2704/8704
+*	Toshiba                             	321
+*
+2704
+	L=0
+	H=1ff
+	C=2126
+*
+*
+*
+* ==============================================================================
+*	1 0 2 4  x 8            M O S
+* ==============================================================================
+*
+*	Advanced Micro Devices	            	2708
+*	Electronic arrays     	            	2708
+*	Fairchild semiconductor             	2708
+*	Fujitsu                             	2708
+*	Intel                               	2708/8708
+*	Intersil                            	2708
+*	Mitsubishi                          	58732S/2708
+*	Motorola                            	68708/2708L/2708P
+*	National Semiconductor              	2708
+*	Signetics                           	2708
+*	Texas Instruments                   	2708/27L08
+*	Toshiba                             	322
+*
+2708
+	L=0
+	H=3ff
+	C=2127
+*
+*
+*	- - -
+*
+*
+*	Intel                               	2758
+*	National semiconductor              	2758A
+*	Texas Instruments                  	2758A
+*
+2758
+	L=0
+	H=3ff
+	C=1922
+*
+*
+* ==============================================================================
+*	2 0 4 8  x 8            M O S
+* ==============================================================================
+*
+*	Advanced Micro Devices	            	4716
+*	Electronic arrays     	            	2716
+*	Fujitsu                             	8516/2716
+*	Hitachi                             	462716
+*	Intel                               	2716
+*	Muraman Int. Ciruits                	2716
+*	Mitsubishi                          	2716
+*	Mostek                              	2716
+*	Motorola                            	MCM2716
+*	National Semiconductor              	2716
+*	Nippon Electric Co.Ltd              	2716
+*	Oki                                 	2716
+*	Signetics                           	2716
+*	Texas Instruments                   	2516
+*	Toshiba                             	323
+*
+2716
+	L=0
+	H=7ff
+	C=1923
+*
+*
+*
+*	- - -
+*
+*
+*
+*	Hitachi                             	48016
+*
+48016
+	L=0
+	H=7ff
+	C=3323
+*
+*
+*	- - -
+*
+*	Motorola                            	TMS2716
+*	Texas Instruments                   	2716
+*
+TMS2716
+	L=0
+	H=7ff
+	C=2328
+*
+*
+* ==============================================================================
+*	4 0 9 6  x 8            M O S
+* ==============================================================================
+*
+*	Hitachi                             	462732
+*	Intel                               	2732
+*	National Semiconductor              	2732
+*
+2732
+	L=0
+	H=fff
+	C=1924
+*
+*
+*	- - -
+*
+*
+*
+*	Intel                               	2732A
+*
+2732a
+	L=0
+	H=fff
+	C=2724
+*
+*
+*	- - -
+*
+*
+*	Hitachi                             	462532
+*	Motorola 				2532
+*	National Semiconductor			2532
+*	Texas Instruments                   	2532
+*
+2532
+	L=0
+	H=fff
+	C=1925
+*
+*
+*	- - -
+*
+*
+*
+*	Motorola                            	68732-0
+*
+68732-0
+	L=0
+	H=fff
+	C=2544
+*
+*
+*	- - -
+*
+*
+*
+*	Motorola                            	68732-1
+*
+68732-1
+	L=0
+	H=fff
+	C=2545
+*
+*
+*
+* ==============================================================================
+*	8 1 9 2  x 8            M O S
+* ==============================================================================
+*
+*	Intel                               	2764
+*
+2764
+	L=0
+	H=1fff
+	C=7933
+*
+*
+*	- - -
+*
+*
+*	Intel                               	2764A
+*
+2764A
+	L=0
+	H=1fff
+	C=9333
+*
+*
+*	- - -
+*
+*
+*	Mostek                              	2764
+*
+Mostek2764
+	L=0
+	H=1fff
+	C=4539
+*
+*
+*	- - -
+*
+*
+*	Motorola                            	68764
+*
+68764
+	L=0
+	H=1fff
+	C=2529
+*
+*
+*	- - -
+*
+*
+*	Texas Instruments                   	2564
+*
+2564
+	L=0
+	H=1fff
+	C=3130
+*
+*
+*	- - -
+*

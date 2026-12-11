@@ -1,0 +1,5 @@
+This error message indicates that the editor was unable to read part
+of the file you asked it to read.  This usually indicates something
+seriously wrong;  if the problem does not go away when you try again,
+you should get help.  Typing "h gurus" may be of help in finding out
+who to consult.

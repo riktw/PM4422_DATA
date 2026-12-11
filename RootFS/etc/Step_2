@@ -1,0 +1,12 @@
+set -x
+cd /
+/etc/mount /dev/dsk0.48 /mnt -r || exit 1
+if test -r /mnt/COPY
+then
+	sh /mnt/COPY
+else
+	copy /mnt / && test -r /INSTALL && sh /INSTALL
+fi
+/etc/umount /dev/dsk0.48
+sync
+: you are advised to run fsck

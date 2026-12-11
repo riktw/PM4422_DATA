@@ -1,0 +1,5 @@
+-	@(#)cm8470M.1.0	1.2
+a s X \
+	pas8085 "" \
+	"invoke the pascal compiler or interpreter for 8085 and z80 (PM8470M)" \
+	j s pas8085

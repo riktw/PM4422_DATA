@@ -1,0 +1,15 @@
+	Super Master Mind is normally played using 5 positions
+	and 8 digits (1-8). Simpler variations can be played
+	by a lesser number of positions and digits.
+	The player may choose the degree of difficulty.
+	
+	The secret code consists of any combination of digits
+	Two or more digits may be the same.
+	The player tries to find the exact digits and
+	positions of the secret code.
+	
+	'*' is returned for every digit in the right position.
+	'+' is returned for a matching digit in the wrong position.
+	
+	The number of tries is 12 at the moment.
+	Use 'q' to stop the game and 'r' for rules.

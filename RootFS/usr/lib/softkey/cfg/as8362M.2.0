@@ -1,0 +1,5 @@
+-	@(#)as8362M.2.0	1.2
+a s X \
+	8051 "" \
+	"invoke the assembler for the 8051 (PM8362M)" \
+	c s 8051 , j s ack_as

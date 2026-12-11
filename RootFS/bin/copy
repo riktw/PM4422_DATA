@@ -1,0 +1,7 @@
+: '@(#)copy.sh	1.1'
+case $# in
+
+  2)	test ! -d $2 && mkdir $2;
+	(cd $1; tar cf - . ) | (cd $2;tar xf -);;
+  *)	echo "usage: copy fromdir todir";;
+esac

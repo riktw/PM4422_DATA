@@ -1,0 +1,11 @@
+case $1 in -* )	parm=$1
+		shift
+		;;
+esac
+case $PAGE in '' )	PAGE=66
+			;;
+esac
+for file in $*
+do
+	pr $parm -h "      ---- $file -----      " -l$PAGE $file | lpr &
+done

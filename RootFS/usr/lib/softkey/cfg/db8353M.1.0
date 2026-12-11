@@ -1,0 +1,5 @@
+-	@(#)db8353M.1.0	1.2
+a s X \
+	deb8085 "+ 8400" \
+	"invoke the multi debug processor for 8085 and 8400 (PM8353M)" \
+	c s deb8085-8400 , j s deb

@@ -1,0 +1,9 @@
+:f1=run\015\
+:f2=run new\015\
+:f3=step\015\
+:f4=reset\015\
+:f5=halt\015\015proc acq\015\
+:f6=halt\015\015proc anal\015\
+:f7=halt\015\015proc trace4\015\
+:f8=halt\015\015proc simp\015\
+:f9=halt\015\015proc inpav\015\

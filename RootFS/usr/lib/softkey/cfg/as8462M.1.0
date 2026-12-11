@@ -1,0 +1,5 @@
+-	@(#)as8462M.1.0	1.2
+a s X \
+	asmz80 "" \
+	"invoke the assembler for the z80 and the nsc800 (PM8462M)" \
+	c s asmz80 , j s asm

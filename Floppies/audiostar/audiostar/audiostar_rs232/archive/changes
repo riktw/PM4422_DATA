@@ -1,0 +1,29 @@
+Audiostar software version 10
+
+Changes compared to version 9:
+------------------------------
+Mode "BAER" renamed to "ABR" on printout of GSI-model
+
+Problems version 9 (or only 8?):
+-------------------
+AEO:Reject seems to work, but always rejects==0 on printout
+I have not been able to repeat the problem on v9
+Turns out: wrong setting of reject switch.
+
+
+Er is geen audio* versie 10 uitgebracht. Mocht nog verdere wijziging nodig
+zijn, dan van audio* en gsi versie 11 uitbrengen.
+
+Version 11
+----------
+-computer interface
+
+-Nieuwe aansturing relais in stimulator. Nu geen klikken meer bij ver-
+draaien stimlevel of masklevel.
+
+-params.c: via moet count-2 hebben. Dit werd bereikt door van laagste
+byte 2 af te trekken. Dit is natuurlijk niet goed: moet van geheel afge-
+trokken worden voor verdeling in bytes.
+
+-setptr() in setptr.c:
+ ovdspptr=off2ptr; verbeterd: ovdspptr=ovf1ptr;

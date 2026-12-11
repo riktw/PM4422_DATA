@@ -1,0 +1,3 @@
+The 'f' command changes the "current" file name to the name given after
+the 'f', separated from it by a space.  If no name is given, 'f' prints
+the current name.

@@ -1,0 +1,8 @@
+The 'r' command reads the contents of a file in after the end of the text
+(or after the line given as an address).  The file name is given following
+the 'r', separated from it by a space.  The number of characters read is
+printed, followed by 'r' if you can read the file but not write it.
+'0' is a legal address for 'r' and causes the file to be read in at the
+beginning of the text.
+
+For help on advanced features of 'r', try typing "h rr".

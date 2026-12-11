@@ -1,0 +1,13 @@
+The "ors" and "orr" commands set and unset the "RT-11" option; this
+option is useful to those who are dealing with files which came from,
+or are destined for, the RT-11 operating system.  When the option is
+set, a CR ("carriage return") character is appended to each line
+whenever a "w" (write) command is given, and CRs are removed from any
+file which is read in using an "r" (read) or "e" (edit) command.  In
+addition, if the "d" (dualcase) option is also set, then all text which
+is input to an "a" (append) or "i" (insert) command is translated from
+lowercase to UPPERCASE.
+
+The RT-11 option is ordinarily off when the editor starts up; however,
+if the editor is started up using the name "rted" instead of the usual
+"ed", both the "r" and "d" options will be set automatically.

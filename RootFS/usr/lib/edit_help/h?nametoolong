@@ -1,0 +1,4 @@
+This error message indicates that the file name you gave the editor
+was too long for it to handle.  The only way to get around this is
+to use 'cd' to move to the directory where the file is located, so
+the name won't have to be so long.

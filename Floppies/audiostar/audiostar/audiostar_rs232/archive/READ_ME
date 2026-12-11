@@ -1,0 +1,30 @@
+Debuggen na wijzigen software:
+------------------------------
+Vertalen met:
+pmake -f pmkaust
+Programma wordt vertaald op RAM-adressen. Vereist 32k*8 RAMS.
+
+Debugsessie starten met:
+deb/austdeb austnd
+(Audiostar en GSI50 verschillen alleen in sommige text strings, zodat
+aparte debugging GSI50 onnodig is)
+
+Maken van proms
+---------------
+Audiostar:
+pmake -f pmkpaust
+
+GSI50:
+pmake -f pmkpgsi
+
+Resultaat:
+-files paust.mem.l, paust.mem.h respectiefelijk pgsi.mem.l, pgsi.mem.h
+in directory out. Deze files kunnen met Sunshine programmer op IBM-PC
+in 27256 eproms gezet worden.
+-files paust:m resp. pgsi:m in directories deb/paust resp. deb/pgsi
+voor debugging (vereist programma in prom in apparaat aanwezig)
+
+Overzetten van een file naar een IBM-floppy:
+(b.v.)
+mswf austmeml<out/paust.mem.l
+(mswf gebruikt altijd de root-directory van de floppy)

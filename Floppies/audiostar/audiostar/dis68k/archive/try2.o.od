@@ -1,0 +1,46 @@
+0202: N_MAGIC
+0100: oh_stamp
+0300: oh_flags
+01: oh_nsect
+00: oh_nsegm
+0000: oh_nrelo
+0400: oh_nname
+1200 0000: oh_nemit
+2200 0000: oh_nchar
+
+0000 0000: os_base
+1200 0000: os_size
+2800 0000: os_foff
+1200 0000: os_flen
+0200 0000: os_lign
+
+4e56 0000 6104 4e5e 4e75 4e56 0000 4e5e 4e75
+
+6a00 0000: on_foff: "Ack00174.s"
+0004: on_type: S_MOD, assembly source file item
+0000: on_desc
+0000 0000: on_valu
+
+7600 0000: on_foff: "_main"
+8200: on_type: S_EXT, section 0
+0000: on_desc
+0000 0000: on_valu
+
+7c00 0000: on_foff: "_function"
+8200: on_type: S_EXT, section 0
+0000: on_desc
+0a00 0000: on_valu: startaddr relative to section start
+
+8600 0000: on_foff: ".text"
+8201: on_type: S_SCT, S_EXT, section 0
+0000: on_desc
+0000 0000: on_valu
+
+4163 6b30 3031 3137 342e 7300: "Ack00174.s"
+5f6d 6169 6e00: "_main"
+5f66 756e 6374 696f 6e00: "_function"
+2e74 6578 7400: ".text"
+
+0202 0000
+0000090 0000 0000
+0000094

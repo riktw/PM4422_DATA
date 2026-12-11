@@ -1,0 +1,4 @@
+This message indicates that you have provided a filename which is
+not valid in some way.  The most likely cause is that the filename
+contains several directory names, at least one of which is not really
+a directory.  Check that you have entered the command correctly.

@@ -1,0 +1,5 @@
+This error message indicates that the editor does not understand the
+pattern you have typed as a search-type address or as the left-hand
+side of an 's'.  Make sure you have typed exactly what you intended
+to type;  try again to be sure.  Failing that, consult the editor
+manual, get help, or try typing "h pattern".

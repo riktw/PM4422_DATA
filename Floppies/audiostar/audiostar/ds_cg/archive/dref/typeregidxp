@@ -1,0 +1,6 @@
+c/c7/f75bc.c:			incrtcount(e8300[d7][lffec]);
+c/c7/f778a.c:		if (arg1->i0008[0]!=rstructs[*e8300[arg2]].i0004)
+c/c7/f778a.c:	if (arg1->i0008[0]!=rstructs[*e8300[0]].i0004)
+c/c7/f795c.c:			d5=(e8300[d7])[d6];
+c/c7/f79e8.c:				lfff0= &rstructs[e8300[d7][d6]];
+c/c7/f79e8.c:				a5->i0008[3]=e8300[d7][d6];

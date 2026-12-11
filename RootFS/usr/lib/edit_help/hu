@@ -1,0 +1,3 @@
+The 'u' command undoes the last 's', 'z', or 'u' command.  It has one
+minor limitation, in that it cannot completely undo an 's' or 'z' which
+split a line into two or more new lines.

@@ -1,0 +1,177 @@
+char *f6f7c();
+struct struct16
+{
+	int t_token;
+/* Het is hard de vraag of t_token de goede benaming is */
+	int i0004[2];
+	int i000c;
+};
+
+extern struct struct16 *e24dc,eac28;
+extern int e24d8,e7bd4[];
+/* e7bd4 alleen in deze functie gebruikt */
+extern char e696c[];
+
+char *f71e2(arg1)
+{
+	int d7;
+	short lfff6[3];
+	int d6;
+	char *a5,*a3;
+	struct struct16 *a4;
+
+0071E2		4A2FFF50      TST.B   H'FF50'(A7)
+0071E6		4E56FFE4      LINK    A6,#H'FFE4'
+0071EA		48E7031C      MOVEM.L A5/A4/A3/D7/D6,-(A7)
+0071EE		4AAE0008      TST.L   H'0008'(A6)
+0071F2		67000094      BEQ.L   H'007288'
+	if (arg1!=0)
+	{
+0071F6		4AB9000024D8  TST.L   H'000024D8'
+0071FC		67000084      BEQ.L   H'007282'
+007200		2F39000024DC  MOVE.L  H'000024DC',-(A7)
+007206		48790000AC28  PEA     H'0000AC28'
+00720C		221F          MOVE.L  (A7)+,D1
+00720E		201F          MOVE.L  (A7)+,D0
+007210		4EB90000AAD0  JSR     H'0000AAD0'
+007216		4A80          TST.L   D0
+007218		6F000068      BLE.L   H'007282'
+		if (e24d8!=0 && e24dc> &eac28)
+		{
+00721C		41F90000AC28  LEA     H'0000AC28',A0
+007222		2039000024DC  MOVE.L  H'000024DC',D0
+007228		9088          SUB.L   A0,D0
+00722A		7210          MOVEQ   #H'0010',D1
+00722C		4EB90000AB30  JSR     H'0000AB30'
+007232		2239000024D8  MOVE.L  H'000024D8',D1
+007238		9280          SUB.L   D0,D1
+00723A		23C1000024D8  MOVE.L  D1,H'000024D8'
+			e24d8-=e24dc-&eac28;
+			for (d7=0,a4= &eac28; d7<e24d8; d7++)
+007240		7E00          MOVEQ   #H'0000',D7
+007242		41F90000AC28  LEA     H'0000AC28',A0
+007248		2848          MOVEA.L A0,A4
+00724A		BEB9000024D8  CMP.L   H'000024D8',D7
+007250		6C24          BGE.S   H'007276'
+007252		204C          MOVEA.L A4,A0
+007254		2279000024DC  MOVEA.L H'000024DC',A1
+00725A		7003          MOVEQ   #H'0003',D0
+00725C		20D9          MOVE.L  (A1)+,(A0)+
+00725E		5380          SUBQ.L  #H'1',D0
+007260		64FA          BCC.S   H'00725C'
+007262		06B900000010  ADDI.L  #H'00000010',H'000024DC'                                 000024DC
+00726C		D9FC00000010  ADDA.L  #H'00000010',A4
+				*a4++= *e24dc++;
+007272		5287          ADDQ.L  #H'1',D7
+007274		60D4          BRA.S   H'00724A'
+007276		41F90000AC28  LEA     H'0000AC28',A0
+00727C		23C8000024DC  MOVE.L  A0,H'000024DC'
+			e24dc= &eac28;
+		}
+007282		4EB900003B26  JSR     H'00003B26'
+		f3b26();
+	}
+007288		2079000024DC  MOVEA.L H'000024DC',A0
+00728E		43EEFFF6      LEA     H'FFF6'(A6),A1
+007292		2010          MOVE.L  (A0),D0
+007294		3280          MOVE.W  D0,(A1)
+	lfff6[0]=e24dc[0].t_token;
+007296		7000          MOVEQ   #H'0000',D0
+007298		302EFFF6      MOVE.W  H'FFF6'(A6),D0
+00729C		E980          ASL.L   #H'4',D0
+00729E		48C0          EXT.L   D0
+0072A0		2079000024DC  MOVEA.L H'000024DC',A0
+0072A6		22280010      MOVE.L  H'0010'(A0),D1
+0072AA		B181          EOR.L   D0,D1
+0072AC		3D41FFF8      MOVE.W  D1,H'FFF8'(A6)
+	lfff6[1]=(lfff6[0]<<4)^e24dc[1].t_token;
+0072B0		7000          MOVEQ   #H'0000',D0
+0072B2		302EFFF8      MOVE.W  H'FFF8'(A6),D0
+0072B6		E980          ASL.L   #H'4',D0
+0072B8		48C0          EXT.L   D0
+0072BA		2079000024DC  MOVEA.L H'000024DC',A0
+0072C0		22280020      MOVE.L  H'0020'(A0),D1
+0072C4		B181          EOR.L   D0,D1
+0072C6		3D41FFFA      MOVE.W  D1,H'FFFA'(A6)
+	lfff6[2]=(lfff6[1]<<4)^e24dc[2].t_token;
+	for (d7=2; d7>=0; d7--)
+	{
+0072CA		7E02          MOVEQ   #H'0002',D7
+0072CC		4A87          TST.L   D7
+0072CE		6D000088      BLT.L   H'007358'
+0072D2		2007          MOVE.L  D7,D0
+0072D4		E380          ASL.L   #H'1',D0
+0072D6		41F608F6      LEA     H'F6'(A6,D0.L),A0
+0072DA		7000          MOVEQ   #H'0000',D0
+0072DC		3010          MOVE.W  (A0),D0
+0072DE		48C0          EXT.L   D0
+0072E0		0280000000FF  ANDI.L  #H'000000FF',D0
+0072E6		E580          ASL.L   #H'2',D0
+0072E8		41F900007BD4  LEA     H'00007BD4',A0
+0072EE		D1C0          ADDA.L  D0,A0
+0072F0		2C10          MOVE.L  (A0),D6
+		d6=e7bd4[lfff6[d7]&0xff];
+		while (d6!=0)
+		{
+0072F2		4A86          TST.L   D6
+0072F4		6700005C      BEQ.L   H'007352'
+0072F8		41F90000696C  LEA     H'0000696C',A0
+0072FE		D1C6          ADDA.L  D6,A0
+007300		2A48          MOVEA.L A0,A5
+			a5= &e696c[d6];
+007302		7000          MOVEQ   #H'0000',D0
+007304		1015          MOVE.B  (A5),D0
+007306		2207          MOVE.L  D7,D1
+007308		E381          ASL.L   #H'1',D1
+00730A		41F618F6      LEA     H'F6'(A6,D1.L),A0
+00730E		7200          MOVEQ   #H'0000',D1
+007310		3210          MOVE.W  (A0),D1
+007312		48C1          EXT.L   D1
+007314		E081          ASR.L   #H'8',D1
+007316		48C1          EXT.L   D1
+007318		B280          CMP.L   D0,D1
+00731A		661E          BNE.S   H'00733A'
+			if (*a5==lfff6[d7]>>8)
+			{
+00731C		2007          MOVE.L  D7,D0
+00731E		5280          ADDQ.L  #H'1',D0
+007320		204D          MOVEA.L A5,A0
+007322		5688          ADDQ.L  #H'3',A0
+007324		2F00          MOVE.L  D0,-(A7)
+007326		2F08          MOVE.L  A0,-(A7)
+007328		4EBAFC52      JSR     H'006F7C'
+00732C		508F          ADDQ.L  #H'8',A7
+00732E		2640          MOVEA.L D0,A3
+007330		200B          MOVE.L  A3,D0
+				a3=f6f7c(a5+3,d7+1);
+007332		4A80          TST.L   D0
+007334		6704          BEQ.S   H'00733A'
+				if (a3!=0)
+007336		2F0B          MOVE.L  A3,-(A7)
+007338		6024          BRA.S   H'00735E'
+					return(a3);
+			}
+00733A		204D          MOVEA.L A5,A0
+00733C		5288          ADDQ.L  #H'1',A0
+00733E		7000          MOVEQ   #H'0000',D0
+007340		1010          MOVE.B  (A0),D0
+007342		204D          MOVEA.L A5,A0
+007344		5488          ADDQ.L  #H'2',A0
+007346		7200          MOVEQ   #H'0000',D1
+007348		1210          MOVE.B  (A0),D1
+00734A		E181          ASL.L   #H'8',D1
+00734C		8280          OR.L    D0,D1
+00734E		2C01          MOVE.L  D1,D6
+			d6=a5[1]|(a5[2]<<8);
+007350		60A0          BRA.S   H'0072F2'
+		}
+007352		5387          SUBQ.L  #H'1',D7
+007354		6000FF76      BRA.L   H'0072CC'
+	}
+007358		2F3C00000000  MOVE.L  #H'00000000',-(A7)
+	return(0);
+00735E		201F          MOVE.L  (A7)+,D0
+007360		4CDF38C0      MOVEM.L (A7)+,D6/D7/A3/A4/A5
+007364		4E5E          UNLK    A6
+007366		4E75          RTS
+}

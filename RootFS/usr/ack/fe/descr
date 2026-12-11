@@ -1,0 +1,101 @@
+# @(#)descr	1.17
+# @(#)descr.pa	1.1
+var	HOST=host
+name	cpp
+to	.i
+path	{ACKDIR}/fe/em_cpp
+flag	-I* CPPFLAG={CPPFLAG?} -I*
+flag	-U* CPPFLAG={CPPFLAG?} -U*
+flag	-D* CPPFLAG={CPPFLAG?} -D*
+args	-D{CPU?CPUxx} \
+	-D{OS?OSxx} \
+	-DEM_WSIZE={w} \
+	-DEM_PSIZE={p} \
+	-DEM_ISIZE={i} \
+	-DEM_SSIZE={s} \
+	-DEM_LSIZE={l} \
+	-DEM_FSIZE={f} \
+	-DEM_DSIZE={d} \
+	{CPPFLAG?} \
+	-I{PATH}/include \
+	-I{ACKDIR}/fe/include \
+	-I{ROOT?}/usr/include \
+	<
+prop	>P
+end
+
+name	cc
+from	.c
+to	.k
+path	{ACKDIR}/fe/em_cc
+flag	-g CEMFLAG={CEMFLAG?} -S
+flag	-p CEMFLAG={CEMFLAG?} -Xp
+flag	-L CEMFLAG={CEMFLAG?} -l
+args	{CEMFLAG?} -Vw{w}i{i}p{p}f{f}s{s}l{l}d{d}
+prop	<>p
+lang	.c
+alias	acc
+alias	cc
+end
+
+name	pc
+from	.p
+to	.k
+path	{ACKDIR}/fe/em_pc
+flag	-g PEMFLAG={PEMFLAG?} -\{g+}
+flag	-p PEMFLAG={PEMFLAG?} -\{t+}
+flag	-w PEMFLAG={PEMFLAG?} -w
+flag	-E PEMFLAG={PEMFLAG?} -E
+flag	-e PEMFLAG={PEMFLAG?} -e
+flag	-L PEMFLAG={PEMFLAG?} -\{l-}
+flag	-{*} PEMFLAG={PEMFLAG?} -\{*}
+args	-Vw{w}p{p}s{s}i{i}f{d}l{l} \
+	-R{ACKDIR}/fe/pc_pem \
+	-r{ACKDIR}/fe/pc_errors \
+	{PEMFLAG?} \
+	< > {SOURCE}
+prop	m
+lang	.p
+alias	apc
+alias	pc
+end
+
+name	plm
+from	.plm
+to	.k
+path	{ACKDIR}/fe/em_plm
+flag	-L PLMFLAG={PLMFLAG?} -l
+flag	-I* PLMFLAG={PLMFLAG?} -I*
+flag	-E* PLMFLAG={PLMFLAG?} -p*
+flag	-w PLMFLAG={PLMFLAG?} -w
+args	-Vw{w}p{p}i{i}f{f}d{d} {PLMFLAG?}
+prop	p<>
+lang	.plm
+alias	aplm
+alias	plm
+end
+
+name	encode
+from	.e
+to	.k
+path	{ACKDIR}/em_encode
+args	<
+prop	>m
+end
+
+name	opt
+from	.k
+to	.m
+path	{ACKDIR}/em_opt
+flag	-LIB OPTFLAG={OPTFLAG?} -L
+args	{OPTFLAG?} <
+prop	>O
+end
+
+name	decode
+from	.k.m
+to	.e
+path	{ACKDIR}/em_decode
+args	<
+prop	>
+end

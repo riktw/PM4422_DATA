@@ -1,0 +1,43 @@
+Audiostar software version 10
+
+Changes compared to version 9:
+------------------------------
+Mode "BAER" renamed to "ABR" on printout of GSI-model
+
+Problems version 9 (or only 8?):
+-------------------
+AEO:Reject seems to work, but always rejects==0 on printout
+I have not been able to repeat the problem on v9
+Turns out: wrong setting of reject switch.
+
+params.c: via moet count-2 hebben. Dit wordt bereikt door van laagste
+byte 2 af te trekken. Dit is natuurlijk niet goed: moet van geheel afge-
+trokken worden voor verdeling in bytes.DIT IS NIET GEWIJZIGD.
+
+Er is geen audio* versie 10 uitgebracht. Mocht nog verdere wijziging nodig
+zijn, dan van audio* en gsi versie 11 uitbrengen.
+
+8 nov 88 (na introductie versie 11)
+-----------------------------------
+Nieuwe versie met "MADSEN  AUDIOSTAR" op printout.
+Hiertoe conditionele compileflag MADSEN ingevoerd, zoals GSI.
+Vanwege 68k44 versie 3.0 char compare bug ook (evenals in v11)
+compilatieflag CCMPBUG ingevoerd.
+Versienummer blijft 9 (geen functionele veranderingen).
+
+1 jun 89
+--------
+Experimentele versie v10EXP voor Audio* zonder computerinterface.
+Deze versie heeft reprate afgeleid van xtal-clock ivm interferentie-
+problemen. Reprate desynchronization is vanaf front panel te kiezen:
+--> --> <2 cijfers> (in tiende %).
+Files met extensie .old zijn v9.
+Ook veranderd (screen.c): kijk niet naar laatste 20 % van trace voor
+bepaling tracecentrering.
+
+1 aug 89
+--------
+Experimentele versie blijkt goed te voldoen en wordt ongewijzigd door
+Medelec aan klant geleverd. Deze versie gaat nu (bij Matrix) v12 heten.
+De software voor Audio* met RS232 en xtal reprate gaat v20 heten.
+Oude files van v9 verwijderd.

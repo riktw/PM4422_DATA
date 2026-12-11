@@ -1,0 +1,41 @@
+PATH=/bin:/usr/bin
+echo '
+The software on this system is protected by copyrights.
+The use of it is subjected to the various restrictions
+as mentioned in the corresponding end-user agreements.' >/dev/console
+if read i
+then
+    if test -w /etc/down_used || fsck -n $i
+    then
+	>/etc/mtab
+	while read i
+	do
+	    if test -w /etc/down_used || fsck -n $i
+	    then
+		:
+	    else
+		echo "bad filesystem $i, not mounted"; continue
+	    fi
+	    case $i in
+	    *) echo "where to mount $i?";;
+	    esac
+	done
+    else
+	echo "repair ROOT file system in single user mode"
+	kill -1 1
+    fi
+else
+    echo "no or empty /etc/checklist"
+fi </etc/checklist >/dev/console 2>&1
+date -r >/dev/console
+rm -f /etc/down_used
+>/etc/utmp
+>/usr/adm/msgbuf
+: stty 300 >/dev/lp
+/usr/lib/lpd
+: /etc/accton /usr/adm/acct
+rm -fr /tmp/*
+rm -fr /usr/tmp/*
+: rm -fr /usr/lib/learn/play/*
+/etc/update
+/etc/cron

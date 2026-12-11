@@ -1,0 +1,5 @@
+-	@(#)db8382M.1.0	1.2
+a s X \
+	deb "nsc800" \
+	"invoke the debug processor for the nsc800 (PM8382M)" \
+	c s debnsc800 , j s deb

@@ -1,0 +1,259 @@
+* @(#)progcap	1.7 
+*	This file contains prom programmer specifications as 
+*	needed by sprom(1). See Unix manual progcap(5)
+*	for more information.
+*
+*
+* --------------------------------------------------------------------
+*	Data I/O system 17
+* --------------------------------------------------------------------
+*
+*
+*
+dataio17
+	A=\E
+	B=4800
+	C=u
+	E=F\r
+	H=fff
+	I=\E
+	I=E\r
+	I=G\r
+	I=00U\r
+	I=83A\r
+	I=0000W\r
+	I=10M\r
+	I=R\r
+	P=e
+	R=5
+	S=1000
+	T=6
+	X=1
+	a=
+	b=B\r
+	e=\n
+	p=P\r
+	i=I\r
+	o=O\r
+	l=L\r
+	n=
+	s=S\r
+*		no set prom type available .. dummy command ..
+	t=H\r
+	v=V\r
+	+=>\r
+	-=F\r
+	?=E\r
+	?=?\r
+*
+*
+*
+* --------------------------------------------------------------------
+*
+*	Data I/O system 171
+* --------------------------------------------------------------------
+*
+*
+*
+dataio171
+	A=\E
+	B=4800
+	C=u
+	E=F\r
+	H=fff
+	I=\E
+	I=E\r
+	I=00U\r
+	I=R\r
+	P=e
+	R=5
+	S=1000
+	T=6
+	X=1
+	a=
+	b=B\r
+	e=
+	p=P\r
+	i=I\r
+	o=O\r
+	l=L\r
+	n=
+	s=S\r
+	t=\E
+	v=V\r
+	+=>\r
+	-=F\r\n
+	?=E\r\n
+	?=?\r\n
+*
+*
+*
+* --------------------------------------------------------------------
+*
+*	Data I/O system 20b
+* --------------------------------------------------------------------
+*
+*
+*
+dataio20b
+	A=\E
+	B=4800
+	C=u
+	E=X\r
+	H=ffff
+	I=FFU\r
+	I=G\r
+	I=83A\r
+	I=0000W\r
+	I=10M\r
+	I=R\r
+	P=e
+	R=5
+	S=2k
+	T=6
+	X=1
+	a=%04lx:\r
+	b=B\r
+	e=
+	p=P\r
+	i=I\r
+	o=O\r
+	l=L\r
+	n=%04lx;\r
+	s=S\r
+	t=%s@\r
+	v=V\r
+	+=>\r
+	-=F\r
+	?=E\r
+	?=?\r
+*
+*
+*
+* --------------------------------------------------------------------
+*	Data I/O system 22a
+* --------------------------------------------------------------------
+*
+*
+*
+dataio22a
+	A=\E
+*			model comes up at 9600 baud (software selectable)
+	B=9600
+	C=u
+	E=X\r
+	H=ffff
+	I=E\r
+	I==\r
+	I=G\r
+	I=00U\r
+	I=83A\r
+	I=0000W\r
+	I=10M\r
+	I=R\r
+	P=e
+	R=5
+	S=2k
+	T=6
+	X=1
+	a=%04lx:\r
+	b=B\r
+	e=
+	p=P\r
+	i=I\r
+	o=O\r
+	l=L\r
+	n=%04lx;\r
+	s=S\r
+	t=%s@\r
+	v=V\r
+	+=>\r
+	-=F\r
+	?=?\r
+*
+*
+*
+* --------------------------------------------------------------------
+*	Data I/O series 22
+* --------------------------------------------------------------------
+*
+*
+*
+series22
+	A=\E
+*			model comes up at 9600 baud (software selectable)
+	B=9600
+	C=u
+	E=X\r
+	H=ffff
+	I=E\r
+	I==\r
+	I=G\r
+	I=00U\r
+	I=83A\r
+	I=0000W\r
+	I=10M\r
+	I=R\r
+	P=e
+	R=5
+	S=16k
+	T=6
+	X=1
+	a=%04lx:\r
+	b=B\r
+	e=
+	p=P\r
+	i=I\r
+	o=O\r
+	l=L\r
+	n=%04lx;\r
+	s=S\r
+	t=%s@\r
+	v=V\r
+	+=>\r
+	-=F\r
+	?=?\r
+*
+*
+*
+* --------------------------------------------------------------------
+*	Data I/O system 29a or 29b with unipac II
+* --------------------------------------------------------------------
+*
+*
+*
+dataio29a
+	A=\E
+	B=4800
+	C=u
+	E=X\r
+	H=ffff
+	I=E\r
+	I==\r
+	I=G\r
+	I=00U\r
+	I=83A\r
+	I=0000W\r
+	I=10M\r
+	I=R\r
+	P=e
+	R=5
+	S=2k
+	T=6
+	X=1
+	a=%04lx:\r
+	b=B\r
+	e=
+	p=P\r
+	i=I\r
+	o=O\r
+	l=L\r
+	n=%04lx;\r
+	s=S\r
+	t=%s@\r
+	v=V\r
+	+=>\r
+*	next line is only included for config. 94C9 !!! ( >F is not legal ! )
+	+=>F\r
+	-=F\r
+	?=?\r

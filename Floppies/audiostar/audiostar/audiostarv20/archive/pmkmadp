@@ -1,0 +1,64 @@
+.SUFFIXES! .u
+HFILES= h/extern.h h/define.h h/extdcl.h h/extidcl.h h/6840.h \
+        h/6522.h h/plotter.h h/froscan.h h/itf.h
+
+SFILES= s/alloc.s s/pwrup.s s/main.s s/maddecl.s s/init.s s/oper.s s/input.s \
+	s/leddip.s s/skey.s s/mkey.s s/miscel.s s/params.s s/screen.s \
+	s/markers.s s/setptr.s s/updtra.s s/video.s s/averag.s s/froscan.s \
+	s/dipbits.s s/vectors.s s/intrh.s s/waitms.s s/syserr.s s/stop.s \
+	s/icopy.s s/plot.s s/prnmad.s s/plotter.s s/ptrini.s s/tstfro.s \
+	s/tstdspl.s s/restart.s s/acia.s s/itf.s s/remote.s
+
+MAKEFILE= pmkmadp
+
+deb/madp/madp:m! out/madp.out
+	outcks out/madp.out
+	cd out;austoutmem madp
+#	o_to_m out/madp.out deb/madp
+#	anm -gn out/madp.out>deb/madp/madp.n
+
+out/madp.out! $(SFILES) s/7220fix.s s/7220var.s s/7220cmd.s
+	su_to_o -o out/madp $(SFILES)
+
+s/main.s! c/main.c $(HFILES)
+	ctos -Rcc-l c/main.c
+s/maddecl.s! c/decl.c h/define.h h/inidcl.h h/mextdcl.h $(MAKEFILE)
+	ctos -DMADSEN -D'VERSION="V50\040\040\040\040\040"' -Rcc-l c/decl.c
+	mv s/decl.s s/maddecl.s
+s/init.s! c/init.c $(HFILES)
+	ctos -Rcc-l c/init.c
+s/oper.s! c/oper.c $(HFILES)
+	ctos -Rcc-l c/oper.c
+s/input.s! c/input.c $(HFILES)
+	ctos -Rcc-l c/input.c
+s/leddip.s! c/leddip.c $(HFILES)
+	ctos -Rcc-l c/leddip.c
+s/skey.s! c/skey.c $(HFILES)
+	ctos -DCCMPBUG -Rcc-l c/skey.c
+s/mkey.s! c/mkey.c $(HFILES)
+	ctos -Rcc-l c/mkey.c
+s/miscel.s! c/miscel.c $(HFILES)
+	ctos -DCCMPBUG -Rcc-l c/miscel.c
+s/params.s! c/params.c $(HFILES)
+	ctos -DCCMPBUG -Rcc-l c/params.c
+s/screen.s! c/screen.c $(HFILES)
+	ctos -Rcc-l c/screen.c
+s/plot.s! c/plot.c $(HFILES)
+	ctos -Rcc-l c/plot.c
+s/prnmad.s! c/print.c $(HFILES)
+	ctos -Rcc-l -DMADSEN c/print.c
+	mv s/print.s s/prnmad.s
+s/markers.s! c/markers.c $(HFILES)
+	ctos -DCCMPBUG -Rcc-l c/markers.c
+s/setptr.s! c/setptr.c $(HFILES)
+	ctos -Rcc-l c/setptr.c
+s/syserr.s! c/syserr.c $(HFILES)
+	ctos -Rcc-l c/syserr.c
+s/acia.s! c/acia.c $(HFILES)
+	ctos -Rcc-l c/acia.c
+s/itf.s! c/itf.c $(HFILES)
+	ctos -Rcc-l c/itf.c
+s/remote.s! c/remote.c $(HFILES)
+	ctos -Rcc-l c/remote.c
+h/mextdcl.h! h/extdcl.h mextgen
+	sed -f mextgen <h/extdcl.h >h/mextdcl.h

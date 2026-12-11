@@ -1,0 +1,11 @@
+The characters marking the beginning and end of the pattern need not be
+'/';  so long as they are the same, they can be almost any character.
+
+The "command" to be done on each non-matching line may actually be more than
+one command, if each is given on a separate line and each except the last
+is ended with a '\'.  The 'a', 'c', and 'i' commands and the input text
+associated with them are acceptable;  the terminating '.' line need not
+appear if it would be the last line of the 'v' command.
+
+The 'z' command's input always comes from the user, never from the 'v'
+command.

@@ -1,0 +1,15 @@
+d1|vt100|dec vt100:\
+	:bs:pt:co#80:li#24:\
+	:cm=%i\E[%d;%dH:nd=\E[C:up=\E[A:sr=5\EM:\
+	:ce=3\E[K:cd=50\E[J:cl=50\E[H\E[2J:\
+	:so=\E[7m:se=\E[m:us=\E[4m:ue=\E[m:\
+	:is=\E>\E[?3l\E[?4l\E[?5l\E[?7h\E[?8h:if=/usr/lib/tabset/vt100:\
+	:ks=\E=:ke=\E>:\
+	:ku=\E[A:kd=\E[B:kr=\E[C:kl=\E[D:kh=\E[H:\
+	:k1=\EOP:k2=\EOQ:k3=\EOR:k4=\EOS:
+P3|tn100:\
+	:k5=\EOT:k6=\EOU:k7=\EOV:k8=\EOW:k9=\E[H:tc=vt100:
+P4|tnrow:\
+	:al=\E[L:dl=\E[M:ic=\E[@:dc=\E[P:ko=ic,dc:tc=tn100:
+P5|pmds2|pmds2 console:\
+	:al=\E[L:dl=\E[M:ic=\E[@:dc=\E[P:im=:ei=:am:ko=ic,dc:tc=tn100:

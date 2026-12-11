@@ -1,0 +1,6 @@
+c/c0/f007c.c: * arg5 wordt intern en (via lf9ac) in f73de() (arg1), f7368() (arg1) en
+c/c0/f007c.c:					if (f73de(a2-rstructs)!=0)
+c/c0/f007c.c:			if (f73de(lf9ac)!=0)
+c/c3/f3868.c:		if (f73de(d7)!=0)
+c/c8/f8218.c:		    || ((arg2->s0004[0]&1)==0 && f73de(arg1->t_att[0].ar)>1))
+c/c8/f8e22.c:					if (f73de(a2-rstructs)==0)

@@ -1,0 +1,4 @@
+This error message indicates either that you used something other than
+a lowercase letter ('a' through 'z') as a mark name, that you used a
+mark in an inappropriate place in a complex address, or that you typed
+a  '  (the "mark" symbol) somewhere inappropriate.

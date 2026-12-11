@@ -1,0 +1,5 @@
+-	@(#)db8380M.1.0	1.2
+a s X \
+	deb6800 "" \
+	"invoke the debug processor for the 6800 (PM8380M)" \
+	c s deb6800 , j s deb

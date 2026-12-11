@@ -1,0 +1,16 @@
+decl.s
+init.s
+input.s
+leddip.s
+main.s
+markers.s
+miscel.s
+mkey.s
+oper.s
+params.s
+plot.s
+print.s
+screen.s
+setptr.s
+skey.s
+syserr.s

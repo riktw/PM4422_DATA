@@ -1,0 +1,79 @@
+%%wl
+me word
+me 100=@1@
+me 102=@2@
+me 104=@3@
+me 106=@4@
+me byte
+run 200
+pend
+
+%%ww
+me word
+me 100=@1@
+me 102=@2@
+me 106=@3@
+me byte
+run 210
+pend
+
+%%wb
+me word
+me 100=@1@
+me 102=@2@
+me 106=@3@
+me byte
+run 220
+pend
+
+%%rl
+me word
+me 100=@1@
+me 102=@2@
+me byte
+run 230
+pend
+
+%%rw
+me word
+me 100=@1@
+me 102=@2@
+me byte
+run 240
+pend
+
+%%rb
+me word
+me 100=@1@
+me 102=@2@
+me byte
+run 250
+pend
+
+%%rwl
+me word
+me 100=@1@
+me 102=@2@
+me 104=@3@
+me 106=@4@
+me byte
+run 260
+pend
+
+%%rww
+me word
+me 100=@1@
+me 102=@2@
+me 106=@3@
+me byte
+run 270
+pend
+
+%%rwb
+me word
+me 100=@1@
+me 102=@2@
+me 106=@3@
+me byte
+run 280
+pend

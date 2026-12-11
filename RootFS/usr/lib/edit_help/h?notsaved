@@ -1,0 +1,5 @@
+This warning message indicates that you tried to do an 'e' or 'q' after
+you had changed the text but not written it out.  A second 'e' or 'q'
+immediately following the warning will be carried out without complaint.
+The 'E' and 'Q' commands are the same as 'e' and 'q' except that they
+never produce this warning;  this is convenient but dangerous.

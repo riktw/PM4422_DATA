@@ -1,0 +1,25 @@
+Dear Geoff,
+
+Some remarks concerning the version 9 Audiostar PROMs.
+
+Changes:
+1. Amplitude printout corrected
+2. Amplitude display in input display mode: until now the amplitude of
+   the last displayed store was displayed, not that of the input signal.
+   (this bug must have been there already for a long time, sorry for not
+    noticing this earlier)
+Due to delayed arrival of certain components, we have not been able to
+assemble a machine for testing this software version, so please check
+wether above-mentioned items now work correctly. Also, because of the lack
+of a machine I had to use another way to insert the checksum in the PROMs.
+If checksumming goes wrong, please override the checksum error and test the
+software anyway. If this is the case and software is allright, you may want
+to insert a correct checksum yourself. Checksum is made in following way:
+The contents of PROM addresses 0 - 7FFB is added in 4-byte units. The 4-byte
+sum is placed at address 7FFC - 7FFF (most significant byte at 7FFC).
+If there are any problems, please contact me.
+
+Kind regards,
+
+Rob Schreuder
+Matrix

@@ -1,0 +1,2612 @@
+!<ar>!
+!<ar:pow.s               2161>!
+.define _pow
+.define _rpow
+.extern _pow
+.sect	.text
+_pow:
+!Local -8 into d7
+!Local -12 into d6
+!Local -4 into d5
+!Parameter 20 into a5
+link	a6,#-28
+movem.l	d7/d6/d5/a5,-(sp)
+move.l	20(a6), a5
+.sect	.data
+_15:
+.data4	0x706f7700
+.sect	.text
+clr.l	-28(a6)
+clr.l	-20(a6)
+move.l	a5,-(sp)
+bsr	_xfree
+add.l	#4,sp
+move.l	#1,(a5)
+pea	_15
+pea	1
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,4(a5)
+move.l	4(a5),a0
+move.l	#1,d0
+move.w	d0,(a0)
+move.l	#0,d7
+$0015:
+move.l	12(a6),a0
+cmp.l	(a0),d7
+bge	$0014
+move.l	12(a6),a0
+move.l	12(a6),a1
+move.l	(a1),d0
+sub.l	d7,d0
+asl.l	#1,d0
+sub.l	#2,d0
+move.l	4(a0),a1
+add.l	d0,a1
+move.l	#0,d0
+move.w	(a1),d0
+ext.l	d0
+move.l	d0,d6
+move.l	#0,d5
+$0018:
+cmp.l	#15,d5
+bge	$0013
+pea	-20(a6)
+move.l	a5,-(sp)
+move.l	a5,-(sp)
+bsr	_mult
+lea	12(sp),sp
+move.l	a5,-(sp)
+pea	-28(a6)
+move.l	16(a6),-(sp)
+pea	-20(a6)
+bsr	_mdiv
+lea	16(sp),sp
+asl.l	#1,d6
+move.l	d6,d0
+and.l	#32768,d0
+tst.l	d0
+beq	$0016
+pea	-20(a6)
+move.l	a5,-(sp)
+move.l	8(a6),-(sp)
+bsr	_mult
+lea	12(sp),sp
+move.l	a5,-(sp)
+pea	-28(a6)
+move.l	16(a6),-(sp)
+pea	-20(a6)
+bsr	_mdiv
+lea	16(sp),sp
+$0016:
+add.l	#1,d5
+bra	$0018
+$0013:
+add.l	#1,d7
+bra	$0015
+$0014:
+pea	-20(a6)
+bsr	_xfree
+add.l	#4,sp
+pea	-28(a6)
+bsr	_xfree
+add.l	#4,sp
+movem.l	(sp)+,d7/d6/d5/a5
+unlk	a6
+rts
+.extern _rpow
+_rpow:
+!Local -20 into d7
+link	a6,#-20
+move.l	d7,-(sp)
+.sect	.data
+_19:
+.data4	0x72706f77
+.data4	0x0
+_20:
+.data4	0x72706f77
+.data4	0x32000000
+.sect	.text
+move.l	#1,-8(a6)
+pea	_19
+pea	1
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,-4(a6)
+move.l	-4(a6),a0
+move.l	12(a6),d0
+move.w	d0,(a0)
+move.l	8(a6),a0
+move.l	(a0),d1
+move.l	12(a6),d0
+bsr	.mli4
+add.l	#4,d0
+move.l	d0,-16(a6)
+pea	_20
+move.l	-16(a6),-(sp)
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,-12(a6)
+move.l	#0,d7
+$0025:
+cmp.l	-16(a6),d7
+bge	$0024
+move.l	d7,d0
+asl.l	#1,d0
+move.l	-12(a6),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	d0,(a0)
+add.l	#1,d7
+bra	$0025
+$0024:
+move.l	-16(a6),d0
+asl.l	#1,d0
+sub.l	#2,d0
+move.l	-12(a6),a0
+add.l	d0,a0
+move.l	#4096,d0
+move.w	d0,(a0)
+move.l	16(a6),-(sp)
+bsr	_xfree
+add.l	#4,sp
+move.l	16(a6),-(sp)
+pea	-16(a6)
+pea	-8(a6)
+move.l	8(a6),-(sp)
+bsr	_pow
+lea	16(sp),sp
+pea	-8(a6)
+bsr	_xfree
+add.l	#4,sp
+pea	-16(a6)
+bsr	_xfree
+add.l	#4,sp
+move.l	(sp)+,d7
+unlk	a6
+rts
+!<ar:gcd.s               1924>!
+.define _gcd
+.define _invert
+.extern _gcd
+.sect	.text
+_gcd:
+link	a6,#-32
+clr.l	-32(a6)
+clr.l	-24(a6)
+move.l	-24(a6),-16(a6)
+move.l	-24(a6),-8(a6)
+pea	-8(a6)
+move.l	8(a6),-(sp)
+bsr	_move
+add.l	#8,sp
+pea	-16(a6)
+move.l	12(a6),-(sp)
+bsr	_move
+add.l	#8,sp
+$0013:
+tst.l	-16(a6)
+beq	$0014
+pea	-24(a6)
+pea	-32(a6)
+pea	-16(a6)
+pea	-8(a6)
+bsr	_mdiv
+lea	16(sp),sp
+pea	-8(a6)
+pea	-16(a6)
+bsr	_move
+add.l	#8,sp
+pea	-16(a6)
+pea	-24(a6)
+bsr	_move
+add.l	#8,sp
+bra	$0013
+$0014:
+move.l	16(a6),-(sp)
+pea	-8(a6)
+bsr	_move
+add.l	#8,sp
+pea	-8(a6)
+bsr	_xfree
+add.l	#4,sp
+pea	-16(a6)
+bsr	_xfree
+add.l	#4,sp
+pea	-24(a6)
+bsr	_xfree
+add.l	#4,sp
+pea	-32(a6)
+bsr	_xfree
+add.l	#4,sp
+unlk	a6
+rts
+.extern _invert
+_invert:
+!Local -52 into d7
+link	a6,#-52
+move.l	d7,-(sp)
+move.l	#0,d7
+clr.l	-48(a6)
+clr.l	-32(a6)
+move.l	-32(a6),-24(a6)
+move.l	-32(a6),-16(a6)
+move.l	-16(a6),-8(a6)
+move.l	#1,-40(a6)
+pea	1
+bsr	_xalloc
+add.l	#4,sp
+move.l	d0,-36(a6)
+move.l	-36(a6),a0
+move.l	#1,d0
+move.w	d0,(a0)
+pea	-8(a6)
+move.l	12(a6),-(sp)
+bsr	_move
+add.l	#8,sp
+pea	-16(a6)
+move.l	8(a6),-(sp)
+bsr	_move
+add.l	#8,sp
+$0023:
+tst.l	-16(a6)
+beq	$0024
+pea	-24(a6)
+pea	-32(a6)
+pea	-16(a6)
+pea	-8(a6)
+bsr	_mdiv
+lea	16(sp),sp
+pea	-8(a6)
+pea	-40(a6)
+bsr	_move
+add.l	#8,sp
+pea	-40(a6)
+pea	-40(a6)
+pea	-32(a6)
+bsr	_mult
+lea	12(sp),sp
+pea	-40(a6)
+pea	-48(a6)
+pea	-40(a6)
+bsr	_madd
+lea	12(sp),sp
+pea	-48(a6)
+pea	-8(a6)
+bsr	_move
+add.l	#8,sp
+pea	-8(a6)
+pea	-16(a6)
+bsr	_move
+add.l	#8,sp
+pea	-16(a6)
+pea	-24(a6)
+bsr	_move
+add.l	#8,sp
+add.l	#1,d7
+bra	$0023
+$0024:
+move.l	16(a6),-(sp)
+pea	-48(a6)
+bsr	_move
+add.l	#8,sp
+move.l	#1,d0
+and.l	d7,d0
+tst.l	d0
+bne	$0025
+move.l	16(a6),-(sp)
+move.l	16(a6),-(sp)
+move.l	12(a6),-(sp)
+bsr	_msub
+lea	12(sp),sp
+$0025:
+pea	-8(a6)
+bsr	_xfree
+add.l	#4,sp
+pea	-16(a6)
+bsr	_xfree
+add.l	#4,sp
+pea	-24(a6)
+bsr	_xfree
+add.l	#4,sp
+pea	-32(a6)
+bsr	_xfree
+add.l	#4,sp
+pea	-48(a6)
+bsr	_xfree
+add.l	#4,sp
+pea	-40(a6)
+bsr	_xfree
+add.l	#4,sp
+move.l	(sp)+,d7
+unlk	a6
+rts
+!<ar:msqrt.s             2094>!
+.define _msqrt
+.extern _msqrt
+.sect	.text
+_msqrt:
+!Parameter 8 into a5
+!Parameter 16 into a4
+link	a6,#-28
+movem.l	a5/a4,-(sp)
+move.l	8(a6), a5
+move.l	16(a6), a4
+.sect	.data
+_15:
+.data4	0x6d737172
+.data4	0x743a206e
+.data4	0x65672061
+.data4	0x72670000
+_16:
+.data4	0x6d737172
+.data4	0x74000000
+.sect	.text
+clr.l	-24(a6)
+clr.l	-16(a6)
+move.l	-16(a6),-8(a6)
+tst.l	(a5)
+bge	$0013
+pea	_15
+bsr	_fatal
+add.l	#4,sp
+$0013:
+tst.l	(a5)
+bne	$0014
+move.l	12(a6),a0
+clr.l	(a0)
+clr.l	(a4)
+clr.l	-(sp)
+bra	$0011
+$0014:
+move.l	#2,d1
+move.l	(a5),d0
+bsr	.dvi4
+cmp.l	#1,d1
+bne	$0015
+move.l	(a5),d0
+add.l	#1,d0
+move.l	#2,d1
+bsr	.dvi4
+move.l	d0,-8(a6)
+bra	$0016
+$0015:
+move.l	#2,d1
+move.l	(a5),d0
+bsr	.dvi4
+add.l	#1,d0
+move.l	d0,-8(a6)
+$0016:
+pea	_16
+move.l	-8(a6),-(sp)
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,-4(a6)
+clr.l	-28(a6)
+$0019:
+move.l	-28(a6),d0
+cmp.l	-8(a6),d0
+bge	$0018
+move.l	-28(a6),d0
+asl.l	#1,d0
+move.l	-4(a6),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	d0,(a0)
+add.l	#1,-28(a6)
+bra	$0019
+$0018:
+move.l	#2,d1
+move.l	(a5),d0
+bsr	.dvi4
+cmp.l	#1,d1
+bne	$001a
+move.l	-8(a6),d0
+asl.l	#1,d0
+sub.l	#2,d0
+move.l	-4(a6),a0
+add.l	d0,a0
+move.l	#256,d0
+move.w	d0,(a0)
+bra	$001b
+$001a:
+move.l	-8(a6),d0
+asl.l	#1,d0
+sub.l	#2,d0
+move.l	-4(a6),a0
+add.l	d0,a0
+move.l	#1,d0
+move.w	d0,(a0)
+$001b:
+move.l	12(a6),-(sp)
+bsr	_xfree
+add.l	#4,sp
+move.l	a4,-(sp)
+bsr	_xfree
+add.l	#4,sp
+$001c:
+pea	-16(a6)
+pea	-24(a6)
+pea	-8(a6)
+move.l	a5,-(sp)
+bsr	_mdiv
+lea	16(sp),sp
+pea	-16(a6)
+bsr	_xfree
+add.l	#4,sp
+pea	-24(a6)
+pea	-24(a6)
+pea	-8(a6)
+bsr	_madd
+lea	12(sp),sp
+pea	-28(a6)
+pea	-24(a6)
+pea	2
+pea	-24(a6)
+bsr	_sdiv
+lea	16(sp),sp
+pea	-24(a6)
+pea	-8(a6)
+bsr	_mcmp
+add.l	#8,sp
+tst.l	d0
+ble	$001d
+pea	-8(a6)
+bsr	_xfree
+add.l	#4,sp
+pea	-8(a6)
+pea	-24(a6)
+bsr	_move
+add.l	#8,sp
+pea	-24(a6)
+bsr	_xfree
+add.l	#4,sp
+bra	$001c
+$001d:
+pea	-24(a6)
+bsr	_xfree
+add.l	#4,sp
+move.l	12(a6),-(sp)
+pea	-8(a6)
+bsr	_move
+add.l	#8,sp
+pea	-8(a6)
+pea	-8(a6)
+pea	-8(a6)
+bsr	_mult
+lea	12(sp),sp
+move.l	a4,-(sp)
+pea	-8(a6)
+move.l	a5,-(sp)
+bsr	_msub
+lea	12(sp),sp
+pea	-8(a6)
+bsr	_xfree
+add.l	#4,sp
+move.l	(a4),-(sp)
+$0011:
+move.l	(sp)+,d0
+movem.l	(sp)+,a5/a4
+unlk	a6
+rts
+!<ar:mdiv.s              6748>!
+.define _m_dsb
+.define _m_trq
+.define _mdiv
+.define _m_div
+.extern _mdiv
+.sect	.text
+_mdiv:
+!Local -20 into d7
+!Parameter 20 into a5
+!Parameter 16 into a4
+link	a6,#-20
+movem.l	d7/a5/a4,-(sp)
+move.l	20(a6), a5
+move.l	16(a6), a4
+move.l	#1,d7
+move.l	8(a6),a0
+move.l	4(a0),-4(a6)
+move.l	12(a6),a0
+move.l	4(a0),-12(a6)
+move.l	8(a6),a0
+move.l	(a0),-8(a6)
+bge	$0013
+move.l	#-1,d7
+move.l	-8(a6),d0
+neg.l	d0
+move.l	d0,-8(a6)
+$0013:
+move.l	12(a6),a0
+move.l	(a0),-16(a6)
+bge	$0014
+neg.l	d7
+move.l	-16(a6),d0
+neg.l	d0
+move.l	d0,-16(a6)
+$0014:
+move.l	a4,-(sp)
+bsr	_xfree
+add.l	#4,sp
+move.l	a5,-(sp)
+bsr	_xfree
+add.l	#4,sp
+move.l	a5,-(sp)
+move.l	a4,-(sp)
+pea	-16(a6)
+pea	-8(a6)
+bsr	_m_div
+lea	16(sp),sp
+cmp.l	#-1,d7
+bne	$0012
+neg.l	(a4)
+neg.l	(a5)
+$0012:
+movem.l	(sp)+,d7/a5/a4
+unlk	a6
+rts
+.extern _m_dsb
+_m_dsb:
+!Local -16 into d7
+!Local -12 into d6
+!Local -4 into d5
+!Local -20 into d4
+!Local -8 into d3
+!Parameter 20 into a5
+link	a6,#-20
+movem.l	d7/d6/d5/d4/d3/a5,-(sp)
+move.l	20(a6), a5
+move.l	8(a6),d3
+move.l	#0,d6
+move.l	#0,d7
+$0025:
+cmp.l	12(a6),d7
+bge	$0024
+move.l	d7,d0
+asl.l	#1,d0
+move.l	16(a6),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	d3,d1
+bsr	.mli4
+move.l	d6,d1
+sub.l	d0,d1
+move.l	d7,d0
+asl.l	#1,d0
+move.l	a5,a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+add.l	d0,d1
+move.l	d1,d5
+move.l	d5,d0
+and.l	#32767,d0
+move.l	d7,d1
+asl.l	#1,d1
+move.l	a5,a0
+add.l	d1,a0
+move.l	d0,d1
+move.w	d1,(a0)
+move.l	#15,d0
+move.l	d5,d1
+asr.l	d0,d1
+move.l	d1,d6
+add.l	#1,d7
+bra	$0025
+$0024:
+move.l	d7,d0
+asl.l	#1,d0
+move.l	a5,a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+add.l	d6,d0
+move.l	d0,d5
+move.l	d5,d0
+and.l	#32767,d0
+move.l	d7,d1
+asl.l	#1,d1
+move.l	a5,a0
+add.l	d1,a0
+move.l	d0,d1
+move.w	d1,(a0)
+move.l	#15,d0
+move.l	d5,d1
+asr.l	d0,d1
+tst.l	d1
+bne	$0026
+clr.l	-(sp)
+bra	$0021
+$0026:
+move.l	#0,d6
+move.l	#0,d7
+$0029:
+cmp.l	12(a6),d7
+bge	$0028
+move.l	d7,d0
+asl.l	#1,d0
+move.l	16(a6),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	d7,d1
+asl.l	#1,d1
+move.l	a5,a0
+add.l	d1,a0
+move.l	#0,d1
+move.w	(a0),d1
+ext.l	d1
+add.l	d1,d0
+add.l	d6,d0
+move.l	d0,d4
+tst.l	d4
+bge	$002a
+move.l	#1,d6
+bra	$002b
+$002a:
+move.l	#0,d6
+$002b:
+move.l	d4,d0
+and.l	#32767,d0
+move.l	d7,d1
+asl.l	#1,d1
+move.l	a5,a0
+add.l	d1,a0
+move.l	d0,d1
+move.w	d1,(a0)
+add.l	#1,d7
+bra	$0029
+$0028:
+pea	1
+$0021:
+move.l	(sp)+,d0
+movem.l	(sp)+,d7/d6/d5/d4/d3/a5
+unlk	a6
+rts
+.extern _m_trq
+_m_trq:
+!Local -4 into d7
+!Local -8 into d6
+link	a6,#-8
+movem.l	d7/d6,-(sp)
+move.l	16(a6),d0
+cmp.l	8(a6),d0
+bne	$0033
+move.l	#32767,d7
+bra	$0035
+$0033:
+move.l	#32768,d1
+move.l	16(a6),d0
+bsr	.mli4
+add.l	20(a6),d0
+move.l	8(a6),d1
+bsr	.dvi4
+move.l	d0,d7
+$0035:
+move.l	#32768,d1
+move.l	16(a6),d0
+bsr	.mli4
+add.l	20(a6),d0
+move.l	d0,-(sp)
+move.l	d7,d1
+move.l	8(a6),d0
+bsr	.mli4
+move.l	(sp)+,d1
+sub.l	d0,d1
+move.l	d1,d6
+move.l	#32768,d1
+move.l	d6,d0
+bsr	.mli4
+add.l	24(a6),d0
+move.l	d0,-(sp)
+move.l	d7,d1
+move.l	12(a6),d0
+bsr	.mli4
+move.l	(sp)+,d1
+sub.l	d0,d1
+move.l	d1,d6
+tst.l	d6
+bge	$0037
+sub.l	#1,d7
+bra	$0035
+$0037:
+move.l	d7,d0
+movem.l	(sp)+,d7/d6
+unlk	a6
+rts
+.extern _m_div
+_m_div:
+!Local -48 into d7
+!Local -60 into d6
+!Local -56 into d5
+!Local -52 into d4
+!Parameter 20 into a5
+!Parameter 8 into a4
+!Local -40 into a3
+!Parameter 12 into a2
+link	a6,#-60
+movem.l	d7/d6/d5/d4/a5/a4/a3/a2,-(sp)
+move.l	20(a6), a5
+move.l	8(a6), a4
+move.l	12(a6), a2
+.sect	.data
+_19:
+.data4	0x6d646976
+.data4	0x20646976
+.data4	0x69646520
+.data4	0x6279207a
+.data4	0x65726f00
+_20:
+.data4	0x6d5f6469
+.data4	0x76310000
+_23:
+.data4	0x6d5f6469
+.data4	0x76320000
+_25:
+.data4	0x6d5f6469
+.data4	0x76330000
+.sect	.text
+clr.l	-32(a6)
+clr.l	-24(a6)
+move.l	-24(a6),-16(a6)
+move.l	-24(a6),-8(a6)
+tst.l	(a2)
+bne	$0043
+pea	_19
+bsr	_fatal
+add.l	#4,sp
+bra	$0042
+$0043:
+cmp.l	#1,(a2)
+bne	$0044
+pea	_20
+pea	1
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,4(a5)
+move.l	4(a2),a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	4(a5),-(sp)
+move.l	16(a6),-(sp)
+move.l	d0,-(sp)
+move.l	a4,-(sp)
+bsr	_sdiv
+lea	16(sp),sp
+move.l	4(a5),a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+tst.l	d0
+bne	$0045
+move.l	4(a5),-(sp)
+bsr	_free
+add.l	#4,sp
+clr.l	(a5)
+bra	$0042
+$0045:
+move.l	#1,(a5)
+bra	$0042
+$0044:
+move.l	(a4),d0
+cmp.l	(a2),d0
+bge	$0047
+move.l	16(a6),a0
+clr.l	(a0)
+move.l	(a4),(a5)
+pea	_23
+move.l	(a5),-(sp)
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,4(a5)
+clr.l	-44(a6)
+$004a:
+move.l	-44(a6),d0
+cmp.l	(a5),d0
+bge	$0042
+move.l	-44(a6),d0
+asl.l	#1,d0
+move.l	4(a4),a0
+add.l	d0,a0
+move.l	-44(a6),d0
+asl.l	#1,d0
+move.l	4(a5),a1
+add.l	d0,a1
+move.w	(a0),(a1)
+add.l	#1,-44(a6)
+bra	$004a
+$0047:
+move.l	#1,-24(a6)
+lea	-34(a6),a0
+move.l	a0,-20(a6)
+move.l	(a2),d7
+move.l	d7,d0
+asl.l	#1,d0
+sub.l	#2,d0
+move.l	4(a2),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+add.l	#1,d0
+move.l	d0,d1
+move.l	#32768,d0
+bsr	.dvi4
+move.w	d0,-34(a6)
+pea	-8(a6)
+pea	-24(a6)
+move.l	a4,-(sp)
+bsr	_mult
+lea	12(sp),sp
+pea	-16(a6)
+pea	-24(a6)
+move.l	a2,-(sp)
+bsr	_mult
+lea	12(sp),sp
+move.l	d7,d0
+asl.l	#1,d0
+sub.l	#2,d0
+move.l	-12(a6),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	d0,d4
+move.l	d7,d0
+asl.l	#1,d0
+sub.l	#4,d0
+move.l	-12(a6),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	d0,d5
+move.l	(a4),d0
+sub.l	d7,d0
+add.l	#1,d0
+pea	_25
+move.l	d0,-(sp)
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,a3
+move.l	(a4),d0
+sub.l	d7,d0
+move.l	d0,d6
+$004d:
+tst.l	d6
+blt	$004c
+move.l	d6,d0
+add.l	d7,d0
+asl.l	#1,d0
+sub.l	#4,d0
+move.l	-4(a6),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	d6,d1
+add.l	d7,d1
+asl.l	#1,d1
+sub.l	#2,d1
+move.l	-4(a6),a0
+add.l	d1,a0
+move.l	#0,d1
+move.w	(a0),d1
+ext.l	d1
+move.l	d6,d2
+add.l	d7,d2
+asl.l	#1,d2
+move.l	-4(a6),a0
+add.l	d2,a0
+move.l	#0,d2
+move.w	(a0),d2
+ext.l	d2
+move.l	d0,-(sp)
+move.l	d1,-(sp)
+move.l	d2,-(sp)
+move.l	d5,-(sp)
+move.l	d4,-(sp)
+bsr	_m_trq
+lea	20(sp),sp
+move.l	d0,-44(a6)
+move.l	d6,d0
+asl.l	#1,d0
+move.l	-4(a6),a0
+add.l	d0,a0
+move.l	a0,-(sp)
+move.l	-12(a6),-(sp)
+move.l	d7,-(sp)
+move.l	-44(a6),-(sp)
+bsr	_m_dsb
+lea	16(sp),sp
+tst.l	d0
+beq	$004e
+sub.l	#1,-44(a6)
+$004e:
+move.l	d6,d0
+asl.l	#1,d0
+move.l	a3,a0
+add.l	d0,a0
+move.l	-44(a6),d0
+move.w	d0,(a0)
+sub.l	#1,d6
+bra	$004d
+$004c:
+move.l	d7,-24(a6)
+move.l	-4(a6),-20(a6)
+pea	-24(a6)
+bsr	_mcan
+add.l	#4,sp
+move.l	#0,d0
+move.w	-34(a6),d0
+ext.l	d0
+pea	-44(a6)
+pea	-32(a6)
+move.l	d0,-(sp)
+pea	-24(a6)
+bsr	_sdiv
+lea	16(sp),sp
+move.l	-32(a6),(a5)
+move.l	-28(a6),4(a5)
+move.l	16(a6),a0
+move.l	a3,4(a0)
+move.l	(a4),d0
+sub.l	d7,d0
+add.l	#1,d0
+move.l	d0,-44(a6)
+ble	$004f
+move.l	-44(a6),d0
+asl.l	#1,d0
+sub.l	#2,d0
+move.l	a3,a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+tst.l	d0
+bne	$004f
+sub.l	#1,-44(a6)
+$004f:
+move.l	16(a6),a0
+move.l	-44(a6),(a0)
+tst.l	-44(a6)
+bne	$00410
+move.l	a3,-(sp)
+bsr	_free
+add.l	#4,sp
+$00410:
+tst.l	-24(a6)
+beq	$00411
+pea	-8(a6)
+bsr	_xfree
+add.l	#4,sp
+$00411:
+pea	-16(a6)
+bsr	_xfree
+add.l	#4,sp
+$0042:
+movem.l	(sp)+,d7/d6/d5/d4/a5/a4/a3/a2
+unlk	a6
+rts
+!<ar:mout.s              6215>!
+.define _fmout
+.define _omout
+.define _sdiv
+.define _m_in
+.define _m_out
+.define _fmin
+.define _omin
+.define _min
+.define _s_div
+.define _mout
+.extern _m_in
+.sect	.text
+_m_in:
+!Local -32 into d7
+!Local -28 into d6
+!Parameter 8 into a5
+!Parameter 16 into a4
+link	a6,#-40
+movem.l	d7/d6/a5/a4,-(sp)
+move.l	8(a6), a5
+move.l	16(a6), a4
+.sect	.data
+_26:
+.data4	$00111
+.data4	0x5
+.data4	0x9
+.data4	$001d
+.data4	0xa
+.data4	$001d
+.data4	0x20
+.data4	$0013
+.data4	0x2d
+.data4	$00110
+.data4	0x5c
+.data4	$0019
+.sect	.text
+move.l	a5,-(sp)
+bsr	_xfree
+add.l	#4,sp
+move.l	#1,d6
+move.l	#1,-24(a6)
+lea	-34(a6),a0
+move.l	a0,-20(a6)
+move.w	2+12(a6),-34(a6)
+clr.l	-8(a6)
+move.l	#1,-16(a6)
+lea	-36(a6),a0
+move.l	a0,-12(a6)
+$0013:
+lea	4(a4),a0
+move.l	a0,-40(a6)
+move.l	-40(a6),a0
+sub.l	#1,(a0)
+blt	$0015
+move.l	(a4),-(sp)
+add.l	#1,(a4)
+move.l	(sp)+,a0
+clr.l	-(sp)
+move.b	(a0),3(sp)
+bra	$0016
+$0015:
+move.l	a4,-(sp)
+bsr	__filbuf
+add.l	#4,sp
+move.l	d0,-(sp)
+$0016:
+move.l	(sp)+,d7
+cmp.l	#-1,d7
+beq	$0014
+move.l	d7,-(sp)
+bra	$0018
+$0019:
+lea	4(a4),a0
+move.l	a0,-40(a6)
+move.l	-40(a6),a0
+sub.l	#1,(a0)
+blt	$001a
+add.l	#1,(a4)
+bra	$0013
+$001a:
+move.l	a4,-(sp)
+bsr	__filbuf
+add.l	#4,sp
+bra	$0013
+$001d:
+pea	-8(a6)
+bsr	_xfree
+add.l	#4,sp
+cmp.l	#1,(a5)
+bne	$001e
+move.l	4(a5),a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+tst.l	d0
+bne	$001e
+move.l	a5,-(sp)
+bsr	_xfree
+add.l	#4,sp
+$001e:
+move.l	d6,d1
+move.l	(a5),d0
+bsr	.mli4
+move.l	d0,(a5)
+clr.l	-(sp)
+bra	$0011
+$00110:
+neg.l	d6
+bra	$0013
+$00111:
+cmp.l	#48,d7
+blt	$00112
+cmp.l	#57,d7
+bgt	$00112
+move.l	d7,d0
+sub.l	#48,d0
+move.w	d0,-36(a6)
+move.l	a5,-(sp)
+pea	-24(a6)
+pea	-8(a6)
+bsr	_mult
+lea	12(sp),sp
+move.l	a5,-(sp)
+pea	-16(a6)
+move.l	a5,-(sp)
+bsr	_madd
+lea	12(sp),sp
+pea	-8(a6)
+move.l	a5,-(sp)
+bsr	_move
+add.l	#8,sp
+bra	$0013
+$00112:
+pea	__iob
+move.l	d7,-(sp)
+bsr	_ungetc
+add.l	#8,sp
+cmp.l	#1,(a5)
+bne	$00113
+move.l	4(a5),a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+tst.l	d0
+bne	$00113
+move.l	a5,-(sp)
+bsr	_xfree
+add.l	#4,sp
+$00113:
+move.l	d6,d1
+move.l	(a5),d0
+bsr	.mli4
+move.l	d0,(a5)
+clr.l	-(sp)
+bra	$0011
+$0018:
+lea	_26,a0
+move.l	(sp)+,d0
+jmp	.csb4
+$0014:
+pea	-1
+$0011:
+move.l	(sp)+,d0
+movem.l	(sp)+,d7/d6/a5/a4
+unlk	a6
+rts
+.extern _m_out
+_m_out:
+!Local -8 into d7
+!Local -12 into d6
+!Local -4 into d5
+!Local -32 into a5
+!Local -28 into a4
+link	a6,#-32
+movem.l	d7/d6/d5/a5/a4,-(sp)
+.sect	.data
+_29:
+.data4	0x300a0000
+_30:
+.data4	0x6d5f6f75
+.data4	0x74000000
+_33:
+.data4	0x25730a00
+.sect	.text
+move.l	#1,d5
+move.l	8(a6),a0
+move.l	(a0),d7
+tst.l	d7
+bge	$0023
+neg.l	d7
+move.l	#-1,d5
+$0023:
+tst.l	d7
+bne	$0024
+pea	_29
+move.l	16(a6),-(sp)
+bsr	_fprintf
+add.l	#8,sp
+bra	$0022
+$0024:
+move.l	d7,-24(a6)
+pea	_30
+move.l	d7,-(sp)
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,-20(a6)
+move.l	#0,d6
+$0027:
+cmp.l	d7,d6
+bge	$0026
+move.l	8(a6),a0
+move.l	d6,d0
+asl.l	#1,d0
+move.l	4(a0),a1
+add.l	d0,a1
+move.l	d6,d0
+asl.l	#1,d0
+move.l	-20(a6),a0
+add.l	d0,a0
+move.w	(a1),(a0)
+add.l	#1,d6
+bra	$0027
+$0026:
+move.l	#7,d1
+move.l	d7,d0
+bsr	.mli4
+move.l	d0,-(sp)
+bsr	_malloc
+add.l	#4,sp
+move.l	d0,a4
+move.l	#7,d1
+move.l	d7,d0
+bsr	.mli4
+move.l	a4,a0
+add.l	d0,a0
+lea	-1(a0),a1
+move.l	a1,a5
+move.b	#0,(a5)
+sub.l	#-[-1],a5
+$0028:
+tst.l	-24(a6)
+ble	$0029
+move.l	#0,d6
+$002c:
+cmp.l	#10,d6
+bge	$002b
+tst.l	-24(a6)
+ble	$002b
+pea	-14(a6)
+pea	-24(a6)
+move.l	12(a6),-(sp)
+pea	-24(a6)
+bsr	_sdiv
+lea	16(sp),sp
+move.l	#0,d0
+move.w	-14(a6),d0
+ext.l	d0
+add.l	#48,d0
+move.b	d0,(a5)
+sub.l	#-[-1],a5
+add.l	#1,d6
+bra	$002c
+$002b:
+tst.l	-24(a6)
+ble	$0028
+move.b	#32,(a5)
+sub.l	#-[-1],a5
+bra	$0028
+$0029:
+cmp.l	#-1,d5
+bne	$002e
+move.b	#45,(a5)
+sub.l	#-[-1],a5
+$002e:
+pea	1(a5)
+pea	_33
+move.l	16(a6),-(sp)
+bsr	_fprintf
+lea	12(sp),sp
+move.l	a4,-(sp)
+bsr	_free
+add.l	#4,sp
+tst.l	-24(a6)
+beq	$0022
+move.l	-20(a6),-(sp)
+bsr	_free
+add.l	#4,sp
+clr.l	-24(a6)
+$0022:
+movem.l	(sp)+,d7/d6/d5/a5/a4
+unlk	a6
+rts
+.extern _sdiv
+_sdiv:
+!Local -20 into d7
+!Parameter 12 into d6
+link	a6,#-20
+movem.l	d7/d6,-(sp)
+move.l	12(a6), d6
+move.l	#1,d7
+move.l	8(a6),a0
+move.l	(a0),-8(a6)
+move.l	8(a6),a0
+move.l	4(a0),-4(a6)
+tst.l	d6
+bge	$0033
+neg.l	d7
+neg.l	d6
+$0033:
+tst.l	-8(a6)
+bge	$0034
+neg.l	d7
+move.l	-8(a6),d0
+neg.l	d0
+move.l	d0,-8(a6)
+$0034:
+move.l	20(a6),-(sp)
+pea	-16(a6)
+move.l	d6,-(sp)
+pea	-8(a6)
+bsr	_s_div
+lea	16(sp),sp
+move.l	16(a6),-(sp)
+bsr	_xfree
+add.l	#4,sp
+move.l	16(a6),a0
+move.l	-12(a6),4(a0)
+move.l	-16(a6),d1
+move.l	d7,d0
+bsr	.mli4
+move.l	16(a6),a0
+move.l	d0,(a0)
+move.l	20(a6),a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	d7,d1
+bsr	.mli4
+move.l	20(a6),a0
+move.l	d0,d1
+move.w	d1,(a0)
+movem.l	(sp)+,d7/d6
+unlk	a6
+rts
+.extern _s_div
+_s_div:
+!Local -4 into d7
+!Local -12 into d6
+!Local -8 into d5
+!Local -16 into a5
+link	a6,#-16
+movem.l	d7/d6/d5/a5,-(sp)
+.sect	.data
+_36:
+.data4	0x735f6469
+.data4	0x76000000
+.sect	.text
+move.l	#0,d6
+move.l	8(a6),a0
+move.l	(a0),d7
+pea	_36
+move.l	d7,-(sp)
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,a5
+move.l	d7,d0
+sub.l	#1,d0
+move.l	d0,d5
+$0045:
+tst.l	d5
+blt	$0044
+move.l	#32768,d1
+move.l	d6,d0
+bsr	.mli4
+move.l	8(a6),a0
+move.l	d5,d1
+asl.l	#1,d1
+move.l	4(a0),a1
+add.l	d1,a1
+move.l	#0,d1
+move.w	(a1),d1
+ext.l	d1
+add.l	d1,d0
+move.l	d0,d6
+move.l	12(a6),d1
+move.l	d6,d0
+bsr	.dvi4
+move.l	d5,d1
+asl.l	#1,d1
+move.l	a5,a0
+add.l	d1,a0
+move.l	d0,d1
+move.w	d1,(a0)
+move.l	12(a6),d1
+move.l	d6,d0
+bsr	.dvi4
+move.l	d1,d6
+sub.l	#1,d5
+bra	$0045
+$0044:
+move.l	20(a6),a0
+move.l	d6,d0
+move.w	d0,(a0)
+move.l	d7,d0
+asl.l	#1,d0
+sub.l	#2,d0
+move.l	a5,a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+tst.l	d0
+bne	$0046
+sub.l	#1,d7
+$0046:
+move.l	16(a6),a0
+move.l	d7,(a0)
+move.l	16(a6),a0
+move.l	a5,4(a0)
+tst.l	d7
+bne	$0042
+move.l	a5,-(sp)
+bsr	_free
+add.l	#4,sp
+$0042:
+movem.l	(sp)+,d7/d6/d5/a5
+unlk	a6
+rts
+.extern _min
+_min:
+link	a6,#-0
+pea	__iob
+pea	10
+move.l	8(a6),-(sp)
+bsr	_m_in
+lea	12(sp),sp
+unlk	a6
+rts
+.extern _omin
+_omin:
+link	a6,#-0
+pea	__iob
+pea	8
+move.l	8(a6),-(sp)
+bsr	_m_in
+lea	12(sp),sp
+unlk	a6
+rts
+.extern _mout
+_mout:
+link	a6,#-0
+pea	__iob+16
+pea	10
+move.l	8(a6),-(sp)
+bsr	_m_out
+lea	12(sp),sp
+unlk	a6
+rts
+.extern _omout
+_omout:
+link	a6,#-0
+pea	__iob+16
+pea	8
+move.l	8(a6),-(sp)
+bsr	_m_out
+lea	12(sp),sp
+unlk	a6
+rts
+.extern _fmout
+_fmout:
+link	a6,#-0
+move.l	12(a6),-(sp)
+pea	10
+move.l	8(a6),-(sp)
+bsr	_m_out
+lea	12(sp),sp
+unlk	a6
+rts
+.extern _fmin
+_fmin:
+link	a6,#-0
+move.l	12(a6),-(sp)
+pea	10
+move.l	8(a6),-(sp)
+bsr	_m_in
+lea	12(sp),sp
+unlk	a6
+rts
+!<ar:mult.s              4352>!
+.define _m_mult
+.define _mult
+.define _tradd
+.extern _mult
+.sect	.text
+_mult:
+!Local -28 into d7
+!Parameter 16 into a5
+!Parameter 12 into a4
+!Parameter 8 into a3
+link	a6,#-28
+movem.l	d7/a5/a4/a3,-(sp)
+move.l	16(a6), a5
+move.l	12(a6), a4
+move.l	8(a6), a3
+move.l	#1,d7
+move.l	4(a3),-4(a6)
+move.l	4(a4),-12(a6)
+clr.l	-24(a6)
+tst.l	(a3)
+bge	$0013
+move.l	(a3),d0
+neg.l	d0
+move.l	d0,-8(a6)
+neg.l	d7
+bra	$0014
+$0013:
+move.l	(a3),-8(a6)
+$0014:
+tst.l	(a4)
+bge	$0015
+move.l	(a4),d0
+neg.l	d0
+move.l	d0,-16(a6)
+neg.l	d7
+bra	$0016
+$0015:
+move.l	(a4),-16(a6)
+$0016:
+move.l	-8(a6),d0
+cmp.l	-16(a6),d0
+bge	$0017
+pea	-24(a6)
+pea	-8(a6)
+pea	-16(a6)
+bsr	_m_mult
+lea	12(sp),sp
+bra	$0018
+$0017:
+pea	-24(a6)
+pea	-16(a6)
+pea	-8(a6)
+bsr	_m_mult
+lea	12(sp),sp
+$0018:
+move.l	a5,-(sp)
+bsr	_xfree
+add.l	#4,sp
+tst.l	d7
+bge	$0019
+move.l	-24(a6),d0
+neg.l	d0
+move.l	d0,(a5)
+bra	$001a
+$0019:
+move.l	-24(a6),(a5)
+$001a:
+tst.l	(a5)
+bne	$001b
+move.l	-20(a6),-(sp)
+bsr	_free
+add.l	#4,sp
+bra	$0012
+$001b:
+move.l	-20(a6),4(a5)
+$0012:
+movem.l	(sp)+,d7/a5/a4/a3
+unlk	a6
+rts
+.extern _m_mult
+_m_mult:
+!Local -16 into d7
+!Local -20 into d6
+!Local -4 into d5
+!Parameter 12 into a5
+!Parameter 8 into a4
+!Parameter 16 into a3
+link	a6,#-20
+movem.l	d7/d6/d5/a5/a4/a3,-(sp)
+move.l	12(a6), a5
+move.l	8(a6), a4
+move.l	16(a6), a3
+.sect	.data
+_17:
+.data4	0x6d5f6d75
+.data4	0x6c740000
+.sect	.text
+move.l	(a4),d0
+add.l	(a5),d0
+pea	_17
+move.l	d0,-(sp)
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,4(a3)
+clr.l	-8(a6)
+move.l	#0,d7
+$0025:
+cmp.l	(a5),d7
+bge	$002b
+clr.l	-12(a6)
+move.l	#0,d6
+$0028:
+move.l	d7,d0
+add.l	#1,d0
+cmp.l	d0,d6
+bge	$0027
+move.l	d6,d0
+asl.l	#1,d0
+move.l	4(a4),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	d0,d5
+move.l	d7,d0
+sub.l	d6,d0
+asl.l	#1,d0
+move.l	4(a5),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	d0,d1
+move.l	d5,d0
+bsr	.mli4
+move.l	d0,d5
+move.l	d5,-(sp)
+pea	-8(a6)
+pea	-12(a6)
+bsr	_tradd
+lea	12(sp),sp
+add.l	#1,d6
+bra	$0028
+$0027:
+move.l	#0,d0
+move.w	-6(a6),d0
+ext.l	d0
+and.l	#32767,d0
+move.l	d7,d1
+asl.l	#1,d1
+move.l	4(a3),a0
+add.l	d1,a0
+move.l	d0,d1
+move.w	d1,(a0)
+move.l	#15,d0
+move.l	-8(a6),d1
+asr.l	d0,d1
+move.l	d1,-8(a6)
+move.w	2+-12(a6),-8(a6)
+add.l	#1,d7
+bra	$0025
+$002b:
+cmp.l	(a4),d7
+bge	$00211
+clr.l	-12(a6)
+move.l	d7,d0
+sub.l	(a5),d0
+add.l	#1,d0
+move.l	d0,d6
+$002e:
+move.l	d7,d0
+add.l	#1,d0
+cmp.l	d0,d6
+bge	$002d
+move.l	d6,d0
+asl.l	#1,d0
+move.l	4(a4),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	d0,d5
+move.l	d7,d0
+sub.l	d6,d0
+asl.l	#1,d0
+move.l	4(a5),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	d0,d1
+move.l	d5,d0
+bsr	.mli4
+move.l	d0,d5
+move.l	d5,-(sp)
+pea	-8(a6)
+pea	-12(a6)
+bsr	_tradd
+lea	12(sp),sp
+add.l	#1,d6
+bra	$002e
+$002d:
+move.l	#0,d0
+move.w	-6(a6),d0
+ext.l	d0
+and.l	#32767,d0
+move.l	d7,d1
+asl.l	#1,d1
+move.l	4(a3),a0
+add.l	d1,a0
+move.l	d0,d1
+move.w	d1,(a0)
+move.l	#15,d0
+move.l	-8(a6),d1
+asr.l	d0,d1
+move.l	d1,-8(a6)
+move.w	2+-12(a6),-8(a6)
+add.l	#1,d7
+bra	$002b
+$00211:
+move.l	(a4),d0
+add.l	(a5),d0
+cmp.l	d0,d7
+bge	$00210
+clr.l	-12(a6)
+move.l	d7,d0
+sub.l	(a5),d0
+add.l	#1,d0
+move.l	d0,d6
+$00214:
+cmp.l	(a4),d6
+bge	$00213
+move.l	d6,d0
+asl.l	#1,d0
+move.l	4(a4),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	d0,d5
+move.l	d7,d0
+sub.l	d6,d0
+asl.l	#1,d0
+move.l	4(a5),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	d0,d1
+move.l	d5,d0
+bsr	.mli4
+move.l	d0,d5
+move.l	d5,-(sp)
+pea	-8(a6)
+pea	-12(a6)
+bsr	_tradd
+lea	12(sp),sp
+add.l	#1,d6
+bra	$00214
+$00213:
+move.l	#0,d0
+move.w	-6(a6),d0
+ext.l	d0
+and.l	#32767,d0
+move.l	d7,d1
+asl.l	#1,d1
+move.l	4(a3),a0
+add.l	d1,a0
+move.l	d0,d1
+move.w	d1,(a0)
+move.l	#15,d0
+move.l	-8(a6),d1
+asr.l	d0,d1
+move.l	d1,-8(a6)
+move.w	2+-12(a6),-8(a6)
+add.l	#1,d7
+bra	$00211
+$00210:
+move.l	d7,d0
+asl.l	#1,d0
+sub.l	#2,d0
+move.l	4(a3),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+tst.l	d0
+beq	$00215
+move.l	(a4),d0
+add.l	(a5),d0
+move.l	d0,(a3)
+bra	$0022
+$00215:
+move.l	(a4),d0
+add.l	(a5),d0
+sub.l	#1,d0
+move.l	d0,(a3)
+$0022:
+movem.l	(sp)+,d7/d6/d5/a5/a4/a3
+unlk	a6
+rts
+.extern _tradd
+_tradd:
+!Parameter 12 into a5
+link	a6,#-0
+move.l	a5,-(sp)
+move.l	12(a6), a5
+move.l	(a5),d0
+add.l	16(a6),d0
+move.l	d0,(a5)
+move.l	#0,d0
+move.w	(a5),d0
+ext.l	d0
+and.l	#32768,d0
+tst.l	d0
+beq	$0032
+move.l	#0,d0
+move.w	(a5),d0
+ext.l	d0
+and.l	#32767,d0
+move.l	d0,d1
+move.w	d1,(a5)
+move.l	8(a6),a0
+move.l	#1,d0
+add.l	(a0),d0
+move.l	8(a6),a0
+move.l	d0,(a0)
+$0032:
+move.l	(sp)+,a5
+unlk	a6
+rts
+!<ar:madd.s              6606>!
+.define _m_add
+.define _msub
+.define _m_sub
+.define _madd
+.extern _m_add
+.sect	.text
+_m_add:
+!Local -8 into d7
+!Local -12 into d6
+!Local -4 into d5
+!Local -16 into a5
+!Parameter 8 into a4
+!Parameter 16 into a3
+link	a6,#-16
+movem.l	d7/d6/d5/a5/a4/a3,-(sp)
+move.l	8(a6), a4
+move.l	16(a6), a3
+.sect	.data
+_14:
+.data4	0x6d5f6164
+.data4	0x64000000
+.sect	.text
+move.l	(a4),d0
+add.l	#1,d0
+pea	_14
+move.l	d0,-(sp)
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,a5
+move.l	#0,d5
+move.l	#0,d7
+$0015:
+move.l	12(a6),a0
+cmp.l	(a0),d7
+bge	$001a
+move.l	d7,d0
+asl.l	#1,d0
+move.l	4(a4),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+add.l	d5,d0
+move.l	12(a6),a0
+move.l	d7,d1
+asl.l	#1,d1
+move.l	4(a0),a1
+add.l	d1,a1
+move.l	#0,d1
+move.w	(a1),d1
+ext.l	d1
+add.l	d1,d0
+move.l	d0,d6
+move.l	d6,d0
+and.l	#32768,d0
+tst.l	d0
+beq	$0016
+move.l	#1,d5
+move.l	d6,d0
+and.l	#32767,d0
+move.l	d7,d1
+asl.l	#1,d1
+move.l	a5,a0
+add.l	d1,a0
+move.l	d0,d1
+move.w	d1,(a0)
+bra	$0013
+$0016:
+move.l	#0,d5
+move.l	d7,d0
+asl.l	#1,d0
+move.l	a5,a0
+add.l	d0,a0
+move.l	d6,d0
+move.w	d0,(a0)
+$0013:
+add.l	#1,d7
+bra	$0015
+$001a:
+cmp.l	(a4),d7
+bge	$0019
+move.l	d7,d0
+asl.l	#1,d0
+move.l	4(a4),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+add.l	d5,d0
+move.l	d0,d6
+move.l	d6,d0
+and.l	#32768,d0
+tst.l	d0
+beq	$001b
+move.l	d6,d0
+and.l	#32767,d0
+move.l	d7,d1
+asl.l	#1,d1
+move.l	a5,a0
+add.l	d1,a0
+move.l	d0,d1
+move.w	d1,(a0)
+bra	$0018
+$001b:
+move.l	#0,d5
+move.l	d7,d0
+asl.l	#1,d0
+move.l	a5,a0
+add.l	d0,a0
+move.l	d6,d0
+move.w	d0,(a0)
+$0018:
+add.l	#1,d7
+bra	$001a
+$0019:
+cmp.l	#1,d5
+bne	$001d
+move.l	d7,d0
+asl.l	#1,d0
+move.l	a5,a0
+add.l	d0,a0
+move.l	#1,d0
+move.w	d0,(a0)
+move.l	d7,d0
+add.l	#1,d0
+move.l	d0,(a3)
+bra	$001e
+$001d:
+move.l	(a4),(a3)
+$001e:
+move.l	a5,4(a3)
+tst.l	(a3)
+bne	$0012
+move.l	a5,-(sp)
+bsr	_free
+add.l	#4,sp
+$0012:
+movem.l	(sp)+,d7/d6/d5/a5/a4/a3
+unlk	a6
+rts
+.extern _madd
+_madd:
+!Local -28 into d7
+link	a6,#-28
+move.l	d7,-(sp)
+move.l	8(a6),a0
+move.l	(a0),-8(a6)
+move.l	8(a6),a0
+move.l	4(a0),-4(a6)
+move.l	12(a6),a0
+move.l	(a0),-16(a6)
+move.l	12(a6),a0
+move.l	4(a0),-12(a6)
+clr.l	-24(a6)
+move.l	#1,d7
+tst.l	-8(a6)
+blt	$0023
+tst.l	-16(a6)
+blt	$0024
+move.l	-8(a6),d0
+cmp.l	-16(a6),d0
+blt	$0025
+pea	-24(a6)
+pea	-16(a6)
+pea	-8(a6)
+bsr	_m_add
+lea	12(sp),sp
+bra	$0028
+$0025:
+pea	-24(a6)
+pea	-8(a6)
+pea	-16(a6)
+bsr	_m_add
+lea	12(sp),sp
+bra	$0028
+$0024:
+move.l	-16(a6),d0
+neg.l	d0
+move.l	d0,-16(a6)
+pea	-24(a6)
+pea	-16(a6)
+pea	-8(a6)
+bsr	_msub
+lea	12(sp),sp
+bra	$0028
+$0023:
+tst.l	-16(a6)
+bgt	$0029
+move.l	-8(a6),d0
+neg.l	d0
+move.l	d0,-8(a6)
+move.l	-16(a6),d0
+neg.l	d0
+move.l	d0,-16(a6)
+move.l	#-1,d7
+pea	-24(a6)
+pea	-16(a6)
+pea	-8(a6)
+bsr	_madd
+lea	12(sp),sp
+bra	$0028
+$0029:
+move.l	-8(a6),d0
+neg.l	d0
+move.l	d0,-8(a6)
+pea	-24(a6)
+pea	-8(a6)
+pea	-16(a6)
+bsr	_msub
+lea	12(sp),sp
+$0028:
+move.l	16(a6),-(sp)
+bsr	_xfree
+add.l	#4,sp
+move.l	16(a6),a0
+move.l	-20(a6),4(a0)
+move.l	-24(a6),d1
+move.l	d7,d0
+bsr	.mli4
+move.l	16(a6),a0
+move.l	d0,(a0)
+move.l	(sp)+,d7
+unlk	a6
+rts
+.extern _m_sub
+_m_sub:
+!Local -8 into d7
+!Local -12 into d6
+!Local -4 into d5
+!Parameter 16 into a5
+!Parameter 8 into a4
+link	a6,#-28
+movem.l	d7/d6/d5/a5/a4,-(sp)
+move.l	16(a6), a5
+move.l	8(a6), a4
+.sect	.data
+_20:
+.data4	0x6d5f7375
+.data4	0x62000000
+.sect	.text
+move.w	#1,-14(a6)
+move.l	#1,-24(a6)
+lea	-14(a6),a0
+move.l	a0,-20(a6)
+pea	_20
+move.l	(a4),-(sp)
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,4(a5)
+move.l	#0,d6
+move.l	#0,d7
+$0035:
+move.l	12(a6),a0
+cmp.l	(a0),d7
+bge	$003a
+move.l	d7,d0
+asl.l	#1,d0
+move.l	4(a4),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+add.l	d6,d0
+move.l	12(a6),a0
+move.l	d7,d1
+asl.l	#1,d1
+move.l	4(a0),a1
+add.l	d1,a1
+move.l	#0,d1
+move.w	(a1),d1
+ext.l	d1
+sub.l	d1,d0
+move.l	d0,d5
+move.l	d5,d0
+and.l	#32768,d0
+tst.l	d0
+beq	$0036
+move.l	#-1,d6
+move.l	d5,d0
+and.l	#32767,d0
+move.l	d7,d1
+asl.l	#1,d1
+move.l	4(a5),a0
+add.l	d1,a0
+move.l	d0,d1
+move.w	d1,(a0)
+bra	$0033
+$0036:
+move.l	#0,d6
+move.l	d7,d0
+asl.l	#1,d0
+move.l	4(a5),a0
+add.l	d0,a0
+move.l	d5,d0
+move.w	d0,(a0)
+$0033:
+add.l	#1,d7
+bra	$0035
+$003a:
+cmp.l	(a4),d7
+bge	$0039
+move.l	d7,d0
+asl.l	#1,d0
+move.l	4(a4),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+add.l	d6,d0
+move.l	d0,d5
+move.l	d5,d0
+and.l	#32768,d0
+tst.l	d0
+beq	$003b
+move.l	d5,d0
+and.l	#32767,d0
+move.l	d7,d1
+asl.l	#1,d1
+move.l	4(a5),a0
+add.l	d1,a0
+move.l	d0,d1
+move.w	d1,(a0)
+bra	$0038
+$003b:
+move.l	#0,d6
+move.l	d7,d0
+asl.l	#1,d0
+move.l	4(a5),a0
+add.l	d0,a0
+move.l	d5,d0
+move.w	d0,(a0)
+$0038:
+add.l	#1,d7
+bra	$003a
+$0039:
+tst.l	d6
+bge	$003d
+move.l	#0,d7
+$00310:
+cmp.l	(a4),d7
+bge	$003f
+move.l	d7,d0
+asl.l	#1,d0
+move.l	4(a5),a0
+add.l	d0,a0
+move.l	a0,-28(a6)
+move.l	-28(a6),a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+move.l	#32767,d1
+eor.l	d0,d1
+move.l	-28(a6),a0
+move.l	d1,d0
+move.w	d0,(a0)
+add.l	#1,d7
+bra	$00310
+$003f:
+move.l	(a4),(a5)
+move.l	a5,-(sp)
+pea	-24(a6)
+move.l	a5,-(sp)
+bsr	_madd
+lea	12(sp),sp
+$003d:
+move.l	(a4),d0
+sub.l	#1,d0
+move.l	d0,d7
+$00313:
+tst.l	d7
+blt	$00312
+move.l	d7,d0
+asl.l	#1,d0
+move.l	4(a5),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+tst.l	d0
+ble	$00311
+tst.l	d6
+bne	$00315
+move.l	d7,d0
+add.l	#1,d0
+move.l	d0,(a5)
+bra	$0032
+$00315:
+move.l	d7,d0
+neg.l	d0
+sub.l	#1,d0
+move.l	d0,(a5)
+bra	$0032
+$00311:
+sub.l	#1,d7
+bra	$00313
+$00312:
+move.l	4(a5),-(sp)
+bsr	_free
+add.l	#4,sp
+$0032:
+movem.l	(sp)+,d7/d6/d5/a5/a4
+unlk	a6
+rts
+.extern _msub
+_msub:
+!Local -28 into d7
+!Parameter 16 into a5
+!Parameter 12 into a4
+!Parameter 8 into a3
+link	a6,#-28
+movem.l	d7/a5/a4/a3,-(sp)
+move.l	16(a6), a5
+move.l	12(a6), a4
+move.l	8(a6), a3
+move.l	(a3),-8(a6)
+move.l	(a4),-16(a6)
+move.l	4(a3),-4(a6)
+move.l	4(a4),-12(a6)
+clr.l	-24(a6)
+move.l	#1,d7
+tst.l	-8(a6)
+blt	$0043
+tst.l	-16(a6)
+blt	$0044
+move.l	-8(a6),d0
+cmp.l	-16(a6),d0
+blt	$0045
+pea	-24(a6)
+pea	-16(a6)
+pea	-8(a6)
+bsr	_m_sub
+lea	12(sp),sp
+bra	$0048
+$0045:
+move.l	#-1,d7
+pea	-24(a6)
+pea	-8(a6)
+pea	-16(a6)
+bsr	_msub
+lea	12(sp),sp
+bra	$0048
+$0044:
+move.l	-16(a6),d0
+neg.l	d0
+move.l	d0,-16(a6)
+pea	-24(a6)
+pea	-16(a6)
+pea	-8(a6)
+bsr	_madd
+lea	12(sp),sp
+bra	$0048
+$0043:
+tst.l	-16(a6)
+bgt	$0049
+move.l	#-1,d7
+move.l	-8(a6),d0
+neg.l	d0
+move.l	d0,-8(a6)
+move.l	-16(a6),d0
+neg.l	d0
+move.l	d0,-16(a6)
+pea	-24(a6)
+pea	-8(a6)
+pea	-16(a6)
+bsr	_msub
+lea	12(sp),sp
+bra	$0048
+$0049:
+move.l	-8(a6),d0
+neg.l	d0
+move.l	d0,-8(a6)
+pea	-24(a6)
+pea	-16(a6)
+pea	-8(a6)
+bsr	_madd
+lea	12(sp),sp
+move.l	#-1,d7
+$0048:
+move.l	a3,d0
+cmp.l	a5,d0
+bne	$004b
+tst.l	-8(a6)
+beq	$004b
+move.l	a3,-(sp)
+bsr	_xfree
+add.l	#4,sp
+bra	$004c
+$004b:
+move.l	a4,d0
+cmp.l	a5,d0
+bne	$004d
+tst.l	-16(a6)
+beq	$004d
+move.l	a4,-(sp)
+bsr	_xfree
+add.l	#4,sp
+bra	$004c
+$004d:
+move.l	a5,-(sp)
+bsr	_xfree
+add.l	#4,sp
+$004c:
+move.l	-20(a6),4(a5)
+move.l	-24(a6),d1
+move.l	d7,d0
+bsr	.mli4
+move.l	d0,(a5)
+movem.l	(sp)+,d7/a5/a4/a3
+unlk	a6
+rts
+!<ar:util.s              3502>!
+.define _xfree
+.define _itom
+.define _dummy
+.define _mcmp
+.define _move
+.define _fatal
+.define _mcan
+.define _xalloc
+.extern _move
+.sect	.text
+_move:
+!Local -4 into d7
+!Local -8 into d6
+!Parameter 12 into a5
+link	a6,#-8
+movem.l	d7/d6/a5,-(sp)
+move.l	12(a6), a5
+.sect	.data
+_22:
+.data4	0x6d6f7665
+.data4	0x0
+.sect	.text
+move.l	a5,-(sp)
+bsr	_xfree
+add.l	#4,sp
+move.l	8(a6),a0
+move.l	(a0),(a5)
+move.l	8(a6),a0
+move.l	8(a6),a1
+move.l	(a1),d7
+tst.l	(a0)
+bge	$0013
+neg.l	d7
+$0013:
+tst.l	d7
+beq	$0012
+pea	_22
+move.l	d7,-(sp)
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,4(a5)
+move.l	#0,d6
+$0017:
+cmp.l	d7,d6
+bge	$0012
+move.l	8(a6),a0
+move.l	d6,d0
+asl.l	#1,d0
+move.l	4(a0),a1
+add.l	d0,a1
+move.l	d6,d0
+asl.l	#1,d0
+move.l	4(a5),a0
+add.l	d0,a0
+move.w	(a1),(a0)
+add.l	#1,d6
+bra	$0017
+$0012:
+movem.l	(sp)+,d7/d6/a5
+unlk	a6
+rts
+.extern _dummy
+_dummy:
+link	a6,#-0
+unlk	a6
+rts
+.extern _xalloc
+_xalloc:
+!Local -4 into a5
+link	a6,#-4
+move.l	a5,-(sp)
+.sect	.data
+_25:
+.data4	0x6d703a20
+.data4	0x6e6f2066
+.data4	0x72656520
+.data4	0x73706163
+.data4	0x65000000
+.sect	.text
+move.l	#1,d0
+move.l	8(a6),d1
+asl.l	d0,d1
+add.l	#4,d1
+move.l	d1,-(sp)
+bsr	_malloc
+add.l	#4,sp
+move.l	d0,a5
+move.l	a5,d0
+tst.l	d0
+beq	$0033
+move.l	a5,-(sp)
+bra	$0031
+$0033:
+pea	_25
+bsr	_fatal
+add.l	#4,sp
+clr.l	-(sp)
+$0031:
+move.l	(sp)+,d0
+move.l	(sp)+,a5
+unlk	a6
+rts
+.extern _fatal
+_fatal:
+link	a6,#-0
+.sect	.data
+_27:
+.data4	0x25730a00
+.sect	.text
+move.l	8(a6),-(sp)
+pea	_27
+pea	__iob+32
+bsr	_fprintf
+lea	12(sp),sp
+pea	__iob+16
+bsr	_fflush
+add.l	#4,sp
+pea	2
+bsr	_sleep
+add.l	#4,sp
+bsr	_abort
+unlk	a6
+rts
+.extern _xfree
+_xfree:
+link	a6,#-0
+move.l	8(a6),a0
+tst.l	(a0)
+beq	$0052
+move.l	8(a6),a0
+move.l	4(a0),-(sp)
+bsr	_free
+add.l	#4,sp
+move.l	8(a6),a0
+clr.l	(a0)
+$0052:
+unlk	a6
+rts
+.extern _mcan
+_mcan:
+!Local -8 into d7
+!Local -4 into d6
+!Parameter 8 into a5
+link	a6,#-8
+movem.l	d7/d6/a5,-(sp)
+move.l	8(a6), a5
+move.l	(a5),d6
+beq	$0062
+tst.l	d6
+bge	$0064
+neg.l	d6
+$0064:
+move.l	d6,d7
+$0067:
+tst.l	d7
+ble	$0066
+move.l	d7,d0
+asl.l	#1,d0
+sub.l	#2,d0
+move.l	4(a5),a0
+add.l	d0,a0
+move.l	#0,d0
+move.w	(a0),d0
+ext.l	d0
+tst.l	d0
+bne	$0066
+sub.l	#1,d7
+bra	$0067
+$0066:
+cmp.l	d6,d7
+beq	$0062
+tst.l	d7
+bne	$0069
+move.l	a5,-(sp)
+bsr	_xfree
+add.l	#4,sp
+bra	$0062
+$0069:
+tst.l	(a5)
+ble	$006a
+move.l	d7,(a5)
+bra	$0062
+$006a:
+move.l	d7,d0
+neg.l	d0
+move.l	d0,(a5)
+$0062:
+movem.l	(sp)+,d7/d6/a5
+unlk	a6
+rts
+.extern _itom
+_itom:
+!Parameter 8 into d7
+!Local -4 into a5
+link	a6,#-4
+movem.l	d7/a5,-(sp)
+move.l	8(a6), d7
+.sect	.data
+_33:
+.data4	0x69746f6d
+.data4	0x0
+_34:
+.data4	0x69746f6d
+.data4	0x31000000
+_35:
+.data4	0x69746f6d
+.data4	0x32000000
+.sect	.text
+pea	_33
+pea	2
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,a5
+tst.l	d7
+ble	$0073
+move.l	#1,(a5)
+pea	_34
+pea	1
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,4(a5)
+move.l	4(a5),a0
+move.l	d7,d0
+move.w	d0,(a0)
+move.l	a5,-(sp)
+bra	$0071
+$0073:
+tst.l	d7
+bge	$0074
+move.l	#-1,(a5)
+pea	_35
+pea	1
+bsr	_xalloc
+add.l	#8,sp
+move.l	d0,4(a5)
+move.l	d7,d0
+neg.l	d0
+move.l	4(a5),a0
+move.l	d0,d1
+move.w	d1,(a0)
+move.l	a5,-(sp)
+bra	$0071
+$0074:
+clr.l	(a5)
+move.l	a5,-(sp)
+$0071:
+move.l	(sp)+,d0
+movem.l	(sp)+,d7/a5
+unlk	a6
+rts
+.extern _mcmp
+_mcmp:
+!Local -12 into d7
+link	a6,#-12
+move.l	d7,-(sp)
+move.l	8(a6),a0
+move.l	12(a6),a1
+move.l	(a0),d0
+cmp.l	(a1),d0
+beq	$0083
+move.l	8(a6),a0
+move.l	12(a6),a1
+move.l	(a0),d0
+sub.l	(a1),d0
+move.l	d0,-(sp)
+bra	$0081
+$0083:
+clr.l	-8(a6)
+pea	-8(a6)
+move.l	12(a6),-(sp)
+move.l	8(a6),-(sp)
+bsr	_msub
+lea	12(sp),sp
+move.l	-8(a6),d7
+pea	-8(a6)
+bsr	_xfree
+add.l	#4,sp
+move.l	d7,-(sp)
+$0081:
+move.l	(sp)+,d0
+move.l	(sp)+,d7
+unlk	a6
+rts

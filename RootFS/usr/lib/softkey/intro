@@ -1,0 +1,445 @@
+-	@(#)skdef.cpp	1.2
+l	start
+p s	"--> select a topic you want help about "
+t
+You can select the actions shown in the boxes below by entering a particular se-
+quence on your keyboard.
+
+On a terminal having at least eight function keys, this should be  the  function
+key with the number indicated in the desired box (except on PM4499).
+
+On terminals with a numeric keypad but less than eight function  keys,  use  the
+key of the numeric keypad with this number (also on PM4499).
+
+On all other terminals, you should hit two keys: first hit the "escape" key, and
+next hit the number key with the number indicated in the desired box.
+
+If your terminal does have none of these possibilities  (function  key,  numeric
+keypad  or  "escape" key followed by number key), it isn't suitable for use with
+this softkey package.  Note that sometimes an "escape" key may not be labeled as
+such.   Consult  the manual of your terminal if necessary.  Look for a key which
+emits the single ascii character with hexadecimal value 1B.
+.
+h e
+a s 1	terminal usage "" j p termerase
+a s 2	files "" "" j p files
+a s 3	invoca- tion "" j p invocsh
+a s 4	keyboard assign. "" j p strstart
+--------
+l	termerase
+i	nextprompt
+t
+There are two ways to stop the softkey package immediately: hit the  delete  key
+or hit control-D.  You get back to the same state as just before you started the
+softkey package.
+
+If the screen has been garbled for some reason, you can have it redrawn by  hit-
+ting control-L.
+
+Undoing the effect of an erroneous key stroke can be  achieved  by  hitting  the
+backspace  key  (or control-H if your terminal lacks a dedicated backspace key).
+It will restore the previous state of the screen.
+
+You can get back faster by hitting the '@' key to get rid of the command you are
+currently building.  Hit it another time to get back at the starting point.
+
+The functioning of the backspace and '@' keys assumes a default setting of these
+keys.   If  they don't work as you expect (unless the settings have been changed
+explicitly this is unlikely) get help from an expert.
+.
+h e
+a f 8	next page "" j p termsave
+--------
+l       termsave
+i	nextprompt
+t
+After a command has been executed the softkey  package  returns  to  an  initial
+state in which a new command can be build.  Sometimes it may be desirable howev-
+er to get back the previous command, especcially if it didn't give  the  desired
+result and you want to reissue it after having changed it.  In this case you can
+type control-Y to restore the state of the softkey program prior to  the  execu-
+tion  of  the  command.  Also if you issued a kill command (the '@' key) you can
+use control-Y to restore the state prior to the kill command.
+
+There is also an explicit way to save the state of the program  for  later  res-
+toration  by control-Y.  This is achieved by typing control-Z.  If at some point
+you are not sure how to proceed, you can save the state by typing control-Z  and
+then  explore  several  possibilities  for continuation.  When you decide that a
+path you followed doesn't lead to the desired command, you can get back  quickly
+using control-Y.
+
+
+
+
+.
+h e
+a f 8	next page "" j p termarrow
+--------
+l	termarrow
+p s	"--> select any softkey "
+t
+The last two keys having a special function are the left and right pointing cur-
+sor  control  keys.  Sometimes more softkeys are available than can be displayed
+in the eight boxes below.  In this case a left arrow appears at the left of  the
+first  box.   Hitting the left pointing cursor control key then shifts the soft-
+keys to the left.  A new softkey appears on  the  screen  while  the  first  one
+disappears.
+
+This effect can be reversed.  If a right arrow appears to the right of the  last
+box,  hitting  the  right pointing cursor control key shifts the softkeys to the
+right.
+
+You can repeat the usage of the cursor control keys as long as the arrows are on
+the screen.
+
+Not all softkeys will move when shifting is done.  Keys that should  be  present
+all the time such as "help" are not shiftable.
+
+Hit the "shift example" softkey to try out the shift facility.
+.
+h e
+a s 1	shift example "" j p shift
+a f 8	next page "" j p termsum
+--------
+l	termsum
+i	backprompt
+t
+A summary of the use of your terminal:
+
+- function key or                 Select the action displayed in the
+  numeric keypad key or           corresponding box.
+  'escape' + number
+
+- 'delete' or control-D           Exit from the softkey program.
+
+- control-L                       Refresh screen.
+
+- 'backspace' or control-H        Restore previous screen.
+
+- '@'                             Erase command being built or get back to
+                                  starting point.
+
+- control-Y ; control-Z           Restore state; save state.
+
+- left (right) arrow key          Shift softkeys left (right).
+.
+h e
+a f 8	"no more" info "" k
+--------
+l	shift
+p s	"--> select softkey, arrow key or backspace "
+t
+Try the effect of the arrow keys.
+
+When you get bored, return to the previous screen by means of the backspace key.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.
+h e
+a s 1	first key "you just hit the first shiftable key" h s 1
+a s 2	second key "you just hit the second shiftable key" h s 2
+a s 3	third key "you just hit the third shiftable key" h s 3
+a s 4	fourth key "you just hit the fourth shiftable key" h s 4
+a s 5	fifth key "you just hit the fifth shiftable key" h s 5 
+a s 6	sixth key "you just hit the sixth shiftable key" h s 6
+a s 7	seventh key "you just hit the seventh shiftable key" h s 7
+a s 8	eighth key "you just hit the eighth shiftable key" h s 8
+a s 9	ninth key "you just hit the ninth shiftable key" h s 9
+a s 10	tenth key "you just hit the tenth shiftable key" h s 10 
+a f 8	"this one" "is fixed" "you just hit a not shiftable key" h f 8
+--------
+l	files
+i	nextprompt
+t
+Data stored on the disk(s) of this development system  is  organised  in  files.
+For example a file can be the source text of a program module, a piece of object
+code, the input or output of a program etc.  Some files are  readable  by  users
+(source texts, documentation files) while others are intended to be read by pro-
+grams or the UNIX kernel (object files, executable load modules).
+
+Files are grouped together in directories.  Each user has a private directory in
+which  his/her files are stored.  This is the HOME directory.  Other directories
+are system directories containing load modules of command  programs,  compilers,
+debuggers, libraries etc.
+
+Directories can also contain other  directories.   These  are  called  subdirec-
+tories.   A user can create subdirectories in his HOME directory and store files
+in those subdirectories.  This keeps the set of files more managable.
+
+
+
+
+.
+h e
+a f 8	next page "" j p dirs
+--------
+l	dirs
+i	backprompt
+t
+At any moment there is one directory called your "working directory".  Initially
+your  HOME  directory is also your working directory.  You can refer to files in
+your working directory by stating their names only.  Files in subdirectories can
+be referred to by concatenating the name of the subdirectory, a '/' and the name
+of the file in the subdirectory.  If you mainly use files in a subdirectory, you
+can also issue a command to make that subdirectory your working directory.  Sub-
+sequently you can refer to the files in it again by only stating their names.
+
+Your HOME directory is a subdirectory of another directory itself.  In the whole
+file  system there is only one directory that is not a subdirectory of any other
+directory.  It can be referred to by a single  '/'.   It  is  called  the  "root
+directory".   If  a  reference to a file (or a directory) starts with a '/', the
+starting point for looking up that file is not your working directory.   Instead
+the  root directory is taken as the starting point.  From the root directory you
+can create a path to any file or directory in the system.  For instance if  your
+login  name  is  "charlie", the file named ".profile" in your HOME directory has
+the path name "/usr/charlie/.profile".
+.
+h e
+a f 8	"no more" info "" k
+--------
+l	invocsh
+i	nextprompt
+t
+When the softkey system is invoked from the shell as you probably did  to  start
+this introductory session, the invocation sequence is:
+
+        sk <name> <carriage return>
+
+In the case of the introductory text, <name> is  filled  out  as  "intro".   The
+<name>  construction is optional.  If it is left out, you get the softkey system
+running with the support for building UNIX commands and development tool invoca-
+tions.
+
+The support for building UNIX commands does not cover  all  existing  UNIX  com-
+mands,  nor  does it cover all options of the supported commands.  The selection
+made is intended to be useful for users with little experience.  Of course  this
+is somewhat arbitrary.
+
+
+
+
+.
+h e
+a f 8	next page "" j p invocdeb
+--------
+l	invocdeb
+i	backprompt
+t
+The softkey system also supports the interaction with most of our debug  proces-
+sors.   In  this  case  the system helps you to build only one debugger command.
+After this has been sent  to  the  debugger,  the  normal  debugger  interaction
+resumes.  Once you have started a debug processor you can start the softkey sys-
+tem by typing a tilde:
+
+        ~
+
+The tilde should not be followed by a carriage return and it is  not  echoed  to
+your  screen.  The first time you have to wait a few seconds to allow the system
+to be loaded.  Subsequent usage of '~' usually gives a much faster response.
+
+NOTE: The '~' should only be typed after a fresh debugger prompt  has  appeared.
+This is because the command you built with the softkeys is inserted at the loca-
+tion the cursor has when you type the '~'.  Problems arise if  other  characters
+are already on that line.
+
+
+.
+h e
+a f 8	"no more" info "" k
+--------
+l	strstart
+i	nextprompt
+t
+The following screens give somewhat more advanced information.  They explain how
+you  can change the assignation of softkey system functions to keys on your key-
+board from their default values.
+
+Some knowledge of  the  shell  and  the  terminal  capability  description  file
+"/etc/termcap" is helpful when you want to do this.
+
+Information about the shell and "/etc/termcap" can be found in the  User  Manual
+Vol II, sections sh(1) and termcap(5).
+
+The example presented in the following screens shows how you can select usage of
+the  function keys instead of the numeric keypad on the terminal PM4499.  If you
+want to use this feature, you can install it automatically by selecting the  key
+marked  'PM4499  F-keys' below.  It will be effective from the next time you log
+in.  Users who get the message drawing attention to the softkeys upon login  al-
+ready have this feature installed.
+
+
+.
+h e
+a s 1	PM4499 F-keys "" c s " " , e s 1 , j S profile
+a f 8	next page "" j p str
+--------
+l	profile
+p s	"--> select any softkey "
+t
+The command shown below installs the PM4499 function key  feature.   Select  the
+"execute"  key  if  you want to run it, or the "back" key if you decide that you
+don't want it to be run.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.
+h e
+c r \
+"cd $HOME; grep -s SOFTKEYS .profile || cat /usr/lib/skprofile >> .profile"
+a s 1	execute "" "" x , k
+a s 2	back "" ""  k
+--------
+l	str
+i	nextprompt
+t
+After invocation, the softkey system looks for a variable named SOFTKEYS in  the
+environment  it gets from the shell.  By means of this variable, the assignation
+of softkey system functions to keys on your keyboard can be changed from the de-
+fault.   SOFTKEYS  is  a string variable in the style of the terminal capability
+description file "/etc/termcap".  See the User Manual VolII,  termcap(5)  for  a
+description of this file.  The assignment of the string to the SOFTKEYS variable
+looks like:
+
+        SOFTKEYS=<string>
+        export SOFTKEYS
+
+The <string> is a sequence of entries separated by colons.  Each entry  has  the
+form:
+
+        <two-character entry name>=<entry value>
+
+See the next page for an example.
+.
+h e
+a f 8	next page "" j p strxmp
+--------
+l	strxmp
+i	nextprompt
+t
+As an example we give a sequence for the terminal PM4499.  By default the  soft-
+key system uses the numeric keypad of this terminal because of the peculiar ord-
+ering of the function keys on the keyboard, which is F5, F6, F7, F8, F1, F2, F3,
+F4.  If you want to use the function keys and also have the ordering of the keys
+reflected by the ordering of the boxes, the assignment to SOFTKEYS  should  look
+as follows:
+
+SOFTKEYS=\ 
+':KM=56781234:k1=\EOT:k2=\EOU:k3=\EOV:k4=\EOW:k5=\EOP:k6=\EOQ:k7=\EOR:k8=\EOS'
+export SOFTKEYS
+
+The sequence "\E" should be typed literally, but it represents an "escape" char-
+acter.   The  string  "KM=56781234" denotes that the boxes are labeled this way.
+The '5' is the label for the first box, etc.  The string "k1=\EOT" denotes  that
+the  character  sequence  associated with the first box is 'escape', followed by
+"OT".  This is the character sequence issued by the terminal when  the  leftmost
+function key F5 is hit.
+The next page tells you when you should set the SOFTKEYS variable.
+.
+h e
+a f 8	next page "" j p strasg
+--------
+l	strasg
+i	nextprompt
+t
+The commands to set the SOFTKEYS variable should be typed BEFORE you  start  the
+softkey  system,  because they should be directed to the login shell.  The shell
+offers a mechanism to do this automatically, when you log in.  To achieve  this,
+put the commands into a file named ".profile" in your HOME directory.
+
+More information about ".profile" and the assignment of variables can  be  found
+in the User Manual Vol II, sh(1).
+
+The last two screens of this explanation gives a list of the entries that may be
+present in SOFTKEYS.
+
+
+
+
+
+
+
+
+.
+h e
+a f 8	next page "" j p strlist1
+--------
+l	strlist1
+i	nextprompt
+t
+KM          An eight-character string specifying the way the boxes should be la-
+            beled (default: KM=12345678)
+ks          A character sequence which is sent to the terminal before  input  is
+            read.   In  "/etc/termcap"  this  is  the  string to put the numeric
+            keypad of the terminal in application-mode.
+ke          A character sequence which is sent to the terminal  to  reverse  the
+            effect  of  ks.   In  "/etc/termcap"  this  is the string to put the
+            numeric keypad of the terminal in numeric-mode.
+k1 to k8    The character sequences to start the actions displayed in the  eight
+            boxes.  In "/etc/termcap" these eight variables denote the character
+            sequences issued by the function keys, if present.  If they are  de-
+            fined in SOFTKEYS, this overrides the definitions in "/etc/termcap".
+            If they are not defined in either SOFTKEYS  or  "/etc/termcap",  the
+            default  setting depends on the presence of a definition for ks.  If
+            such a definition is present the system assumes  that  the  terminal
+            has  an ANSI numeric keypad, and k1 to k8 are set accordingly.  Oth-
+            erwise        the        following        definition        applies:
+            k1=\E1:k2=\E2:k3=\E3:k4=\E4:k5=\E5:k6=\E6:k7=\E7:k8=\E8.
+.
+h e
+a f 8	next page "" j p strlist2
+--------
+l	strlist2
+i	backprompt
+t
+kl          The character sequence associated with the shift-left function.   In
+            "/etc/termcap"  this  denotes  the  character sequence issued by the
+            cursor-left key.
+kr          The character sequence associated with the shift-right function.  In
+            "/etc/termcap"  this  denotes  the  character sequence issued by the
+            cursor-right key.
+
+
+
+
+
+
+
+
+
+
+
+
+.
+h e
+a f 8	"no more" info "" k
+--------
+l	nextprompt
+p s	"--> select softkey to get next page "
+--------
+l	backprompt
+p s	"--> select softkey to get back to start point "
+--------
+q

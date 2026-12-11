@@ -1,0 +1,4 @@
+This error message indicates that the editor received an end-of-file
+indication from you at a time when it was expecting more text.  This
+is usually the result of having the CTRL key down at the same time
+as you hit some other key.

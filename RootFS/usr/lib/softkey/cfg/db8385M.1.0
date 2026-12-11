@@ -1,0 +1,5 @@
+-	@(#)db8385M.1.0	1.2
+a s X \
+	em8051 "" \
+	"invoke the emulation processor for the 8051 (PM8385M)" \
+	c s em8051 , j s deb

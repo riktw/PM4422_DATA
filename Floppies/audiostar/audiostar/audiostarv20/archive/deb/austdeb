@@ -1,0 +1,32 @@
+debdir=$aust.v20/deb
+case $# in
+0) load='';
+   cd $debdir;;
+1) debfile=`basename $1 :m`;
+   cd $debdir/$debfile
+   load="load $debfile";;
+*) echo 'Usage: austdeb debugfile';
+   exit 1;;
+esac
+case $# in
+1) if test ! -r "$debfile":m
+   then
+	echo "austdeb: cannot read $debfile":m
+	exit 1
+   fi;;
+esac
+TERMCAP=$debdir/termcap
+PMDSCAP=$debdir/pmdscap
+export PMDSCAP
+export TERMCAP
+deb68010<<!
+mode sp
+me word
+mreset
+map all 0 3fff emem
+$load
+map all 0 3fff emem rom
+me byte
+clock proto
+reg off
+!

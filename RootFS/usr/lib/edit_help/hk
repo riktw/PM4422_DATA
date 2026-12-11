@@ -1,0 +1,6 @@
+The 'k' command marks the current line (or the line given as an address)
+for future reference.  The line is marked with a one-letter name, which
+must immediately follow the 'k'.
+
+A marked line can be addressed by typing a single quote (') followed by
+the one-letter mark name.

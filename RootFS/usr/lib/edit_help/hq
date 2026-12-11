@@ -1,0 +1,4 @@
+The 'q' command ends an editing session.  It does not automatically save
+the text, but will complain if the text has been altered but not saved.
+If you 'q' again immediately after such a complaint, the editor will obey,
+silently.

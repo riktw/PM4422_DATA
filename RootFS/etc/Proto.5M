@@ -1,0 +1,136 @@
+/dev/null
+9248 2952
+d--755 3 0
+.profile	---644 0 0 /.profile
+bin	d--755 3 0
+	sh	---555 3 0 /bin/sh
+	ls	---555 3 0 /bin/ls
+	cat	---555 3 0 /bin/cat
+	cp	---555 3 0 /bin/cp
+	cmp	---555 3 0 /bin/cmp
+	echo	---555 3 0 /bin/echo
+	grep	---555 3 0 /bin/grep
+	pwd	---555 3 0 /bin/pwd
+	mkdir	-u-555 0 0 /bin/mkdir
+	date	---555 3 0 /bin/date
+	test	---555 3 0 /bin/test
+	copy	---555 3 0 /bin/copy
+	fsck	---555 3 0 /bin/fsck
+	sync	---555 3 0 /bin/sync
+	stty	---555 3 0 /bin/stty
+	tar	---555 3 0 /bin/tar
+	login	-u-555 0 0 /bin/login
+	$
+dev	d--755 3 0
+	dsk0	b--666 0 0 0 0
+	dsk0.48	b--666 0 0 0 0
+	dsk1	b--600 0 0 0 1
+	dsk1.1	b--600 0 0 0 9
+	dsk1.2	b--600 0 0 0 17
+	dsk2	b--600 0 0 0 2
+	dsk2.1	b--600 0 0 0 10
+	dsk2.2	b--600 0 0 0 18
+	dsk3	b--600 0 0 0 3
+	dsk3.1	b--600 0 0 0 11
+	dsk3.2	b--600 0 0 0 19
+	console	c--622 0 0 0 0
+	mem	c--600 0 0 1 0
+	kmem	c--600 0 0 1 1
+	null	c--666 0 0 1 2
+	tty	c--666 0 0 2 0
+	rdsk0	c--666 0 0 3 0
+	rdsk0.48	c--666 0 0 3 0
+	rdsk1	c--600 0 0 3 1
+	rdsk1.1	c--600 0 0 3 9
+	rdsk1.2	c--600 0 0 3 17
+	rdsk2	c--600 0 0 3 2
+	rdsk2.1	c--600 0 0 3 10
+	rdsk2.2	c--600 0 0 3 18
+	rdsk3	c--600 0 0 3 3
+	rdsk3.1	c--600 0 0 3 11
+	rdsk3.2	c--600 0 0 3 19
+	nrstr	c--666 0 0 4 128
+	nstr	b--666 0 0 1 128
+	rstr	c--666 0 0 4 0
+	str	b--666 0 0 1 0
+	swap	b--600 0 0 0 9
+	tcb00	c--666 0 0 5 0
+	tcb01	c--666 0 0 5 1
+	tcb02	c--666 0 0 5 2
+	tcb03	c--666 0 0 5 3
+	tcb04	c--666 0 0 5 4
+	tcb05	c--666 0 0 5 5
+	tty00	c--622 0 0 6 0
+	tty01	c--622 0 0 6 1
+	tty02	c--622 0 0 6 2
+	tty03	c--622 0 0 6 3
+	tty04	c--622 0 0 6 4
+	tty05	c--622 0 0 6 5
+	lp	c--222 0 0 7 0
+	d0	c--666 0 0 8 0
+	d1	c--666 0 0 8 1
+	d2	c--666 0 0 8 2
+	d3	c--666 0 0 8 3
+	s0	c--666 0 0 9 0
+	s1	c--666 0 0 9 1
+	s2	c--666 0 0 9 2
+	$
+etc	d--755 3 0
+	CONFIG	---444 3 0 /etc/CONFIG
+	Proto.5M	---444 3 0 /etc/Proto.5M
+	Proto.20M	---444 3 0 /etc/Proto.20M
+	Step_1	---555 3 0 /etc/Step_1
+	Step_2	---555 3 0 /etc/Step_2
+	checklist	---444 3 0 /etc/checklist
+	getty	---555 3 0 /etc/getty
+	gettytable	---444 3 0 /etc/gettytable
+	init	---544 3 0 /etc/init
+	mkfs	---555 3 0 /etc/mkfs
+	mknod	---555 3 0 /etc/mknod
+	mount	---544 3 0 /etc/mount
+	mtab	---444 0 0 /etc/mtab
+	passwd	---444 0 0 /etc/passwd
+	rc	---444 3 0 /etc/rc
+	ttys	---444 3 0 /etc/ttys
+	umount	---544 3 0 /etc/umount
+	update	---555 3 0 /etc/update
+	$
+lost+found	d--777 1 1
+	$
+mnt	d--755 3 0
+	$
+stand	d--755 3 0
+	block0	---444 3 0 /stand/block0
+	format	---444 3 0 /stand/format
+	$
+tmp	d--777 1 1
+	$
+unix	---444 3 0 /unix
+usr	d--755 3 0
+	adm	d--755 3 0
+		messages	---644 1 1 /dev/null
+		msgbuf	---644 1 1 /dev/null
+		patchunix	---555 3 0 /usr/adm/patchunix
+		$
+	bin	d--755 3 0
+		$
+	tmp	d--777 1 1
+		$
+	lib	d--755 3 0
+		$
+	spool	d--755 3 0
+		lpd	d--777 1 1
+			$
+		at	d--777 1 1
+			past	d--777 1 1
+				$
+			$
+		mail	d--777 1 1
+			$
+		secretmail	d--777 1 1
+			notice		---444 1 1 /usr/spool/secretmail/notice
+				$
+			$
+		$
+	$
+$

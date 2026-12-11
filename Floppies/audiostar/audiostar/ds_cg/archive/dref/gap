@@ -1,0 +1,3 @@
+c/c5/f5a94.c:	ea0d4=arg;
+c/c5/f5cb6.c:		fprintf(ostream,".symb\t'',%ld,%d\n",-ea0d4,sdc_gap);
+c/c5/f5cb6.c:	fprintf(ostream,"link\ta6,#-%ld\n",ea0d4);

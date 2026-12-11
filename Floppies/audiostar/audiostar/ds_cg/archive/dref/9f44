@@ -1,0 +1,8 @@
+c/c4/f4e2a.c:extern int e9c3c,e9f44;
+c/c4/f4e2a.c:	e9f44=e9c3c;
+c/c4/f4ee4.c:/*extern int e0f40,e9c38,e9c3c,e9c40,e9c44,e9f44,e1500;
+c/c4/f4ee4.c:			sprintf(a5,"%.*s",e9f44,e9c44);
+c/c5/f50ec.c:			sprintf(a5,"%.*s",e9f44,e9c44);
+c/c5/f5170.c:	ea04c=e9f44;
+c/c5/f5392.c:		for (d7=0; d7<e9f44; d7++)
+c/c5/f5392.c:		return(e9f44);

@@ -1,0 +1,5 @@
+c/c2/f2786.c:            result.e_att.ai=ead68[node->ex_lnode].t_att[2].ai & 0xffff;
+c/c2/f2786.c:            result.e_att.ai=ead68[node->ex_lnode].t_att[2].ai << 16;
+c/c6/f6f7c.c:	ead68=e24dc;
+c/c7/f7fe4.c:	arg->p04ec=ead68;
+c/c8/f80ce.c:	ead68=arg->p04ec;

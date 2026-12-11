@@ -1,0 +1,60 @@
+echo '
+This procedure should only be run to set up a new file system on the
+Winchester disk in the main cabinet (/dev/dsk1.2).
+The system should be booted from the first PM8491M SYSTEM floppy disk.
+
+NOTE: the current contents of the Winchester disk will be erased!
+'
+
+ERR='
+System not booted from floppy or booted from wrong floppy.
+Boot the system from the first PM8491M SYSTEM floppy disk.
+'
+
+test -r /COPY || {
+	echo $ERR; exit 1
+}
+
+PM=''
+eval `(read x; echo $x) < /COPY`
+case "$PM" in
+"PM8491M "*" SYSTEM 1")
+	;;
+*)
+	echo $ERR; exit 1
+	;;
+esac
+	
+echo -n 'Hit y if you are sure that you want to overwrite /dev/dsk1.2 : '
+read x
+case "$x" in
+y)
+	;;
+*)
+	exit 1
+	;;
+esac
+
+while :
+do
+	echo -n 'size of disk (5/20): '
+	read i
+	case "$i" in
+	5|20)	break;;
+	esac
+done
+set -ex
+cd /
+/etc/mkfs /dev/dsk1.2 /etc/Proto.${i}M
+fsck /dev/dsk1.2
+:
+:
+: adapt CONFIG
+/etc/mount /dev/dsk1.2 /mnt
+echo $PM `date -r`>>/mnt/etc/CONFIG
+: no umount because it cannot update /etc/mtab
+sync
+echo '
+You now have to reboot the system from /dev/dsk1.2.
+Press the IPL button on the cabinet to get into the MPROM, then type "bs".
+'

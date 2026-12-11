@@ -1,0 +1,3 @@
+#define assinclude
+#include "6551.h"
+#undef assinclude

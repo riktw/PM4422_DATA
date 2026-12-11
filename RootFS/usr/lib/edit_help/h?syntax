@@ -1,0 +1,6 @@
+This error message indicates that you have typed something that the
+editor finds totally baffling.  This often means that you are
+trying to type text without doing an 'a', 'i', or 'c' first.
+Failing this, be sure that what you have typed is really what you
+intended;  try again to be certain.  Also check the editor manual
+to be sure of the exact form of the command you are trying to use.

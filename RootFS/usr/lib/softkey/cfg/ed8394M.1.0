@@ -1,0 +1,5 @@
+-	@(#)ed8394M.1.0	1.2
+a s X \
+	screen editor \
+	"call the screen editor (PM8394M)" \
+	j p hcre

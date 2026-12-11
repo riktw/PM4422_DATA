@@ -1,0 +1,4 @@
+This error message indicates that the editor received an interrupt,
+normally caused by you hitting the RUBOUT or DELETE key.  Any editor action
+that was in progress at the time will have been interrupted, possibly
+before it could finish what it was doing.

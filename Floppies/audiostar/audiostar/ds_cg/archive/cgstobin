@@ -1,0 +1,7 @@
+hdir='/usr/ack/host'
+flags='-d1700 -o mcg'
+headers='head_em head_cc data_1.s fill_1.s data_2.s'
+files="f*.s eprocentry.s csa4.s csb4.s Csa.s Csb.s"
+tails="case.s tail_cc $hdir/tail_fp c/ca/fa1bc.s $hdir/tail_em"
+host_asld $flags $headers $files $tails 1>mcg.p
+anm -gn aa.out>anmcg

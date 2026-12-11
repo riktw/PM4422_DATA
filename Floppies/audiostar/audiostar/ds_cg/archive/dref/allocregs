@@ -1,0 +1,14 @@
+c/c0/f007c.c:					allocregs[nallreg]=lff08[d5];
+c/c0/f007c.c:					ddebmsg2("allocregs[%d]=0x%x\n",nallreg,allocregs[nallreg]);
+c/c0/f007c.c:		allocregs[nallreg]=lf9ac;
+c/c0/f007c.c:		ddebmsg2("allocregs[%d]=0x%x\n",nallreg,lf9ac);
+c/c0/f007c.c:			f7368(allocregs[d7],-1,0);
+c/c2/f2786.c:            result.e_att.ar=allocregs[node->ex_lnode-1];
+c/c6/f6148.c:			regno=allocregs[regno-1];
+c/c7/f7fe4.c:	copy(allocregs,arg->allocregs,nallreg*sizeof(int));
+c/c8/f80ce.c:	copy(arg->allocregs,allocregs,nallreg*sizeof(int));
+c/c8/f831e.c:		d6=allocregs[inp->in_info[0]];
+c/c8/f8e22.c:				lfea0[d7]=allocregs[d7];
+c/c8/f8e22.c:				allocregs[0]=a2-rstructs;
+c/c8/f8e22.c:				f7368(allocregs[0],1,0);
+c/c8/f8e22.c:				allocregs[d7]=lfea0[d7];

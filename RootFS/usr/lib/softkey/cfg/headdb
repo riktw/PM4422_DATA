@@ -1,0 +1,9 @@
+-	@(#)headdb	1.1
+-	---------- debug ----------
+l	debug
+t
+The debug processors shown below are the ones that are available on your system.
+Select one of these.
+.
+i	prompt
+i	help

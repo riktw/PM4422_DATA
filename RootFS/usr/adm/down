@@ -1,0 +1,47 @@
+: '@(#)down.sh	1.5'
+if test ! -w /etc/passwd
+then echo 'must be super-user'; exit 1
+fi
+
+s=3
+t=5
+while :
+do
+	case $1 in
+	-s)	s=1; shift; continue;;
+	-t*)	t=`expr $1 : '-t\(.*\)'`; shift; continue;;
+	esac
+	break
+done
+
+trap "mv /etc/motd.save /etc/motd;exit" 2
+
+mv /etc/motd /etc/motd.save
+cat >/etc/motd <<!
+Unix will go down in less than $t minutes.
+!
+
+/etc/wall <<!
+Unix will be dropped in $t minutes
+$*
+!
+
+if test $t -ge 2
+then
+	sleep `expr $t \* 60 - 30`
+	/etc/wall <<!
+Unix will be dropped in 30 seconds
+!
+	sleep 30
+else
+	sleep `expr $t \* 60`
+fi
+
+/etc/wall <<!
+Shutting down
+!
+
+mv /etc/motd.save /etc/motd
+>/etc/down_used
+sync
+kill -$s 1

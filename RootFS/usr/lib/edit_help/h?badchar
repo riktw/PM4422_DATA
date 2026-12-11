@@ -1,0 +1,5 @@
+This error message indicates that you attempted to use a 'z' either to
+operate on a line containing invisible characters or to insert invisible
+characters into the line.  Try 'l' on the line to find out if there are
+such characters in it.  If the invisible characters are indeed legitimate,
+you must use 's' rather than 'z' for this particular change.

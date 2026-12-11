@@ -1,0 +1,3 @@
+This error message indicates that you have asked the editor to do
+some operation on a file without specifying the file name, and the
+editor does not have a "remembered" name that it could use.

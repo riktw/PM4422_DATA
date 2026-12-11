@@ -1,0 +1,17 @@
+	Super Meester Brein wordt normaal gespeeld met 5 posities
+	en 8 cijfers (1-8). Eenvoudiger variaties kunnen worden
+	gespeeld d.m.v. minder posities en cijfers.
+	De speler kan een moeilijkheidsgraad kiezen.
+	
+	De geheime code bestaat uit iedere combinatie cijfers.
+	Twee of meer cijfers mogen hetzelfde zijn.
+	De speler moet proberen de juiste cijfers en de positie
+	van de cijfers in de geheime code te vinden.
+	
+	 '*' betekent dat een cijfer op de goede plaats staat.
+	 '+' betekent dat een cijfer goed is,maar op de verkeerde
+	     plaats staat.
+	
+	Het aantal keren, dat men mag kiezen is 12.
+	Als U wilt stoppen, type dan 's'.
+	Als U de regels wilt zien, moet U een 'r' typen.

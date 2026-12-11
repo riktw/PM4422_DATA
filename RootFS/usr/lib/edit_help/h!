@@ -1,0 +1,4 @@
+The '!' command takes the rest of the line as a Unix command, and executes
+it as if it had been typed in reply to a shell prompt.
+
+Within the command, '$1' stands for the editor's current file name.

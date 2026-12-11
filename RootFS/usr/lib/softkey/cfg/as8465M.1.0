@@ -1,0 +1,5 @@
+-	@(#)as8465M.1.0	1.2
+a s X \
+	asm2650 "" \
+	"invoke the assembler for the 2650 (PM8465M)" \
+	c s asm2650 , j s asm

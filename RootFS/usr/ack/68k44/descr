@@ -1,0 +1,95 @@
+# @(#)descr	1.10
+var	w=4
+var	p=4
+var	i=4
+var	s=2
+var	l=4
+var	f=4
+var	d=8
+var	CPU=mc68000
+var	FPLIB=tail_fp
+var	PATH={ACKDIR}/68k44
+var	ASPATH={ACKDIR}/68000
+
+name	cg
+from	.m
+to	.s
+path	{PATH}/cg
+flag	-Y* CGFLAGS={CGFLAGS?} -Y*
+flag	-f* CGFLAGS={CGFLAGS?} -f*
+args	{CGFLAGS?} <
+prop	>
+need	.e
+end
+
+name	pack
+from	.s
+to	.u
+path	{ASPATH}/pack
+flag	-M* PACKFLAGS={PACKFLAGS?} -M*
+args	{PACKFLAGS?} <
+prop	>
+prop	m
+end
+
+name	as
+from	.u
+to	.o
+path	{ASPATH}/as
+flag	-b  AS1FLAGS={AS1FLAGS?} -b
+flag	-d* AS1FLAGS={AS1FLAGS?} -d*
+flag	-M* AS1FLAGS={AS1FLAGS?} -M*
+args	{AS1FLAGS?} -o > <
+prop	a
+end
+
+name	as
+from	.s
+to	.o
+path	{ASPATH}/as
+flag	-b  AS2FLAGS={AS2FLAGS?} -b
+flag	-d* AS2FLAGS={AS2FLAGS?} -d*
+flag	-M* AS2FLAGS={AS2FLAGS?} -M*
+args	{AS2FLAGS?} -o > <
+prop	am
+end
+
+name	asld
+from	.s.a
+to	a.out
+path	{ASPATH}/asld
+flag	-l* LIBPATH={PATH}/tail_*
+flag	-f2 FPLIB=tail_fp2
+flag	-f0 FPLIB=tail_fp
+flag	-f  FPLIB=tail_fp
+args	-o > \
+	(.e:{NEED}={PATH}/head_em) \
+	(.c:{LANG}={PATH}/head_cc) \
+	(.p:{LANG}={PATH}/head_pc) \
+	< \
+	(.p:{LANG}={PATH}/tail_pc) \
+	(.c:{LANG}={PATH}/tail_cc) \
+	(.e:{NEED}={PATH}/{FPLIB?}) \
+	(.e:{NEED}={PATH}/tail_em)
+prop	Cm
+end
+
+name	ld
+from	.o
+to	a.out
+path	{ASPATH}/ld
+flag	-l* LIBPATH={PATH}/tail_*.oa
+flag	-f2 FPLIB=tail_fp2
+flag	-f0 FPLIB=tail_fp
+flag	-f  FPLIB=tail_fp
+args	-o > \
+	(.e:{NEED}={PATH}/head_em.o) \
+	(.c:{LANG}={PATH}/head_cc.o) \
+	(.p:{LANG}={PATH}/head_pc.o) \
+	< \
+	(.p:{LANG}={PATH}/tail_pc.oa) \
+	(.c:{LANG}={PATH}/tail_cc.oa) \
+	(.e:{NEED}={PATH}/{FPLIB?}.oa) \
+	(.e:{NEED}={PATH}/tail_em.oa)
+prop	Ca
+end

@@ -1,0 +1,8 @@
+c/c0/f007c.c:				a2->r_refcount -= a2->r_tcount;
+c/c0/f007c.c:				ddebmsg2("0x%x->r_refcount=0x%x\n",a2,a2->r_refcount);
+c/c7/f7368.c:	a5->r_refcount+=arg2;
+c/c7/f7368.c:	if (a5->r_refcount<0)
+c/c7/f7368.c:		assert("rp->r_refcount >= 0");
+c/c7/f73de.c:	return(rstructs[arg].r_refcount);
+c/c7/f75bc.c:		if (rp->r_refcount!=rp->r_tcount)
+c/c7/f75bc.c:			assert("rp->r_refcount==rp->r_tcount");

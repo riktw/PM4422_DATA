@@ -1,0 +1,3 @@
+This error message indicates that the list of commands you gave to
+a 'g' or 'v' command contained another 'g' or 'v' command;  the editor
+is not capable of doing this.

@@ -1,0 +1,10 @@
+A 'v' command all by itself puts the editor into full visual mode.
+
+A 'v' command followed by a pattern and by another editor command will
+execute the given editor command on every line (or every line within
+the range given as addresses) that DOES NOT match a pattern.
+The pattern is given immediately after the 'v', preceded and followed
+by '/'.  The command to be done on the non-matching lines is given following
+the second '/'.  If no command is given, the 'p' command is assumed.
+
+For help on advanced features of 'v', try typing "h vv".

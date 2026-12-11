@@ -1,0 +1,5 @@
+This error message indicates that your "ed" command contained a flag the
+editor does not understand.  The flags the editor knows about are:
+	-	"Quiet":  suppresses character counts etc.
+	-q	Used only for editor debugging.
+The editor has ignored the flag it did not understand.

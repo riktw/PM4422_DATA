@@ -1,0 +1,2 @@
+The 'E' command is identical to the 'e' command except that 'E' does
+not complain if the current text has been changed but not saved.

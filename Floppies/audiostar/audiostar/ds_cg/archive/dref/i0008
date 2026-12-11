@@ -1,0 +1,20 @@
+c/c2/f2786.c:            if (((1<<node->ex_rnode)&a3->i0008[3])==0)
+c/c2/f2786.c:            result.e_att.ai=a3->i0008[node->ex_rnode];
+c/c2/f2786.c:            return(f2786(&nodes[tokens[node->ex_lnode].i0008]));
+c/c5/f5b5a.c:	savregs[regnr].i0008=arg3;
+c/c6/f66c0.c:		a5->i0008[d7]=arg2[d7];
+c/c6/f6bc8.c:            && f8218(arg2,&e5f20[a5->i0008],a5->i000c)!=0)
+c/c7/f7740.c:	a5->i0008[0]=arg2;
+c/c7/f7740.c:	a5->i0008[1]=arg3;
+c/c7/f7740.c:	a5->i0008[2]=arg4;
+c/c7/f7740.c:	a5->i0008[3]=0;
+c/c7/f778a.c:		if (arg1->i0008[0]!=rstructs[*e8300[arg2]].i0004)
+c/c7/f778a.c:			d6=f5aa8(arg1->p0004,arg1->i0008[0],arg1->i0008[1],arg1->i0008[2],arg2);
+c/c7/f778a.c:	if (arg1->i0008[0]!=rstructs[*e8300[0]].i0004)
+c/c7/f778a.c:		d6=f5aa8(arg1->p0004,arg1->i0008[0],arg1->i0008[1],arg1->i0008[2],0);
+c/c7/f79e8.c:				a5->i0008[3]=e8300[d7][d6];
+c/c7/f79e8.c:				savereg(e58d8[rstructs[a5->i0008[3]].regnamidx],a5->p0004,a5->i0008[0]);
+c/c7/f7b06.c:			return(a5->i0008[3]);
+c/c8/f8e22.c:			if (a4->i0008>=0)
+c/c8/f8e22.c:				for (a3=e8298[a4->i0008]; *a3!=0; a3++)
+c/c8/f8e22.c:			if (a4->i0008>=0)

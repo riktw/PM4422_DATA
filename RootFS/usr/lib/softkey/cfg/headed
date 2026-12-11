@@ -1,0 +1,9 @@
+-	@(#)headed	1.1
+-	---------- edit ----------
+l	edit
+t
+The editors shown below are the ones that are available on your system.
+Select one of these.
+.
+i	prompt
+i	help

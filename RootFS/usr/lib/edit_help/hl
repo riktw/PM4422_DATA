@@ -1,0 +1,9 @@
+The 'l' command prints the current line (or the range of lines given as
+addresses) in such a way as to show strange and invisible characters
+unambiguously.  Tabs are printed as '\t', backspaces are printed
+as '\b', '\' is printed as '\\', an "invisible" character is printed
+as '\' followed by three digits, and a line ending with white space is
+followed by '\n' to show the position of the newline.  To make sure
+that the output will fit on any terminal, long lines are folded.
+
+The 'l' command may be placed on the same line after most commands.

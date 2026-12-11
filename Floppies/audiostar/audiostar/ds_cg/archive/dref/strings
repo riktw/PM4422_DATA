@@ -1,0 +1,466 @@
+s/s2/s26c2:272C	PEA	7B8@"%ld"@
+s/s2/s26c2:275E	PEA	7BC@"%ld"@
+s/s3/s3abc:3ACA	PEA	F64@"r"@
+s/s3/s3abc:3AEA	PEA	F68@"Can't open %s"@
+s/s3/s3abc:3B08	PEA	F78@"Bad format %s"@
+s/s3/s3b26:3B70	PEA	F88@"nemlines<MAXEMLINES"@
+s/s3/s3b26:3BC0	PEA	FA8@"unknown instruction byte"@
+s/s3/s3b26:3C86	PEA	100C@"t == sp_cstx"@
+s/s3/s3b26:3D0C	PEA	1028@"t == sp_cstx"@
+s/s3/s3d96:3DBC	PEA	107C@"No floating point supported"@
+s/s3/s3d96:3DCE	PEA	1098@"No table entry for %d"@
+s/s3/s3d96:3E4A	PEA	1128@"%s:"@
+s/s3/s3d96:3EA4	PEA	1130@"Unknown opcode %d"@
+s/s3/s3d96:3ED8	PEA	1184@"hol%d"@
+s/s3/s3d96:405C	PEA	118C@"bad word size"@
+s/s3/s3d96:4082	PEA	119C@"bad pinter size"@
+s/s3/s3d96:40A6	PEA	11B0@"too many parameters"@
+s/s3/s3d96:45AC	PEA	11C4@"Warning: unknown symbol class number %d; mes
+s/s3/s3d96:45FC	PEA	1350@"too many arguments in symbolic debug message"@
+s/s3/s3d96:462E	PEA	1380@"mes
+s/s3/s3d96:466A	PEA	1398@"mes
+s/s3/s3d96:46EE	PEA	13B0@"Bad type in register message"@
+s/s3/s3d96:4732	PEA	13D0@"too many parameters"@
+s/s3/s3d96:4796	PEA	13E4@".extern %s"@
+s/s3/s3d96:47E2	PEA	13F0@".extern %s"@
+s/s3/s3d96:4840	PEA	13FC@"%s:"@
+s/s3/s3d96:48B2	PEA	1404@"No table entry for %d"@
+s/s4/s48d8:48F4	PEA	1458@"unexpected
+s/s4/s48d8:491A	PEA	1468@"bad argument type %d"@
+s/s4/s4ee4:4F02	PEA	14E0@"I%03x%x"@
+s/s4/s4ee4:4F22	PEA	14E8@"_%d"@
+s/s4/s4ee4:4F42	PEA	14EC@"#%ld"@
+s/s4/s4ee4:4F76	PEA	14F4@"%.*s"@
+s/s4/s4ee4:4FC0	PEA	14FC@"%ld"@
+s/s5/s5002:5020	PEA	1550@".symb\t'%s',%ld,%d"@
+s/s5/s5002:5048	PEA	1564@",%d\n"@
+s/s5/s5078:5094	PEA	1570@".symb\t'%s',%s,%l"@
+s/s5/s5078:50BC	PEA	1584@",%d\n"@
+s/s5/s5078:50D4	PEA	158C@"\n"@
+s/s5/s50ec:5124	PEA	1590@"%.*s"@
+s/s5/s50ec:513E	PEA	1598@"_%d"@
+s/s5/s51ac:51CC	PEA	15D0@".symb\t'',.,%d,%d\n"@
+s/s5/s51e6:5210	PEA	15E4@".symb\t'',.,%d,%d\n"@
+s/s5/s522a:525A	PEA	15F8@".symb\t'%s',%ld,%d,%d\n"@
+s/s5/s5274:52B2	PEA	1610@".symb\t'%s',.,%d\n"@
+s/s5/s52cc:52EA	PEA	1624@"bad
+s/s5/s52cc:5324	PEA	1634@"%s:.space\t%ld"@
+s/s5/s52cc:537C	PEA	1644@"bad
+s/s5/s5392:53B8	PEA	1658@".data4\t%s\n"@
+s/s5/s5392:53E2	PEA	1664@".data4\t%s\n"@
+s/s5/s5392:54BC	PEA	16B4@"FALSE"
+s/s5/s54f2:!".sect\t.text"
+s/s5/s54f2:!".sect\t.data"
+s/s5/s54f2:!".sect\t.data"
+s/s5/s54f2:!".sect\t.bss"
+s/s5/s54f2:5528	PEA	16C8@"%s\n"@
+s/s5/s5542:5566	PEA	16CC@"labstr[0]==0"@
+s/s5/s559a:55BE	PEA	16E8@"part_size ==
+s/s5/s559a:55D4	PEA	1704@"%s:"@
+s/s5/s55f6:561A	PEA	170C@"part_size ==
+s/s5/s55f6:5630	PEA	1728@"%s:"@
+s/s5/s564a:5660	PEA	1730@.data4\t0x%lx\n"@
+s/s5/s5684:5698	PEA	1740@"%ld+hol%d"@
+s/s5/s56c0:5752	PEA	1758@"part_size ==
+s/s5/s57cc:57DE	PEA	17B8@"bad icon/ucon size"@
+s/s5/s57cc:57F2	PEA	17CC@".data4 %s\n"@
+s/s5/s580c:5824	PEA	17D8@".datf4 \"%s\"\n"@
+s/s5/s580c:5842	PEA	17E8@".datf8 \"%s\"\n"@
+s/s5/s580c:5860	PEA	17F8@".datf16 \"%s\"\n"@
+s/s5/s580c:5878	PEA	1808@"bad fcon size"@
+s/s5/s589a:58BA	PEA	1848@"no hardware floating point supported"@
+s/s5/s589a:58D6	PEA	1870@"illegal floating point type"@
+s/s5/s58f8:5936	PEA	18AC@".sect\t"@
+s/s5/s58f8:598E	PEA	18B4@".sect\t"@
+s/s5/s58f8:59E6	PEA	18BC@".sect\t"@
+s/s5/s58f8:5A3E	PEA	18C4@".sect\t"@
+s/s5/s58f8:5A70	PEA	18CC@"Unknown flag %s"@
+s/s5/s5b5a:5B86	PEA	1920@"regnr < NREG"@
+s/s5/s5b5a:5C06	PEA	193C@".symb\t'%s',%ld,%d\n"@
+s/s5/s5b5a:5C26	PEA	1950@"Save all regvars for nonlocal goto\n"@
+s/s5/s5b5a:5C4A	PEA	1978@"Parameter %ld into %s\n"@
+s/s5/s5b5a:5C66	PEA	1990@"Local %ld into %s\n"@
+s/s5/s5b5a:5C98	PEA	19A4@".symb\t'',%ld,%d,%d\n"@
+s/s5/s5cb6:5CE0	PEA	19B8@".symb\t'',%ld,%d\n"@
+s/s5/s5cb6:5CFC	PEA	19CC@"link\ta6,#-%ld\n"@
+s/s5/s5cb6:5D20	PEA	19DC@"movem.l\t"@
+s/s5/s5cb6:5D3E	PEA	19E8@"%s"@
+s/s5/s5cb6:5DCE	PEA	19EC"@,-(sp)"@
+s/s5/s5cb6:5E12	PEA	19F4@"move.l\t%s,-(sp)"@
+s/s5/s5cb6:5E68	PEA	1A08@"move.l\t%ld(a6), %s"@
+s/s5/s5e8c:5EA4	PEA	1A1C@"movem.l\t(sp)+,"@
+s/s5/s5e8c:5EC2	PEA	1A2C@"%s"@
+s/s5/s5e8c:5F52	PEA	1A30@"\n"@
+s/s5/s5e8c:5F9E	PEA	1A34@"move.l\t(sp)+,%s\n"@
+s/s5/s5e8c:5FBC	PEA	1A48@"unlk\ta6\n'@
+s/s5/s5e8c:5FD0	PEA	1A54@"rts\n"@
+s/s5/s5fea:6022	PEA	1A5C@".define %s\n"@
+s/s6/s6054:60B2	PEA	1AA4@"w"@
+s/s6/s6054:60D2	PEA	1AA8@"Can't create %s"@
+s/s6/s6116:6136	PEA	1AB8@"Write error on output"@
+s/s6/s6148:61C0	PEA	1AD0@"%s"@
+s/s6/s6148:6212	PEA	1AE8@"gencode.c"@
+s/s6/s6148:6218	PEA	1AD4@"tp->t_token != -1"@
+s/s6/s6148:625A	PEA	1AF4@FALSE"@
+s/s6/s6148:6278	PEA	1B08@"%ld"@
+s/s6/s6148:62A0	PEA	1B0C@"%s"@
+s/s6/s6148:62EA	PEA	1B10@"tp->t_att[fldno-1].ar>0 && tp->t_att[fldno-1].ar<NREGS"@
+s/s6/s6148:6320	PEA	1B54@"%s"@
+s/s6/s6148:6360	PEA	1B78@"%ld"@
+s/s6/s6148:6392	PEA	1B7C@"%s"@
+s/s6/s6148:63D2	PEA	1B80@"regno>=1 && regno<=nallreg"@
+s/s6/s6148:640C	PEA	1BA8@"%s"@
+s/s6/s643c:6488	PEA	1BCC@"FALSE"@
+s/s6/s643c:649C	PEA	1BE0@"%ld"@
+s/s6/s643c:64D0	PEA	1BE4@"%s"@
+s/s6/s643c:64EC	PEA	1BE8@"%s"@
+s/s6/s6536:6570	PEA	1C0C@"tdp->t_format != -1"@
+s/s6/s6536:65D6	PEA	1C2C@"c>0 && c<=TOKENSIZE"@
+s/s6/s6536:6608	PEA	1C4C@"FALSE"@
+s/s6/s6536:6626	PEA	1C60@"%ld"@
+s/s6/s6536:664E	PEA	1C64@"%s"@
+s/s6/s6536:668E	PEA	1C68@"%s"@
+s/s6/s696c:6ADE	PEA	1CBC@"Unknown flag %c"@
+s/s6/s6bc8:6D5E	PEA	1D48@"rp->r_contents.t_token >
+s/s6/s6bc8:6ED0	PEA	1D6C@"mp<moves+NMOVES"@
+s/s6/s6f7c:710E	PEA	1D90@"Matched:"@
+s/s6/s6f7c:7144	PEA	1D9C@" %3.3s"@
+s/s6/s6f7c:715E	PEA	1DA4@"\n"@
+s/s7/s7368:73C6	PEA	1DF0@"rp->r_refcount >=
+s/s7/s75bc:75F8	PEA	1E0C@"rp->r_tcount==0"@
+s/s7/s75bc:771C	PEA	1E24@"rp->r_refcount==rp->r_tcount"@
+s/s7/s7c3c:7C52	PEA	1E94@"String table overflow"@
+s/s7/s7c90:7CB2	PEA	1EAC@"*p1 != *p2"@
+s/s7/s7cec:7E44	PEA	1EC4@"tp->t_token != -1"@
+s/s8/s81bc:81EC	PEA	1EEC@"sizeof(short)==2 && (nbytes&1)==0"@
+s/s8/s831e:837A	PEA	1F20@"FALSE"@
+s/s8/s831e:83F0	PEA	1F30@"tokens[tp->t_token].t_type[inp->in_info[1]-1] ==
+s/s8/s831e:8472	PEA	1F70@"i>0"@
+s/s8/s831e:84F8	PEA	1F7C@"tokens[token->t_token].t_type[i]==0"@
+s/s8/s831e:857E	PEA	1FA8@"tokens[token->t_token].t_type[i]==result.e_typ"@
+s/s8/s85ea:8610	PEA	2000@"instno!=0"@
+s/s8/s85ea:8646	PEA	2014@"FALSE"@
+s/s8/s85ea:866A	PEA	2024@"inp->in_info[0] ==
+s/s8/s85ea:86CA	PEA	2044@"tokens[tp->t_token].t_type[inp->in_info[1]-1] ==
+s/s8/s85ea:8716	PEA	2084@"inp->in_info[0]==0"@
+s/s8/s85ea:879A	PEA	20A0@"tokens[token->t_token].t_type[i]==0"@
+s/s8/s85ea:8820	PEA	20CC@"tokens[token->t_token].t_type[i]==result.e_typ"@
+s/s8/s8b44:8BCC	PEA	2160@"result1.e_typ ==
+s/s8/s8d14:8D58	PEA	219C@"diff<=MAXSAVE"@
+s/s8/s8e22:8F14	PEA	21B4@"diff<=MAXFSTACK"@
+s/s8/s8e22:908C	PEA	21CC@"FALSE"@
+c/c0/f007c.c:#include "../../define.h"
+c/c0/f007c.c:		fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"Entering codegen");
+c/c0/f007c.c:		assert("FALSE");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"NEXTEM");
+c/c0/f007c.c:				fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"pseudo");
+c/c0/f007c.c:			assert("n>0 && n<=MAXRULE");
+c/c0/f007c.c:					fprintf(stderr,"distance of pos %d is %u\n",d7,distance);
+c/c0/f007c.c:				assert("mindistance<MAXINT");
+c/c0/f007c.c:						fprintf(stderr,"mincost %u,cost %u,pos %d\n",mincost,cost,d7);
+c/c0/f007c.c:					assert("origcp!=startupcode");
+c/c0/f007c.c:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"COERC");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"XXMATCH");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"XMATCH");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"MATCH");
+c/c0/f007c.c:					assert("origcp!=startupcode");
+c/c0/f007c.c:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:					assert("origcp!=startupcode");
+c/c0/f007c.c:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:						assert("origp!=startupcode");
+c/c0/f007c.c:						fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:						assert("origcp!=startupcode");
+c/c0/f007c.c:						fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:					assert("nregneeded<MAXCREG");
+c/c0/f007c.c:							assert("toplevel");
+c/c0/f007c.c:							assert("origcp!=startupcode");
+c/c0/f007c.c:							fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:							assert("origcp!=startupcode");
+c/c0/f007c.c:							fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:						assert("nregneeded<MAXCREG");
+c/c0/f007c.c:				assert("i==tokpatlen");
+c/c0/f007c.c:								assert("origcp!=startupcode");
+c/c0/f007c.c:									fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:						assert("origcp!=startupcode");
+c/c0/f007c.c:						fprintf(0x98d4,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:					assert("origcp!=startupcode");
+c/c0/f007c.c:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"REMOVE");
+c/c0/f007c.c:					assert("origcp!=startupcode");
+c/c0/f007c.c:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"RREMOVE");
+c/c0/f007c.c:			assert("result.e_typ==EV_REG");
+c/c0/f007c.c:			assert("origcp!=startupcode");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"DEALLOCATE");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"REALLOCATE");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"ALLOCATE");
+c/c0/f007c.c:								assert("origcp!=startupcode");
+c/c0/f007c.c:								fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:						f92aa("No regs available");
+c/c0/f007c.c:							assert("origcp!=startupcode");
+c/c0/f007c.c:							fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:						assert("origcp!=startupcode");
+c/c0/f007c.c:						fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:					assert("origcp!=startupcode");
+c/c0/f007c.c:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:					assert("origcp!=startupcode");
+c/c0/f007c.c:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"LOUTPUT");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"ROUTPUT");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"MOVE");
+c/c0/f007c.c:			assert("origcp!=startupcode");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"ERASE");
+c/c0/f007c.c:			assert("result.e_typ==EV_REG");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"TOKREPLACE");
+c/c0/f007c.c:			assert("stackheight>=tokpatlen");
+c/c0/f007c.c:				assert("stackheight<MAXFSTACK");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"EMREPLACE");
+c/c0/f007c.c:				assert("nemlines+emrepplen-j<MAXEMLINES");
+c/c0/f007c.c:				assert("FALSE");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"COST");
+c/c0/f007c.c:			assert("origcp!=startupcode");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.c:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"RETURN");
+c/c0/f007c.c:			assert("origcp!=startupcode");
+c/c0/f007c.cs:		fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"Entering codegen");
+c/c0/f007c.cs:		assert("FALSE");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"NEXTEM");
+c/c0/f007c.cs:				fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"pseudo");
+c/c0/f007c.cs:			assert("n>0 && n<=MAXRULE");
+c/c0/f007c.cs:					fprintf(stderr,"distance of pos %d is %u\n",d7,lffe8);
+c/c0/f007c.cs:				assert("mindistance<MAXINT");
+c/c0/f007c.cs:						fprintf(stderr,"mincost %u,cost %u,pos %d\n",d4,lfa08,d7);
+c/c0/f007c.cs:					assert("origcp!=startupcode");
+c/c0/f007c.cs:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"COERC");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"XXMATCH");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"XMATCH");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"MATCH");
+c/c0/f007c.cs:					assert("origcp!=startupcode");
+c/c0/f007c.cs:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:					assert("origcp!=startupcode");
+c/c0/f007c.cs:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:						assert("origp!=startupcode");
+c/c0/f007c.cs:						fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:						assert("origcp!=startupcode");
+c/c0/f007c.cs:						fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:					assert("nregneeded<MAXCREG");
+c/c0/f007c.cs:							assert("toplevel");
+c/c0/f007c.cs:							assert("origcp!=startupcode");
+c/c0/f007c.cs:							fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:							assert("origcp!=startupcode");
+c/c0/f007c.cs:							fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:						assert("nregneeded<MAXCREG");
+c/c0/f007c.cs:				assert("i==tokpatlen");
+c/c0/f007c.cs:								assert("origcp!=startupcode");
+c/c0/f007c.cs:									fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:						assert("origcp!=startupcode");
+c/c0/f007c.cs:						fprintf(0x98d4,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:					assert("origcp!=startupcode");
+c/c0/f007c.cs:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"REMOVE");
+c/c0/f007c.cs:					assert("origcp!=startupcode");
+c/c0/f007c.cs:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"RREMOVE");
+c/c0/f007c.cs:			assert("result.e_typ==EV_REG");
+c/c0/f007c.cs:			assert("origcp!=startupcode");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"DEALLOCATE");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"REALLOCATE");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"ALLOCATE");
+c/c0/f007c.cs:								assert("origcp!=startupcode");
+c/c0/f007c.cs:								fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:						f92aa("No regs available");
+c/c0/f007c.cs:							assert("origcp!=startupcode");
+c/c0/f007c.cs:							fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:						assert("origcp!=startupcode");
+c/c0/f007c.cs:						fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:					assert("origcp!=startupcode");
+c/c0/f007c.cs:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:					assert("origcp!=startupcode");
+c/c0/f007c.cs:					fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"LOUTPUT");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"ROUTPUT");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"MOVE");
+c/c0/f007c.cs:			assert("origcp!=startupcode");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"ERASE");
+c/c0/f007c.cs:			assert("result.e_typ==EV_REG");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"TOKREPLACE");
+c/c0/f007c.cs:			assert("stackheight>=tokpatlen");
+c/c0/f007c.cs:				assert("stackheight<MAXFSTACK");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"EMREPLACE");
+c/c0/f007c.cs:				assert("nemlines+emrepplen-j<MAXEMLINES");
+c/c0/f007c.cs:				assert("FALSE");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"COST");
+c/c0/f007c.cs:			assert("origcp!=startupcode");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"BROKE");
+c/c0/f007c.cs:			fprintf(stderr,"%-*d%s\n",cglevel*4,cglevel,"RETURN");
+c/c0/f007c.cs:			assert("origcp!=startupcode");
+c/c2/f2786.c:            assert("FALSE");
+c/c2/f2786.c:                    assert("FALSE");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("node->ex_rnode>=0 && node->ex_rnode<MAXROM");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_STR && leaf2.e_typ == EV_STR");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_REG && leaf2.e_typ == EV_REG");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_STR && leaf2.e_typ == EV_STR");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_REG && leaf2.e_typ == EV_REG");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:            assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_STR && leaf2.e_typ == EV_STR");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.c:                assert("tp->t_token == -1");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.c:                assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.cs:			assert("FALSE");
+c/c2/f2786.cs:					assert("FALSE");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("node->ex_rnode>=0 && node->ex_rnode<MAXROM");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_STR && leaf2.e_typ == EV_STR");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_REG && leaf2.e_typ == EV_REG");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_STR && leaf2.e_typ == EV_STR");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_REG && leaf2.e_typ == EV_REG");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_STR && leaf2.e_typ == EV_STR");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT && leaf2.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("tp->t_token == -1");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT");
+c/c2/f2786.cs:				assert("leaf1.e_typ == EV_INT");
+c/c3/f3696.c:	fprintf(ea0d8,"%s:\n",
+c/c3/f3b26.c:			assert("nemlines<MAXEMLINES");
+c/c3/f3b26.c:				f922e("unknown instruction byte");
+c/c3/f3b26.c:					assert("t == sp_cstx");
+c/c3/f3b26.c:					assert("t == sp_cstx");
+c/c3/f3d96.c:#include "/usr/rob/sys/disass/source/cg/emcode.h"
+c/c3/f3d96.c:/*3DBC	PEA	107C@"No floating point supported"@*/
+c/c3/f3d96.c:				f922e("No floating point supported");
+c/c3/f3d96.c:/*3DCE	PEA	1098@"No table entry for %d"@*/
+c/c3/f3d96.c:				f922e("No table entry for %d",d7);
+c/c3/f3d96.c:/*3E4A	PEA	1128@"%s:"@*/
+c/c3/f3d96.c:			fprintf(ead08,"%s:",&e9d44);
+c/c3/f3d96.c:/*3EA4	PEA	1130@"Unknown opcode %d"@*/
+c/c3/f3d96.c:			error("Unknown opcode %d",e9c30);
+c/c3/f3d96.c:/*3ED8	PEA	1184@"hol%d"@*/
+c/c3/f3d96.c:					sprintf(labstr,"hol%d",e0f3c);
+c/c3/f3d96.c:/*405C	PEA	118C@"bad word size"@*/
+c/c3/f3d96.c:							f92aa("bad word size");
+c/c3/f3d96.c:/*4082	PEA	119C@"bad pinter size"@*/
+c/c3/f3d96.c:							f92aa("bad pointer size");
+c/c3/f3d96.c:/*40A6	PEA	11B0@"too many parameters"@*/
+c/c3/f3d96.c:							f92aa("too many parameters");
+c/c3/f3d96.c:/*45AC	PEA	11C4@"Warning: unknown symbol class number %d; mes*/
+c/c3/f3d96.c:								"Warning: unknown symbol class number %d; mes 32 ignored\n",ea050);
+c/c3/f3d96.c:/*45FC	PEA	1350@"too many arguments in symbolic debug message"@*/
+c/c3/f3d96.c:							f92aa("too many arguments in symbolic debug message");
+c/c3/f3d96.c:/*462E	PEA	1380@"mes*/
+c/c3/f3d96.c:							error("mes 2 not allowed here");
+c/c3/f3d96.c:/*466A	PEA	1398@"mes*/
+c/c3/f3d96.c:							error("mes 3 not allowed here");
+c/c3/f3d96.c:/*46EE	PEA	13B0@"Bad type in register message"@*/
+c/c3/f3d96.c:							error("Bad type in register message");
+c/c3/f3d96.c:/*4732	PEA	13D0@"too many parameters"@*/
+c/c3/f3d96.c:								error("too many parameters");
+c/c3/f3d96.c:/*4796	PEA	13E4@".extern %s"@*/
+c/c3/f3d96.c:					fprintf(ea0d8,".extern %s",&e9d44);
+c/c3/f3d96.c:/*47E2	PEA	13F0@".extern %s"@*/
+c/c3/f3d96.c:					fprintf(ea0d8,".extern %s",&e9d44);
+c/c3/f3d96.c:/*4840	PEA	13FC@"%s:"@*/
+c/c3/f3d96.c:					fprintf(ea0d8,"%s: ",&e9d44);
+c/c3/f3d96.c:/*48B2	PEA	1404@"No table entry for %d"@*/
+c/c3/f3d96.c:					error("No tabel entry for %d",e9c30);
+c/c4/f4e2a.c:		f92aa("string/identifier too long");
+c/c4/f4ee4.c:			sprintf(e9d44,"I%03x%x",e0f40,e9c3c);
+c/c4/f4ee4.c:			sprintf(e9d44,"_%d",e9c40);
+c/c4/f4ee4.c:			sprintf(e9d44,"#%ld",e9c3c);
+c/c4/f4ee4.c:			sprintf(a5,"%.*s",e9f44,&e9c44);
+c/c4/f4ee4.c:			sprintf(a5,"%ld",e9c3c);
+c/c5/f589a.c:/*58BA	PEA	1848@"no hardware floating point supported"@*/
+c/c5/f589a.c:			f92aa("no hardware floating point supported");
+c/c5/f589a.c:/*58D6	PEA	1870@"illegal floating point type"@*/
+c/c5/f589a.c:			f92aa("illegal floating point type");
+c/c5/f58f8.c:/*5936	PEA	18AC@".sect\t"@*/
+c/c5/f58f8.c:			strncpy(e1838,".sect\t",6);
+c/c5/f58f8.c:/*598E	PEA	18B4@".sect\t"@*/
+c/c5/f58f8.c:			strncpy(e183c,".sect\t",6);
+c/c5/f58f8.c:/*59E6	PEA	18BC@".sect\t"@*/
+c/c5/f58f8.c:			strncpy(e1840,".sect\t",6);
+c/c5/f58f8.c:/*5A3E	PEA	18C4@".sect\t"@*/
+c/c5/f58f8.c:			strncpy(e1844,".sect\t",6);
+c/c5/f58f8.c:/*5A70	PEA	18CC@"Unknown flag %s"@*/
+c/c5/f58f8.c:			error("Unknown flag %s",arg);
+c/c6/f6148.c:/*0061C0		487900001AD0  PEA     H'00001AD0'@"%s"@*/
+c/c6/f6148.c:/*006212		487900001AE8  PEA     H'00001AE8'@"gencode.c"@*/
+c/c6/f6148.c:/*006218		487900001AD4  PEA     H'00001AD4'@"tp->t_token != -1"@*/
+c/c6/f6148.c:/*00625A		487900001AF4  PEA     H'00001AF4'@FALSE"@*/
+c/c6/f6148.c:/*006278		487900001B08  PEA     H'00001B08'@"%ld"@*/
+c/c6/f6148.c:/*0062A0		487900001B0C  PEA     H'00001B0C'@"%s"@*/
+c/c6/f6148.c:/*0062EA		487900001B10  PEA     H'00001B10'@"tp->t_att[fldno-1].ar>0 && tp->t_att[fldno-1].ar<NREGS"@*/
+c/c6/f6148.c:/*006320		487900001B54  PEA     H'00001B54'@"%s"@*/
+c/c6/f6148.c:/*006360		487900001B78  PEA     H'00001B78'@"%ld"@*/
+c/c6/f6148.c:/*006392		487900001B7C  PEA     H'00001B7C'@"%s"@*/
+c/c6/f6148.c:/*0063D2		487900001B80  PEA     H'00001B80'@"regno>=1 && regno<=nallreg"@*/
+c/c6/f6148.c:/*00640C		487900001BA8  PEA     H'00001BA8'@"%s"@*/
+c/c6/f6bc8.c:/*006D5E		487900001D48  PEA     H'00001D48'@"rp->r_contents.t_token > 0"@*/
+c/c6/f6bc8.c:/*006ED0		487900001D6C  PEA     H'00001D6C'@"mp<moves+NMOVES"@*/
+c/c6/f6bc8.c:		assert("mp<moves+NMOVES");
+c/c6/f6f7c.c:		fprintf(stderr,"Matched:");
+c/c6/f6f7c.c:			fprintf(stderr," %3.3s",&emmnemos[e24dc[d7].i0000-1]);
+c/c6/f6f7c.c:		fprintf(stderr,"\n");
+c/c6/f6f7c.cs:00710E		487900001D90  PEA     H'00001D90'@"Matched:"@
+c/c6/f6f7c.cs:		fprintf(stderr,"Matched:");
+c/c6/f6f7c.cs:007144		487900001D9C  PEA     H'00001D9C'@" %3.3s"@
+c/c6/f6f7c.cs:			fprintf(stderr," %3.3s",&emmnemos[e24dc[d7].i0000-1]);
+c/c6/f6f7c.cs:00715E		487900001DA4  PEA     H'00001DA4'@"\n"@
+c/c6/f6f7c.cs:		fprintf(stderr,"\n");
+c/c6/main.c:				f922e("Unknown flag %c",(*argv)[1]);
+c/c6/main.c:		f922e("Usage: %s [-d] [-pN] [-wN] ifile [ofile]",progname);
+c/c6/main.c:		f922e("Bombed out of codegen");
+c/c7/f7bb4.c:		f92aa("Out of memory");
+c/c7/f7c3c.c:/*7C52	PEA	1E94@"String table overflow"@*/
+c/c7/f7c3c.c:		f92aa("String table overflow");
+c/c7/f7c90.c:		assert("*p1 != *p2");
+c/c7/f7cec.c:			assert("tp->t_token != -1");
+c/c7/f7cec.cs:/*7E44	PEA	1EC4@"tp->t_token != -1"@*/
+c/c7/f7cec.cs:			assert("tp->t_token != -1");
+c/c8/f8b44.c:/*8BCC	PEA	2160@"result1.e_typ ==*/
+c/c8/f8b44.c:		assert("result1.e_typ == EV_INT && result2.e_typ == EV_INT");

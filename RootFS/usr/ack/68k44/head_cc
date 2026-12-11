@@ -1,0 +1,20 @@
+.define _m_a_i_n
+.define _environ
+.extern _environ
+.sect	.bss
+_environ:.space	4
+.extern _m_a_i_n
+.sect	.text
+_m_a_i_n:
+link	a6,#-0
+move.l	16(a6),_environ
+move.l	16(a6),-(sp)
+move.l	12(a6),-(sp)
+move.l	8(a6),-(sp)
+bsr	_main
+lea	12(sp),sp
+move.l	d0,-(sp)
+move.l	d0,-(sp)
+bsr	_exit
+unlk	a6
+rts

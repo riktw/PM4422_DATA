@@ -1,0 +1,4 @@
+freemem(arg)
+{
+	free(arg);
+}

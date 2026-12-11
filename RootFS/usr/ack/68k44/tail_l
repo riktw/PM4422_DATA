@@ -1,0 +1,355 @@
+!<ar>!
+!<ar:allprint.s          1744>!
+.define _sprint
+.define _printable
+.define _allprint
+.extern _allprint
+.sect	.text
+_allprint:
+link	a6,#-4
+.sect	.data
+_20:
+.data4	0x5c6e0000
+_21:
+.data4	0x5c740000
+_22:
+.data4	0x5c620000
+_23:
+.data4	0x5c086200
+_25:
+.data4	0x5c252d33
+.data4	0x6f000000
+.sect	.data
+_27:
+.data4	$0019
+.data4	0x4
+.data4	0x8
+.data4	$0017
+.data4	0x9
+.data4	$0016
+.data4	0xa
+.data4	$0015
+.data4	0x20
+.data4	$0018
+.sect	.text
+move.b	3+8(a6),8(a6)
+clr.l	-(sp)
+move.b	8(a6),3(sp)
+bra	$0014
+$0015:
+pea	_20
+move.l	_yyout,-(sp)
+bsr	_fprintf
+add.l	#8,sp
+bra	$0012
+$0016:
+pea	_21
+move.l	_yyout,-(sp)
+bsr	_fprintf
+add.l	#8,sp
+bra	$0012
+$0017:
+pea	_22
+move.l	_yyout,-(sp)
+bsr	_fprintf
+add.l	#8,sp
+bra	$0012
+$0018:
+pea	_23
+move.l	_yyout,-(sp)
+bsr	_fprintf
+add.l	#8,sp
+bra	$0012
+$0019:
+clr.l	-(sp)
+move.b	8(a6),3(sp)
+bsr	_printable
+add.l	#4,sp
+tst.l	d0
+bne	$001a
+clr.l	-(sp)
+move.b	8(a6),3(sp)
+pea	_25
+move.l	_yyout,-(sp)
+bsr	_fprintf
+lea	12(sp),sp
+bra	$0012
+$001a:
+move.l	_yyout,a0
+lea	4(a0),a0
+move.l	a0,-4(a6)
+move.l	-4(a6),a0
+sub.l	#1,(a0)
+blt	$001c
+move.l	_yyout,a0
+move.l	(a0),a1
+lea	1(a1),a1
+clr.l	-(sp)
+move.b	8(a6),3(sp)
+move.l	(a0),-(sp)
+move.l	_yyout,a0
+move.l	a1,(a0)
+move.l	(sp)+,a0
+move.l	(sp)+,d0
+move.b	d0,(a0)
+bra	$0012
+$001c:
+move.l	_yyout,-(sp)
+clr.l	-(sp)
+move.b	8(a6),3(sp)
+bsr	__flsbuf
+add.l	#8,sp
+bra	$0012
+$0014:
+lea	_27,a0
+move.l	(sp)+,d0
+jmp	.csb4
+$0012:
+unlk	a6
+rts
+.extern _sprint
+_sprint:
+!Parameter 8 into a5
+link	a6,#-0
+move.l	a5,-(sp)
+move.l	8(a6), a5
+$0023:
+tst.b	(a5)
+beq	$0022
+clr.l	-(sp)
+move.b	(a5)+,3(sp)
+bsr	_allprint
+add.l	#4,sp
+bra	$0023
+$0022:
+move.l	(sp)+,a5
+unlk	a6
+rts
+.extern _printable
+_printable:
+link	a6,#-0
+cmp.l	#32,8(a6)
+ble	$0033
+cmp.l	#127,8(a6)
+bge	$0033
+pea	1
+bra	$0031
+$0033:
+clr.l	-(sp)
+$0031:
+move.l	(sp)+,d0
+unlk	a6
+rts
+!<ar:main.s               116>!
+.define _main
+.extern _main
+.sect	.text
+_main:
+link	a6,#-0
+bsr	_yylex
+clr.l	-(sp)
+bsr	_exit
+add.l	#4,sp
+unlk	a6
+rts
+!<ar:reject.s            1849>!
+.define _yyracc
+.define _yyreject
+.extern _yyreject
+.sect	.text
+_yyreject:
+link	a6,#-0
+$0015:
+move.l	_yyolsp,d1
+move.l	_yylsp,d0
+bsr	.cmp
+tst.l	d0
+bge	$0014
+bsr	_yyinput
+lea	_yytext,a0
+add.l	_yyleng,a0
+move.b	d0,(a0)
+add.l	#1,_yyleng
+add.l	#4,_yylsp
+bra	$0015
+$0014:
+move.l	_yyfnd,a0
+tst.l	(a0)
+ble	$0017
+move.l	_yyfnd,-(sp)
+add.l	#4,_yyfnd
+move.l	(sp)+,a0
+move.l	(a0),-(sp)
+bsr	_yyracc
+add.l	#4,sp
+move.l	d0,-(sp)
+bra	$0011
+$0017:
+move.l	_yylsp,-(sp)
+add.l	#-4,_yylsp
+pea	_yylstate
+move.l	(sp)+,d1
+move.l	(sp)+,d0
+bsr	.cmp
+tst.l	d0
+ble	$0018
+move.l	_yyleng,d0
+sub.l	#1,d0
+lea	_yytext,a0
+add.l	d0,a0
+clr.l	-(sp)
+move.b	(a0),3(sp)
+bsr	_yyunput
+add.l	#4,sp
+sub.l	#1,_yyleng
+lea	_yytext,a0
+add.l	_yyleng,a0
+move.b	#0,(a0)
+move.l	_yylsp,a0
+tst.l	(a0)
+beq	$0017
+move.l	_yylsp,a0
+move.l	(a0),a1
+move.l	8(a1),_yyfnd
+beq	$0017
+move.l	_yyfnd,a0
+tst.l	(a0)
+ble	$0017
+move.l	_yyfnd,-(sp)
+add.l	#4,_yyfnd
+move.l	(sp)+,a0
+move.l	(a0),-(sp)
+bsr	_yyracc
+add.l	#4,sp
+move.l	d0,-(sp)
+bra	$0011
+$0018:
+tst.b	_yytext
+bne	$001a
+clr.l	-(sp)
+bra	$0011
+$001a:
+bsr	_yyinput
+move.l	d0,_yyprevious
+move.l	_yyprevious,-(sp)
+bsr	_yyoutput
+add.l	#4,sp
+clr.l	_yyleng
+pea	-1
+$0011:
+move.l	(sp)+,d0
+unlk	a6
+rts
+.extern _yyracc
+_yyracc:
+link	a6,#-0
+move.l	_yylsp,_yyolsp
+lea	_yyextra,a0
+add.l	8(a6),a0
+tst.b	(a0)
+beq	$0023
+$0024:
+move.l	8(a6),d0
+neg.l	d0
+move.l	_yylsp,a0
+move.l	(a0),a1
+move.l	d0,-(sp)
+move.l	8(a1),-(sp)
+bsr	_yyback
+add.l	#8,sp
+cmp.l	#1,d0
+beq	$0023
+move.l	_yylsp,-(sp)
+pea	_yylstate
+move.l	(sp)+,d1
+move.l	(sp)+,d0
+bsr	.cmp
+tst.l	d0
+ble	$0023
+add.l	#-4,_yylsp
+sub.l	#1,_yyleng
+lea	_yytext,a0
+add.l	_yyleng,a0
+clr.l	-(sp)
+move.b	(a0),3(sp)
+bsr	_yyunput
+add.l	#4,sp
+bra	$0024
+$0023:
+move.l	_yyleng,d0
+sub.l	#1,d0
+lea	_yytext,a0
+add.l	d0,a0
+move.l	#0,d0
+move.b	(a0),d0
+move.l	d0,_yyprevious
+lea	_yytext,a0
+add.l	_yyleng,a0
+move.b	#0,(a0)
+move.l	8(a6),d0
+unlk	a6
+rts
+!<ar:yyless.s             711>!
+.define _yyless
+.extern _yyless
+.sect	.text
+_yyless:
+!Parameter 8 into d7
+!Local -4 into a5
+!Local -8 into a4
+link	a6,#-8
+movem.l	d7/a5/a4,-(sp)
+move.l	8(a6), d7
+lea	_yytext,a0
+move.l	_yyleng,a5
+add.l	a0,a5
+tst.l	d7
+blt	$0013
+cmp.l	_yyleng,d7
+bgt	$0013
+lea	_yytext,a0
+move.l	d7,a4
+add.l	a0,a4
+bra	$0015
+$0013:
+move.l	d7,a4
+$0015:
+move.l	a4,d1
+move.l	a5,d0
+bsr	.cmp
+tst.l	d0
+ble	$0016
+clr.l	-(sp)
+move.b	-(a5),3(sp)
+bsr	_yyunput
+add.l	#4,sp
+bra	$0015
+$0016:
+move.b	#0,(a5)
+move.l	a4,-(sp)
+pea	_yytext
+move.l	(sp)+,d1
+move.l	(sp)+,d0
+bsr	.cmp
+tst.l	d0
+ble	$0017
+move.l	#0,d0
+move.b	-(a5),d0
+move.l	d0,_yyprevious
+$0017:
+lea	_yytext,a0
+move.l	a4,d0
+sub.l	a0,d0
+move.l	d0,_yyleng
+movem.l	(sp)+,d7/a5/a4
+unlk	a6
+rts
+!<ar:yywrap.s              90>!
+.define _yywrap
+.extern _yywrap
+.sect	.text
+_yywrap:
+link	a6,#-0
+move.l	#1,d0
+unlk	a6
+rts

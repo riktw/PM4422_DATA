@@ -1,0 +1,5 @@
+c/c6/f6880.c:	a5->p0000=e1ca8;
+c/c6/f6880.c:	e1ca8=a5;
+c/c6/f68e6.c:	for (a5=e1ca8; a5!=0; a5=a5->p0000)
+c/c6/f6930.c:	for (a5=e1ca8; e1ca8!=0; a5=e1ca8)
+c/c6/f6930.c:		e1ca8=e1ca8->p0000;

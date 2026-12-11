@@ -1,0 +1,4 @@
+This error message indicates that you have tried to read a file
+which you are not allowed to read.  Be sure you have typed exactly
+the name you intended -- you can inspect the name you typed by
+typing 'f'.

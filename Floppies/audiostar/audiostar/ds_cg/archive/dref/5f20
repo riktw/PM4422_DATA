@@ -1,0 +1,11 @@
+c/c0/f007c.c:				if (f8218(a4,&e5f20[lf978[d7]],0)!=0)
+c/c0/f007c.c:				lf940=f90b0(a4,&e5f20[lf978[d7]]);
+c/c0/f007c.c:					lf940=f90b0(0,&e5f20[lf978[d7]]);
+c/c0/f007c.c:			if (f8218(a4,&e5f20[lfa04],d3)!=0)
+c/c0/f007c.c:			if (f8218(&a2->r_contents,&e5f20[lfa04],d3))
+c/c6/f6bc8.c:        if (f8218(arg1,&e5f20[a5->i0000],a5->i0004)!=0
+c/c6/f6bc8.c:            && f8218(arg2,&e5f20[a5->i0008],a5->i000c)!=0)
+c/c8/f89c0.c:		if (f8218(a4,&e5f20[d4],0)==0)
+c/c8/f8c1c.c:	return(e5f20[arg].i0000);
+c/c8/f8e22.c:			if (f8218(a5,&e5f20[a4->i0000],a4->i0004)==0)
+c/c9/f90b0.c:			if (f8218(arg1,&e5f20[a5->i0000],0)==0)

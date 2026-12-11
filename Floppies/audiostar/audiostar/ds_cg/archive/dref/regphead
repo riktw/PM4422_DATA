@@ -1,0 +1,5 @@
+c/c7/f7740.c:	a5->p0000=ea2e0;
+c/c7/f7740.c:	ea2e0=a5;
+c/c7/f7b06.c:	for (a5=ea2e0; a5!=0; a5=a5->p0000)
+c/c7/f7b3e.c:	for (a5=ea2e0; a5!=0; a5=a3)
+c/c7/f7b3e.c:	ea2e0=0;

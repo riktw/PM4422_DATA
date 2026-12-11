@@ -1,0 +1,4 @@
+The 'ons' and 'onr' options set and unset the "noisy" option;  when it
+is set, all 's' commands act like there is a 'p' following them.
+
+The noisy option is off when the editor starts up.

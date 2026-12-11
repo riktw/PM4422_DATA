@@ -1,0 +1,4 @@
+This error message indicates that you have typed an incomplete command,
+i.e. you have not supplied some necessary part of the command.  Note in
+particular that the right-hand-side of an 's' and the separator of a
+'j' must end with '/', not just with the end of the line.

@@ -1,0 +1,4 @@
+The 'j' command joins the current and following lines (or the range
+of lines given as addresses) into a single line.  If the 'j' is
+immediately followed by some text preceded and followed by '/',
+this text will be inserted at each place where the lines are joined.

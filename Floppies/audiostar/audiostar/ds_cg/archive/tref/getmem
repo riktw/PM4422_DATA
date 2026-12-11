@@ -1,0 +1,10 @@
+s/s3/s394c:3A36	JSR	7BB4
+s/s6/s66c0:66D2	JSR	7BB4
+s/s6/s66c0:66F2	JSR	7BB4
+s/s6/s6780:6790	JSR	7BB4
+s/s6/s6780:67B0	JSR	7BB4@maakt ruimte voor string door malloc()@
+s/s6/s6880:6896	JSR	7BB4
+s/s6/s6880:68B6	JSR	7BB4
+s/s7/s7740:7750	JSR	7BB4 !get memory
+s/s7/s7c3c:7C68	JSR	7BB4 !get mem
+s/s9/s90b0:915E	JSR	7BB4

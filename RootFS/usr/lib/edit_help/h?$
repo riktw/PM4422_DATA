@@ -1,0 +1,3 @@
+This warning message indicates that you have tried to perform some
+operation on a line which is before the beginning or after the end
+of your text, or that there is no text to operate on.

@@ -1,0 +1,42 @@
+Reversi wordt door twee spelers gespeeld op een 8 bij  8  bord  met  omkeerbare
+stenen.   De twee kanten van elke steen zijn verschillend gemerkt.  De kant die
+boven ligt geeft aan van wie de steen op dat moment is.  In deze computer  ver-
+sie worden uw stenen met '*' en die van de computer met '@' aangegeven.
+De spelers plaatsen om de beurt een steen op het bord met hun eigen merk boven.
+De eerste vier stenen komen in de middelste vakjes van het bord.  Daarna moeten
+de spelers bij iedere zet een aaneengesloten rijtje stenen van de  tegenstander
+insluiten.
+Een rijtje kan worden ingesloten als aan een van  de  uiteinden  al  een  eigen
+steen  ligt.   De  nieuwe  steen  wordt dan aan het andere uiteinde gelegd.  De
+rijtjes mogen horizontaal, verticaal en diagonaal liggen, of uit maar een steen
+bestaan.  De ingesloten stenen worden omgedraaid.  Ze wisselen dus van eigenaar
+en de tegenstander kan ze bij een volgende zet weer terugwinnen.  Bij  een  zet
+kunnen  soms  meerdere  rijtjes tegelijk worden ingesloten; alle rijtjes worden
+dan omgedraaid.
+Als een speler geen enkel rijtje kan insluiten, moet hij zijn beurt voorbij la-
+ten  gaan.   Als zijn tegenstander ook geen zet kan doen of als het bord vol is
+is het spel afgelopen.  Wie op dat moment de meeste stenen op het  bord  heeft,
+heeft gewonnen.
+
+
+De opdrachten voor het spel worden een voor  een  ingetikt,  elk  gevolgd  door
+<RETURN>.   Als  de  opdracht verwerkt is, antwoordt de computer met 'uw zet:',
+waarna een volgende opdracht kan worden gegeven.  Meestal is dat een zet,  maar
+het kan ook een van de andere opdrachten zijn die hieronder staan.
+1) Een zet geeft u aan door twee cijfers tussen 1 en 8, eventueel met een  spa-
+   tie  ertussen.  Het eerste cijfer is de rij, het tweede de kolom waarin u de
+   nieuwe steen wilt hebben.
+2) Als u wilt weten hoeveel stenen beide partijen op het bord  hebben,  typt  u
+   een 's'.
+3) Om te stoppen typt u een 'q'.
+
+Een paar speciale opdrachten, die alleen gegeven mogen worden voordat de eerste
+zet gedaan is:
+4)  f  Laat de computer de eerste zet doen.
+5)  h  Zet voor het spel begint een aantal stenen in de hoeken  van  het  bord.
+       Als  u  een beginner bent, kunt u uzelf een voorsprong geven.  Achter de
+       'h' typt u een cijfer tussen 1 en 4 om aan te geven in hoeveel hoeken  u
+       een  steen wilt hebben.  Bijvoorbeeld: 'h3' zet in drie hoeken een steen
+       voor u neer.  Als u denkt dat u erg goed bent, kunt u de computer stenen
+       geven door een negatief getal te typen.  Bijvoorbeeld: 'h-2' zet in twee
+       hoeken een steen voor de computer.

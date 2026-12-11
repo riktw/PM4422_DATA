@@ -1,0 +1,10 @@
+c/c0/f007c.c:codegen(arg1,arg2,arg3,allowcost,arg5)
+c/c0/f007c.c:	debugmsg("Entering codegen");
+c/c0/f007c.c:					cost=codegen(&e24e4[lff70[d7]],arg2,0,mincost,0);
+c/c0/f007c.c:					cost+=codegen(arg1,arg2,0,mincost-cost,0);
+c/c0/f007c.c:						cost+=codegen(arg1,arg2,0,mincost-cost,0);
+c/c6/f696c.c:	codegen(0,lookahead,1,0x7fff,0);
+c/c6/f696c.c:		error("Bombed out of codegen");
+c/c6/f6bc8.c:        d7=codegen(&e24e4[a5->i0010],arg3,arg4,arg5,0);
+c/c8/f8d14.c:	d5=codegen(&e24e4[arg2[3]],arg3,arg4,0x7fff,arg5);
+c/c8/f8e22.c:			d6+=codegen(&e24e4[a4->i000c],arg2,arg3,0x7fff,0);

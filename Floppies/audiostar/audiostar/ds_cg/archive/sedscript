@@ -1,0 +1,4 @@
+for file in `ls c/c*/f*.c`
+do sed -f sedfun $file >tmp
+   mv tmp $file
+done

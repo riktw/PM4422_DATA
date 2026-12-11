@@ -1,0 +1,5 @@
+-	@(#)db8350M.1.0	1.2
+a s X \
+	debz80 "+ 2650" \
+	"invoke the multi debug processor for z80 and 2650 (PM8350M)" \
+	c s debz80-2650 , j s deb

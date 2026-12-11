@@ -1,0 +1,745 @@
+!<ar>!
+!<ar:comment.s            874>!
+! @(#)tail_em.a	1.25
+! This library contains all modules which can be called from the
+! code generator. Level 1 modules can only be called from the code
+! generator while other modules can be called from previous levels
+! and from the code generator.
+! Conventions used to describe effect on registers:
+! - inputs are indicated by <: lines
+! - outputs are indicated by >: lines
+! - changed input registers are listed in erase() line
+! - other changed registers are listed in remove() line
+! - setcc() gives register for which condition codes are set
+! Note that:
+! - erase() and remove() register lists are disjunct
+! - erase() list is subset of input registers
+! - keyword ALL in remove() means that stack is manipulated
+! All registers changed by a routine which are not mentioned in the
+! erase() or remove() list must be restored before
+! returning from that routine.
+!
+!<ar:aar.s               1642>!
+.define	.aar, .aar4
+.define	.lar, .lar4
+.define	.sar, .sar4
+.sect	.text
+.lar:
+! <: d1 (index size)
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d2,d3,ALL)
+! erase(d0,d1,a0,a1)
+	sub.l	#4,d1		! size of index
+	bne	badsiz
+.lar4:
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d1,d2,d3,ALL)
+! erase(d0,a0,a1)
+	bsr	.aar4
+	move.l	8(a1),d0
+	bra	.loi
+
+.sar:
+! <: d1 (index size)
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d2,d3,ALL)
+! erase(d0,d1,a0,a1)
+	sub.l	#4,d1		! size of index
+	bne	badsiz
+.sar4:
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d1,d2,d3,ALL)
+! erase(d0,a0,a1)
+	bsr	.aar4
+	move.l	8(a1),d0
+	bra	.sti
+
+.aar:
+! <: d1 (index size)
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d2,d3)
+! erase(d0,d1,a0)
+! >: a1 (descriptor address)
+! >: a0 (element address)
+	sub.l	#4,d1		! size of index
+	bne	badsiz
+.aar4:
+! <: d0 (index)
+! <: a1 (descriptor address)
+! <: a0 (base address)
+! remove(d1,d2,d3)
+! erase(d0,a0)
+! >: a1 (descriptor address)
+! >: a0 (element address)
+	move.l	d3,-(sp)	! save d3
+	sub.l	(a1),d0		! index - lower bound
+	blt	1f
+	cmp.l	4(a1),d0	! compare with upper bound
+	ble	2f
+1:
+	move.l	#0,-(sp)	! EARRAY
+	bsr	.trp
+2:
+	move.l	8(a1),d3	! element size
+! compute offset(d0) by multiplying rel. index(d0) and element size(d3)
+	move.l	d0,d2
+	mulu	d3,d0		! a.l * b.l
+	move.w	d2,d1
+	swap	d2
+	mulu	d3,d2		! a.h * b.l
+	swap	d3
+	mulu	d3,d1		! a.l * b.h
+	add.l	d2,d1
+	swap	d1
+	clr.w	d1
+	add.l	d1,d0
+	add.l	d0,a0		! add offset to base address
+	move.l	(sp)+,d3	! restore d3
+	rts
+!<ar:cii.s                651>!
+.define .cii
+.define .cuu
+.sect	.text
+
+.cii:
+! <: -
+! remove(d0,d1,a0,ALL)
+! >: -
+	move.l	(sp)+,a0	! return address
+	sub.l	#4,(sp)+	! destination size
+	bgt	badsiz
+	move.l	(sp)+,d0	! d0: source size
+	move.l	(sp)+,d1	! d1: value
+	sub.l	#1,d0
+	beq	1f
+	sub.l	#1,d0
+	beq	2f
+	sub.l	#2,d0
+	beq	4f
+	bra	badsiz
+1:	ext.w	d1
+2:	ext.l	d1
+4:	move.l	d1,-(sp)
+	jmp	(a0)
+
+.cuu:
+! <: -
+! remove(d0,a0,ALL)
+! >: -
+	move.l	(sp)+,a0	! return address
+	sub.l	#4,(sp)+	! destination size
+	bgt	badsiz
+	move.l	(sp)+,d0	! d0: source size
+	sub.l	#1,d0
+	beq	1f
+	sub.l	#1,d0
+	beq	2f
+	sub.l	#2,d0
+	beq	4f
+	bra	badsiz
+1:	and.l	#0xFF,(sp)
+	jmp	(a0)
+2:	and.l	#0xFFFF,(sp)
+4:	jmp	(a0)
+!<ar:cmi.s                277>!
+.define	.cmi4
+.sect	.text
+
+.cmi4:
+! <: d0 (s: second on stack)
+! <: d1 (t: top of stack)
+! erase(d0)
+! setcc(d0)
+! >: d0
+	cmp.l	d1,d0		! compare s - t
+	bne	1f
+	move.l	#0,d0
+	rts
+1:
+	blt	1f
+	move.l	#1,d0		! s - t > 0, so s > t
+	rts
+1:
+	move.l	#-1,d0		! s - t < 0, so s < t
+	rts
+!<ar:cmp.s                275>!
+.define	.cmp
+.sect	.text
+
+.cmp:
+! <: d0 (s: second on stack)
+! <: d1 (t: top of stack)
+! erase(d0)
+! setcc(d0)
+! >: d0
+	cmp.l	d1,d0		! compare s - t
+	bne	1f
+	move.l	#0,d0
+	rts
+1:
+	bcs	1f
+	move.l	#1,d0		! s - t > 0, so s > t
+	rts
+1:
+	move.l	#-1,d0		! s - t < 0, so s < t
+	rts
+!<ar:cms.s                334>!
+.define	.cms
+.sect	.text
+
+.cms:
+! <: d0 (size)
+! remove(d1,a0,a1,ALL)
+! erase(d0)
+! setcc(d0)
+! >: d0 (0 if equal, >0 otherwise)
+	move.l	(sp)+,a1	! return address
+	move.l	sp,a0
+	add.l	d0,a0
+	move.l	a0,d1
+	add.l	d0,d1		! new sp
+	asr.l	#2,d0		! size/4 = #longs
+1:
+	cmp.l	(sp)+,(a0)+
+	bne	2f
+	sub	#1,d0
+	bhi	1b
+2:	move.l	d1,sp
+	jmp	(a1)
+!<ar:cmu.s                434>!
+.define	.cmu
+.sect	.text
+
+.cmu:
+! <: d0 (size)
+! remove(d1,a0,a1,ALL)
+! erase(d0)
+! setcc(d0)
+! >: d0 (-1, 0, 1)
+	move.l	(sp)+,a1	! return address
+	move.l	sp,a0
+	add.l	d0,a0
+	move.l	a0,d1
+	add.l	d0,d1		! new sp
+	asr.l	#2,d0		! size/4 = #longs
+1:
+	cmp.l	(sp)+,(a0)+
+	beq	3f
+	bcs	2f
+	move.l	d1,sp		! >
+	move.l	#1,d0
+	jmp	(a1)
+2:	move.l	d1,sp		! <
+	move.l	#-1,d0
+	jmp	(a1)
+3:	sub	#1,d0
+	bhi	1b
+	move.l	d1,sp		! =
+	move.l	#0,d0
+	jmp	(a1)
+!<ar:csa.s                325>!
+.define	.csa4
+.sect	.text
+
+.csa4:
+! <: a0 (descriptor)
+! <: d0 (index)
+! remove(d1,a1)
+! erase(d0,a0)
+! >: -
+	move.l	(a0)+,a1	! default
+	sub.l	(a0)+,d0
+	blt	1f
+	cmp.l	(a0)+,d0
+	bgt	1f
+	asl.l	#2,d0
+	add.l	d0,a0
+	move.l	(a0),d0
+	bne	2f
+1:
+	move.l	a1,d0
+	beq	3f
+2:
+	move.l	d0,a0
+	jmp	(a0)
+3:
+	move.l	#20,-(sp)	! ECASE
+	bra	.fat
+!<ar:csb.s                334>!
+.define	.csb4
+.sect	.text
+
+.csb4:
+! <: a0 (descriptor)
+! <: d0 (index)
+! remove(d1,a1)
+! erase(d0,a0)
+! >: -
+	move.l	(a0)+,a1	! default
+	move.l	(a0)+,d1	! #entries
+	beq	2f
+1:
+	cmp.l	(a0)+,d0
+	beq	3f
+	tst.l	(a0)+
+	sub.l	#1,d1
+	bhi	1b
+2:
+	move.l	a1,d1		! test
+	bne	4f
+	move.l	#20,-(sp)	! ECASE
+	bra	.fat
+3:
+	move.l	(a0),a1
+4:
+	jmp	(a1)
+!<ar:dvi.s                490>!
+.define	.dvi4
+.sect	.text
+
+.dvi4:
+! <: d0 (s: dividend, second on stack)
+! <: d1 (t: divisor, top of stack)
+! remove(d2,d3,d4)
+! erase(d1,d0)
+! >: d0 (q: quotient s / t)
+! >: d1 (r: remainder s % t)
+	move.l	d4,-(sp)
+	move.l	#0,d4
+	tst.l	d1
+	bpl	1f
+	neg.l	d1
+	bset	#0,d4		! negative q
+1:
+	tst.l	d0
+	bpl	2f
+	neg.l	d0
+	eor.b	#3,d4		! flip sign of q and r
+2:
+	bsr	.dvu4
+	btst	#0,d4		! test sign of q
+	beq	3f
+	neg.l	d0
+3:
+	btst	#1,d4		! test sign of r
+	beq	4f
+	neg.l	d1
+4:
+	move.l	(sp)+,d4
+	rts
+!<ar:dvu.s               1302>!
+.define	.dvu4
+.sect	.text
+
+.dvu4:
+! <: d0 (s: dividend, second on stack)
+! <: d1 (t: divisor, top of stack)
+! remove(d2,d3)
+! erase(d1,d0)
+! >: d0 (q: quotient s / t)
+! >: d1 (r: remainder s % t)
+	move.l	d3,-(sp)
+	move.l	d1,d3		! d3 used in algo 1
+	bne	0f
+	move.l	#6,-(sp)	! EIDIVZ
+	bsr	.trp
+	bra	9f
+0:
+	cmp.l	#0x10000,d1	! t < 2 ** 16?
+	blt	3f
+	! algorithm 1: slow, but always possible
+	! like the division you learned base 10 in grammar school.
+	! tricky point: both dividend and quotient are kept in d0,
+	! dividend shifting out left, quotient shifting in right
+	move.l	#0,d1
+	move.l	#32-1,d2	! loop count
+1:
+	lsl.l	#1,d0		! dividend <<= 1, q <<= 1
+	roxl.l	#1,d1		! r <<= 1, r += carry
+	cmp.l	d3,d1		! compare r < divisor
+	blt	2f
+	sub.l	d3,d1		! r -= divisor
+	add.l	#1,d0		! q++
+2:
+	sub.l	#1,d2
+	bcc	1b
+	bra	9f
+3:
+	! algorithm 2: fast, but only for 16 bit divisors
+	! use divu instruction twice.
+	move.w	d0,d3		! save dividend low
+	swap	d0		! swap dividend high and dividend low
+	and.l	#0xFFFF,d0	! make dividend high 32 bits
+	divu	d1,d0		! get q.h
+	move.w	d0,d2		! save q.h
+	move.w	d3,d0		! dividend low + r<<16
+	divu	d1,d0		! get q.l
+	swap	d0		! swap q.l and r
+	move.l	#0,d1		! clear r.h
+	move.w	d0,d1		! save r.l
+	move.w	d2,d0		! restore q.h
+	swap	d0		! swap q.h and q.l
+9:
+	move.l	(sp)+,d3
+	rts
+!<ar:exg.s                286>!
+.define	.exg
+.sect	.text
+
+.exg:
+! <: d0 (size)
+! remove(d1,a0,a1,ALL)
+! erase(d0)
+! >: -
+	lea	4(sp),a1	! a1 points to group top of stack
+	lea	0(a1,d0.l),a0	! a0 points to group second on stack
+	asr.l	#2,d0
+1:	move.l	(a0),d1
+	move.l	(a1),(a0)+
+	move.l	d1,(a1)+
+	sub.l	#1,d0
+	bhi	1b
+	rts
+!<ar:inn.s                592>!
+.define	.inn
+.sect	.text
+
+.inn:
+! <: d0 (size)
+! <: d1 (bitno)
+! remove(a0,a1,ALL)
+! erase(d0,d1)
+! setcc(d0)
+! >: d0 (0, 1)
+	move.l	(sp)+,a0	! return address
+	move.l	d0,a1
+	move.l	d1,d0		! d0 := (lowest 3 bits of) bit number
+	asr.l	#3,d1		! d1 := d1/8 = byte number
+	cmp.l	a1,d1		! within range ?
+	bcc	1f		! branch if (unsigned) byte nr > set size
+	bchg	#0,d1		! flip lowest 2 bits for peculiar
+	bchg	#1,d1		! addressing within long
+	btst	d0,0(sp,d1.l)	! note that d0 modulo 8 is used
+	beq	1f
+	add.l	a1,sp
+	move.l	#1,d0		! bit on
+	jmp	(a0)
+1:
+	add.l	a1,sp
+	move.l	#0,d0		! bit off
+	jmp	(a0)
+!<ar:loi.s                400>!
+.define	.loi
+.sect	.text
+
+.loi:
+! <: d0 (#bytes)
+! <: a0 (source address)
+! remove(a1,ALL)
+! erase(d0,a0)
+! >: -
+	move.l	(sp)+,a1	! return address
+	add.l	d0,a0		! at end of source
+	asr.l	#1,d0
+	bne	1f
+	move.b	-(a0),d0	! 1 byte
+	move.l	d0,-(sp)
+	jmp	(a1)
+1:
+	asr.l	#1,d0
+	bne	1f
+	move.w	-(a0),d0	! 2 bytes
+	move.l	d0,-(sp)
+	jmp	(a1)
+1:
+
+	move.l	-(a0),-(sp)	! many bytes
+	sub.l	#1,d0
+	bhi	1b
+	jmp	(a1)
+!<ar:mli.s                335>!
+.define	.mli4
+.sect	.text
+
+.mli4:
+! <: d0 (s: second on stack)
+! <: d1 (t: top of stack)
+! remove(d0,d1,d2,d3,d4)
+! erase(d0,d1)
+! >: d0 (p: product)
+	move.l	d4,-(sp)
+	move.l	#0,d4
+	tst.l	d0
+	bpl	1f
+	neg.l	d0
+	add.l	#1,d4
+1:
+	tst.l	d1
+	bpl	2f
+	neg.l	d1
+	add.l	#1,d4
+2:
+	bsr	.mlu4
+	btst	#0,d4
+	beq	3f
+	neg.l	d0
+3:
+	move.l	(sp)+,d4
+	rts
+!<ar:mlu.s                365>!
+.define	.mlu4
+.sect	.text
+
+.mlu4:
+! <: d0 (s: second on stack)
+! <: d1 (t: top of stack)
+! remove(d2,d3)
+! erase(d0,d1)
+! >: d0 (p: product)
+	move.l	d3,-(sp)
+	move.l	d0,d2		! s
+	mulu	d1,d0		! t.l * s.l
+	move.w	d2,d3		! s.l
+	swap	d2		! s.h
+	mulu	d1,d2		! t.l * s.h
+	swap	d1
+	mulu	d1,d3		! t.h * s.l
+	add.l	d2,d3
+	swap	d3
+	clr.w	d3
+	add.l	d3,d0
+	move.l	(sp)+,d3
+	rts
+!<ar:mon.s                 70>!
+.define	.mon
+.sect	.text
+
+.mon:
+	move.l	#18,-(sp)	! EILLINS
+	bra	.fat
+!<ar:nop.s                  1>!
+
+!<ar:rck.s                354>!
+.define	.rck4
+.sect	.text
+
+.rck4:
+! <: d0 (value)
+! <: a0 (descriptor)
+! >: d0 (value, unchanged)
+! >: a0 (descriptor, unchanged)
+	cmp.l	(a0),d0		! test (value - lower bound)
+	blt	1f		! branch if (value < lower bound)
+	cmp.l	4(a0),d0	! test (value - upper bound)
+	ble	2f		! branch if (value <= upper bound)
+1:
+	move.l	#1,-(sp)	! ERANGE
+	bsr	.trp
+2:
+	rts
+!<ar:set.s                680>!
+.define	.set
+.sect	.text
+
+! Create a singleton set
+! The set size (in bytes) is given in d0. Note that
+! d0 mod wordsize = d0 mod 4 = 0 and d0 != 0.
+
+.set:
+! <: d0 (#bytes)
+! <: d1 (bitno)
+! remove(a0,a1,ALL)
+! erase(d0,d1)
+! >: -
+	move.l	(sp)+,a1	! return address
+	move.l	d0,a0		! save d0
+	asr.l	#2,d0
+1:
+
+	move.l	#0,-(sp)
+	sub.l	#1,d0
+	bhi	1b
+	move.l	d1,d0
+	asr.l	#3,d0		! byte number
+	cmp.l	a0,d0		! test (d0 - a0) = (byteno - set size)
+	bcs	1f		! branch if byte number < set size
+	move.l	#2,-(sp)	! ESET
+	bsr	.trp
+	jmp	(a1)
+1:
+	bchg	#0,d0		! flip lowest 2 bits for peculiar
+	bchg	#1,d0		! addressing within long
+	bset	d1,0(sp,d0.l)	! set bit to 1; note: d1 modulo 8
+	jmp	(a1)
+!<ar:sti.s                472>!
+.define	.sti
+.sect	.text
+
+.sti:
+! <: d0 (#bytes)
+! <: a0 (destination)
+! remove(a1,ALL)
+! erase(d0,a0)
+! >: -
+	move.l	(sp)+,a1	! return address
+	asr.l	#1,d0		! d0 := d0/2; test whether d0 was 1
+	bne	1f		! branch if # bytes > 1
+	move.l	(sp)+,d0	
+	move.b	d0,(a0)
+	jmp	(a1)
+1:
+	asr.l	#1,d0		! d0 := d0/2; test whether d0 was 2
+	bne	1f		! branch if # bytes > 2
+	move.l	(sp)+,d0
+	move.w	d0,(a0)
+	jmp	(a1)
+1:				! # bytes >= 4
+	move.l	(sp)+,(a0)+
+	sub.l	#1,d0
+	bhi	1b
+	jmp	(a1)
+!<ar:str.s                336>!
+.define	.str2
+.sect	.text
+
+! Store heap pointer
+
+.str2:
+! <: d0 (new hp)
+! erase(d0)
+! >: -
+	move.l	d0,.reghp
+	cmp.l	.limhp,d0	! newhp < limhp
+	blt	1f
+	add.l	#0x0400,d0	! round up to next 1k multiple
+	and.l	#~0x03FF,d0
+
+	cmp.l	sp,d0		! newhp > sp
+	bgt	2f
+	move.l	d0,.limhp	! Set new limhp
+
+1:
+	rts
+2:
+	move.l	#17,(sp)	! EHEAP
+	bra	.fat
+!<ar:fltused.s            365>!
+.define	__fltused
+.sect	.data
+! A reference to this variable is generated if a module contains
+! floating point operations. This might be used to select between
+! a large floating-point-based and a small integer-only based version
+! of printf() in the C library. Tricky!!!
+! Provide here a dummy version for if __fltused is not defined by now.
+__fltused:
+	.data4	0
+!<ar:trp.s               1323>!
+.define	.fltrp,.trp, .fat, badsiz
+.sect	.text
+
+.fltrp:
+	move.l	(sp),-(sp)	! copy return address
+	move.l	d0,4(sp)	! trap number on stack
+.trp:
+	movem.l	d0-d7/a0-a6,-(sp)
+	move.l	64(sp),d0	! trap number
+	cmp.l	#16,d0
+	bcc	1f		! branch if trap number >= 16
+	move.w	.trpim,d1	! interrupt mask
+	btst	d0,d1		! ignore if masked (bit on)
+	bne	2f
+1:
+	move.l	.trppc,a0	! PC of trap handler
+	move.l	a0,d1		! test for 0
+	beq	.err
+	move.l	d0,-(sp)	! trap number
+	clr.l	.trppc		! avoid recursion
+	jsr	(a0)
+	clr.l	(sp)+		! adjust stack pointer
+2:
+	movem.l	(sp)+,d0-d7/a0-a6
+	move.l	(sp)+,(sp)	! remove parameter trap number
+	rts
+
+badsiz:	
+	move.l	#18,-(sp)	! EILLINS
+.fat:
+	move.l	(sp),-(sp)	! copy trap number
+	bsr	.trp
+	move.l	(sp)+,d0
+.err:
+	move.l	d0,-(sp)	! save trap number
+	move.l	numb,-(sp)	! 4-char string
+	divu	#10,d0
+	swap	d0
+	add.b	d0,2(sp)
+	clr.w	d0
+	swap	d0
+	beq	2f
+	divu	#10,d0
+	beq	1f
+	add.b	#'0',d0
+	move.b	d0,(sp)
+1:
+	swap	d0
+	add.b	#'0',d0
+	move.b	d0,1(sp)
+2:
+	move.l	#17,-(sp)
+	move.l	#mesg,-(sp)
+	bsr	diag		! write(2, "unrecovered trap ", 17)
+	add.l	#8,sp		! pop arguments
+	move.l	#4,-(sp)
+	pea	4(sp)
+	bsr	diag		! write(2, "  ?\n", 4)
+	add.l	#12,sp		! pop arguments and string copy
+	move.l	(sp)+,d0	! exit status = trap number
+	bra	_e_x_i_t
+
+	.sect	.data
+numb:	.ascii	"  0\n"
+mesg:	.ascii	"unrecovered trap "
+	.align
+!<ar:diag.s                56>!
+.define	diag
+.sect	.text
+
+diag:
+
+	move.l	8(sp),d0
+
+	rts
+!<ar:tailcc.s             209>!
+.define	_etext, _edata, _end
+! tricky specials for C
+! requires modules tailcc.s and tailem.s in exactly this order
+	.sect	.text
+	.align
+_etext	= .
+	.sect	.data
+	.align
+_edata	= .
+	.sect	.bss
+	.align
+_end	= .
+!<ar:tailem.s             118>!
+.define	etext, edata, ebss
+	.sect	.text
+	.align
+etext	= .
+	.sect	.data
+	.align
+edata	= .
+	.sect	.bss
+	.align
+ebss	= .

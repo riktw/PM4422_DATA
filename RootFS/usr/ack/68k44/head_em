@@ -1,0 +1,83 @@
+! @(#)head_em.s	1.14
+! definition bss (ram data) entries
+.define	hol0,.lino,.filn,.trppc,.trpim,.reghp,.limhp
+
+! definition text (code) entries
+.define	_e_x_i_t
+
+! external bss entries
+.extern ebss
+
+! external text entries
+.extern _m_a_i_n
+
+! section definition
+	.sect	.text
+
+	.base	0x400		! vector table from 0x0 to 0x3FF
+
+	.sect	.data
+
+	.sect	.bss
+
+	.sect	.text
+
+! clear bss (ram data) section
+	move.l	#ebss,d0
+	move.l	#.bss,a0
+	bra	1f
+0:
+	move.w	#0,(a0)+
+1:
+	cmp.l	d0,a0
+	bcs	0b
+
+
+! initialise bss entries
+	move.l	#ebss,.reghp	! heap starts after bss section
+	move.l	#ebss,.limhp	! empty heap for a start
+
+	move.l	#prog,.filn	! initialise filename pointer
+
+!	move.l	#0,.lino	! reset line number
+!	move.l	#0,.trppc	! no installed trap handler
+!	move.l	#0,.trpim	! no interrupts masked
+
+! init stack
+
+	move.l	#0,sp		! initial stack pointer (multiple of 4)
+	! push envp, argv and argc
+	! used by compilers if actual parameters are needed
+	move.l	#envp,-(sp)
+	move.l	#argv,-(sp)
+	move.l	#1,-(sp)	! argc (argv has 1 entry)
+
+	.sect	.data
+argv:	.data4	prog
+envp:	.data4	0
+prog:	.asciz	"PROGRAM"	! dummy entry
+	.align			! align in case prog: has odd number of chars
+
+
+
+	.sect	.text
+! call program
+	bsr	_m_a_i_n
+
+! handle program termination
+_e_x_i_t:
+
+			! return status in D0 register
+0:	bra	0b	! do it your way
+
+
+
+! bss entries
+	.sect .bss
+hol0:
+.lino:	.space 4	! line number (hll)
+.filn:	.space 4	! pointer to filename (hll)
+.reghp:	.space 4	! heap pointer
+.limhp:	.space 4	! end of current heap space
+.trppc:	.space 4	! address of installed trap handler
+.trpim:	.space 4	! trap interrupt mask

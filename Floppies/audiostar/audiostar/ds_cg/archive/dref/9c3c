@@ -1,0 +1,32 @@
+c/c3/f3b26.c:				if (e9c3c>=0)
+c/c3/f3b26.c:					e9c3c+=8;
+c/c3/f3b26.c:				a5->t_att[2].ai=e9c3c;
+c/c3/f3b26.c:				a5->t_att[1].as=f26c2(e9c3c);
+c/c3/f3b26.c:				a5->t_att[1].ai=f5686(e9c3c);
+c/c3/f3b26.c:				a5->t_att[2].ai=e9c3c;
+c/c3/f3b26.c:			a5->t_att[2].ai=e9c3c;
+c/c4/f4932.c:		e9c3c=d7-EM_LABEL12;
+c/c4/f49fc.c:extern int e9c3c;
+c/c4/f49fc.c:		e9c3c=d7-120;
+c/c4/f4a8a.c:extern int e9c38,e9c3c,e9c40;
+c/c4/f4a8a.c:			e9c3c=getc(istream);
+c/c4/f4a8a.c:			e9c3c=getemnum2();
+c/c4/f4a8a.c:			e9c3c=getemnum4();
+c/c4/f4a8a.c:			d7=e9c3c;
+c/c4/f4a8a.c:			e9c3c=d7;
+c/c4/f4e2a.c:	if (e9c3c<0 || e9c3c>0xfe)
+c/c4/f4e2a.c:	d7=e9c3c;
+c/c4/f4e2a.c:	e9f44=e9c3c;
+c/c4/f4ee4.c:			sprintf(e9d44,"I%03x%x",e0f40,e9c3c);
+c/c4/f4ee4.c:			sprintf(e9d44,"#%ld",e9c3c);
+c/c4/f4ee4.c:			if (e9c3c>=0)
+c/c4/f4ee4.c:			sprintf(a5,"%ld",e9c3c);
+c/c5/f5274.c:	if (e0f34!=0 && (ea05c=f68e6((short)e9c3c))!=0)
+c/c5/f52cc.c:	if (arg3==0 || (arg2==0xf5 && e9c3c==0))
+c/c5/f5392.c:		f56c0(4,e9c3c);
+c/c5/f5392.c:		if (e9c3c>4)
+c/c5/f5392.c:			f57cc(e9c3c);
+c/c5/f5392.c:			f56c0(e9c3c,atol(e9c44));
+c/c5/f5392.c:		return(e9c3c);
+c/c5/f5392.c:		return(e9c3c);
+c/c5/f580c.c:	switch(e9c3c)

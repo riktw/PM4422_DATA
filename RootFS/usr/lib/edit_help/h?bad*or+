@@ -1,0 +1,4 @@
+This error message indicates that you have tried to apply the '*'
+or '\+' pattern operator to something that cannot be starred or
+plussed.  This may indicate that you have tried to use '*' as itself
+in a pattern without putting a '\' in front.

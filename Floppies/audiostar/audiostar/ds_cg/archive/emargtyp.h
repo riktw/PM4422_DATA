@@ -1,0 +1,16 @@
+#define	TYP_LABEL12	1
+#define	TYP_LABEL2	2
+#define	TYP_F2		4
+#define	TYP_F3		8
+#define	TYP_STRING	16
+#define	TYP_F5		32
+#define	TYP_F6		64
+#define	TYP_F7		128
+#define	TYP_F8		256
+#define	TYP_F9		512
+#define	TYP_FA		1024
+#define	TYP_FB		2048
+#define	TYP_FC		4096
+#define	TYP_FD		8192
+#define	TYP_FE		16384
+#define	TYP_FF		32768

@@ -1,0 +1,857 @@
+-	@(#)start	1.4
+l	start
+t
+The linker serves to create a load module out of several object modules. It maps
+the object modules into the target memory,  relocates them and resolves external
+references. The linker knows the following statements to control this process.
+
+link    : specify name of load module and options for the linking process
+include : specify name of object module to be included in load module
+ram/rom : specify target memory types and target memory address ranges
+map     : specify mapping of sections in target memory
+start   : specify start address
+end     : start linking
+quit    : quit from linker
+general : the set of general statements (procedures, logging etc.)
+
+Ram/rom,  map,  start and  end statements cannot  be entered before at least one
+include statement has been given.
+.
+i	prompt_com
+i	help
+a s 1	link "" \
+"link    : specify name of load module and options for the linking process" \
+	j s link
+a s 2	include "" \
+"include : specify name of object module to be included in load module" \
+	j s include
+a s 3	ram/rom "" \
+"ram/rom : specify target memory types and target memory address ranges" \
+	j s ramrom
+a s 4	map "" \
+"map     : specify mapping of sections in target memory" \
+	j s allmap
+a s 5	start, end,quit \
+"start   : specify start address; end: start linking; quit: quit from linker" \
+	j s misc
+a s 6	general "" \
+"general : the set of general statements (procedures, logging etc.)" \
+	j s CAT_gen_com
+a s 7	free input \
+"enter a link command" \
+	j p free
+l	free
+t
+This mode  allows  you  to enter  any  link command  of your  own desire without
+intervention of the softkey package.
+.
+p s	"--> enter a link command "
+c s	""
+a f 7	command ready \
+	"select this key after entering the required command" \
+	j p execute
+i	help
+
+l	prompt_opt
+p s	"--> select option(s) "
+l	prompt_mode
+p s	"--> select mode "
+
+l	no_more_opt
+i	prompt_opt
+a f 7	"no more" options \
+	"select this key when you don't want any more options" \
+	j p execute
+i	help
+-	@(#)link	1.2
+-	---------- link ----------
+l	link
+i	link_help
+i	link_syntax
+c s	link
+i	prompt
+i	help
+a f 7	free input \
+	"lets you enter any command of your own desire" \
+	j p free
+a s 1	enter name \
+	"lets you enter a name for the output files of the linker" \
+	j s link_name link_option
+-	---------- link_option ----------
+l	link_option
+i	link_help
+i	link_syntax
+i	execute
+a f 6	free input \
+	"lets you enter any command of your own desire" \
+	j p free
+a s 1	debug option \
+	"lets you specify options for the linker debug file" \
+	e s 1 , j S link_debug
+a s 2	list option \
+	"lets you specify options for the listing file" \
+	e s 2 , j S link_list
+a s 3	search option \
+	"lets you specify where to search for unresolved external references" \
+	e s 3 , j S link_search
+-	---------- link_name ----------
+l	link_name
+t
+You should enter a name which will be used for the output files of the linker.
+
+The  load module which contains the linked together object modules will be named
+'<name>:m', where  <name>  is what you enter now.  This may be a pathname if you
+want the load module to be put in a directory other than the current directory.
+
+Depending on the options you give to the linker there may also be a listing file
+and a linker debug file.
+These will be named '<name>:p' and '<name>:b' respectively.
+.
+i	link_syntax
+p s	"--> enter name of load module to be created"
+c s	" "
+i	help
+a f 7	name ready \
+	"select this one when you have finished entering a name" \
+	j r
+-	---------- link_debug ----------
+l	link_debug
+t
+The debug option allows you to specify that you either want or don't want to get
+a linker debug file.
+
+The possible values are 'deb' and 'nodeb'.
+
+In  the first case  you get  a debug  file '<name>:b', where <name> is the first
+parameter of the link command.  his is the default case.
+
+In the second case you don't get a linker debug file.
+.
+i	link_syntax
+i	prompt
+i	help
+a s 1	debug file \
+	"select this one if you want a linker debug file" \
+	c r " deb" , j r
+a s 2	"no debug" file \
+	"select this one if you don't want a linker debug file" \
+	c r " nodeb" , j r
+-	---------- link_list ----------
+l	link_list
+t
+The list option allows you to specify what kind of listing file you want or that
+you don't want to get a listing file. The listing file may contain a window map,
+a memory map, a cross-reference listing and  a symbolic reference listing.  Also
+error messages are put into the listing file.
+The listing file is named '<name>:p', where <name> is the first parameter of the
+link command.
+
+The  possible option values  are 'lis', 'lisx', 'lisa', 'lise' and 'nolis'.  The
+default value is 'lis'.
+
+The table shows what you get in the listing file for each of these values.
+
+            window map    memory map    cross ref    symbolic ref    error mesg
+    lis         X             X                                          X
+    lisx        X             X             X                            X
+    lisa        X             X             X            X               X
+    lise                                                                 X
+    nolis       no listing file is produced
+.
+i	link_syntax
+i	prompt
+i	help
+a s 1	lis "" \
+	"get standard listing file" \
+	c r " lis" , j p listing_dir
+a s 2	lisx "" \
+	"get listing file with cross reference" \
+	c r " lisx" , j p listing_dir
+a s 3	lisa "" \
+	"get listing file with cross reference and symbolic reference" \
+	c r " lisa" , j p listing_dir
+a s 4	lise "" \
+	"get listing file with error messages only" \
+	c r " lise" , j p listing_dir
+a s 5	"no list" file \
+	"select this one if you don't want a listing file" \
+	c r " nolis" , j r
+-	---------- link_search ----------
+l	link_search
+t
+The  search option allows you to specify the directories where the linker should
+look for files that resolve as yet unresolved external references.  You can also
+specify that no searching should be done.
+
+The possible option values are 'src[=<directory list>]' and 'nosrc'.
+
+In the first case there is an optional directory list parameter. The default for
+this parameter is '=.', so if you select 'src' without a parameter, searching is
+done in your working directory.  The directory list is a comma separated list of
+up to three directory names. The list may not be empty.
+
+If you select 'nosrc',  no searching for unresolved external references is done.
+This is the default option value.
+.
+i	link_syntax
+i	prompt
+i	help
+a s 1	src "" \
+	"search in working directory for unresolved external references" \
+	c r " src" , j r
+a s 2	"src with" "dir list" \
+	"search in specified directories for unresolved external references" \
+	c r " src=" , j p link_dirlist
+a s 3	nosrc "" \
+	"don't search for unresolved external references" \
+	c r " nosrc" , j r
+-	---------- link_dirlist ----------
+l	link_dirlist
+t
+You  should enter  a comma separated list  of at least one and at most three di-
+rectory  names where searching for unresolved external references should be per-
+formed.
+
+The list should not contain any spaces.
+.
+p s	"--> enter directory list "
+c s	""
+i	help
+a f 7	list ready \
+	"select this one when you have finished entering the list" \
+	j r
+-	---------- link_help ----------
+l	link_help
+t
+The  linker creates a load module  out of object modules generated by assemblers
+or  compilers.  The  load module  can be used  as a program to run on the target
+microprocessor either  under control  of a debugger  or after is has been burned
+into a prom.
+
+The  linker is  an interactive  program.  The  commands which can be used in the
+dialog with the linker are explained in the User Manual Vol 1.
+.
+-	---------- link_free ----------
+l	link_free
+i	link_syntax
+i	free
+-	---------- link_syntax ----------
+l	link_syntax
+u	"Syntax: link name [option] ..."
+-	---------- listing_dir ----------
+l	listing_dir
+t
+The listing can be put either on the line printer or on a file.   If you want it
+to be put on a file,  you should specify  in which directory this file should be
+created.   For convenience,  we have included  a separate softkey for specifying
+that you want  the listing file created in your working directory,  as this is a
+common case.
+.
+i	prompt
+i	help
+a s 1	"list on" printer \
+	"print the listing on the line printer (default)" \
+	j r
+a s 2	working direct. \
+	"put the listing on a file in your working directory" \
+	c r "=." , j r
+a s 3	other direct. \
+	"lets you specify a directory where the listing file should be put" \
+	j p listing_dir_name
+-	---------- listing_dir_name ----------
+l	listing_dir_name
+p s	\
+"--> enter the name of a directory where the listing file should be put "
+c s	=
+a f 7	dir.name ready \
+	"select this one when you have finished entering a directory name" \
+	j r
+-	@(#)include	1.3
+-	---------- include ----------
+l	include
+t
+An include statement is used to specify each one  of the object-files to be used
+as input to the linker.  These object files may reside in directories other than
+the current directory, in which case pathnames should be used.
+
+If no search option specifying  a set of search directories has been used in the
+invocation of the linker or in the link statement,  an include statement must be
+input for each object file  to be linked.   If the search option  has been used,
+the include statement for the main object file will be sufficient.
+
+In this case,  if any unresolved  external symbols  are found  in the file,  the
+linker  will search  all  object files  on the specified directories  until  the
+symbol is found  as an entry name and  the object file containing this name will
+be included in the load file.
+
+If, however, the external is not found  as an entry,  then the linker displays a
+message and continues  with the link process.  If new externals are subsequently
+found, the linker will perform a new search-pass.
+.
+p s	"--> enter object file name "
+c s	"include "
+i	help
+a f 7	input ready \
+	"select this one when you have finished entering the object file name" \
+	j p execute
+-	@(#)ramrom	1.1
+-	---------- ramrom ----------
+l	ramrom
+t
+The ram/rom window statements  are optional statements used to define the memory
+type of the target machine.  A window is any contiguous area  of the same target
+memory type.  The default ram/rom window assignments are:
+
+- If both ram and rom statements  are present then  all memory not part of these
+  windows cannot be allocated.
+- If only ram  or only rom statements  are present then  all memory not part  of
+  these windows is assumed to be of the other type.  Allocation starts at the
+  lowest available address of this other type.
+- If no ram or rom statements  are present,  the linker  will select  the window
+  types as specified in the assembler source files.
+
+Each ram and rom statement has  two hexadecimal adress parameters specifying the
+address range  of the window.   The first parameter  is the start address of the
+window; the second parameter is the end address.
+.
+i	prompt_com
+i	help
+a s 1	ram "" \
+	"ram     : define a ram window in the target memory" \
+	c r "ram" , j p window_start
+a s 2	rom "" \
+	"rom     : define a rom window in the target memory" \
+	c r "rom" , j p window_start
+-	---------- window_start ----------
+l	window_start
+t
+This hexadecimal address specifies the start address of the window.
+.
+p s	"--> enter start address "
+c s	" "
+i	help
+a f 7	address ready \
+	"select this one when you have finished entering the start address" \
+	j p window_end
+-	---------- window_end ----------
+l	window_end
+t
+This hexadecimal address specifies the end address of the window.
+.
+p s	"--> enter end address "
+c s	" "
+i	help
+a f 7	address ready \
+	"select this one when you have finished entering the end address" \
+	j p execute
+-	@(#)allmap	1.1
+-	---------- allmap ----------
+l	allmap
+t
+The  map statement allows  the overriding  of the linker mapping  algorithm  and
+permits  as much control  as necessary over the order  and addresses of sections
+being mapped. The length of common sections may be specified in a map statement.
+A map statement can define the mapping of at most 12 sections.  If more sections
+are to be mapped, a cmap statement must be used.
+
+Group map and group cmap statements are used in conjunction with the 8086 micro-
+processor.   They  allow control  of the mapping  of section groups  into target
+memory and the mapping of sections within such groups.
+.
+i	prompt_com
+i	help
+a s 1	map "" \
+"map     : specify mapping of sections in target memory" \
+	j p map
+a s 2	cmap "" \
+"cmap    : continuation of map statement" \
+	j p cmap
+a s 3	group map \
+"gr. map : specify mapping of section groups into target memory (8086 only)" \
+	j p groupmap
+a s 4	group cmap \
+"gr. cmap: continuation of group map statement (8086 only)" \
+	j p groupcmap
+-	@(#)cmap	1.1
+-	---------- cmap ----------
+l	cmap
+t
+A map statement can be followed by one or more cmap statements to allow the
+specification of more than 12 contiguous sections.
+.
+c s	cmap
+i	prompt
+i	help
+a s 1	section specs \
+	"select this one to start entering the section specifications" \
+	j s map_sections map_sect_loop
+-	@(#)groupcmap	1.1
+-	---------- groupcmap ----------
+l	groupcmap
+i	group_help
+c s	cmap
+i	prompt
+i	help
+a s 1	map sections \
+	"select this variant to map sections within a group" \
+	j p groupcmap_sect
+a s 2	map group \
+	"select this variant to map groups one after another" \
+	j p group_spec
+-	---------- groupcmap_sect ----------
+l	groupcmap_sect
+i	group_help
+i	prompt
+i	help
+a s 1	load address \
+"select this one if you want to specify a load address for the first section" \
+	j p groupcmap_load
+a s 2	"no load" address \
+"map the sections at the first unused address in the group" \
+	j s map_sections map_sect_loop
+-	---------- groupcmap_load ----------
+l	groupcmap_load
+t
+The hexadecimal load address specifies  the address where  the first section  of
+the group will be mapped. Other sections will be mapped one after another in the
+order specified.
+.
+p s	"--> enter load address "
+c s	" "
+i	help
+a f 7	address ready \
+	"select this one when you have finished entering the load address" \
+	j s map_sections map_sect_loop
+-	---------- group_help ----------
+l	group_help
+t
+The group map statement is a special map statement  for 8086 sections groups, as
+defined by the assembler group statement.  It maps the section group into target
+memory at  a specified load address.   If more (entire) section groups should be
+mapped contiguously, a group cmap statement must be used for the second and each
+subsequent group.
+
+The group cmap statement also allows mapping of sections within groups.  To this
+end the  group cmap statement  has an optional load address parameter to specify
+the load adress of the first section.
+
+The load address should be hexadecimal.
+.
+-	@(#)groupmap	1.1
+-	---------- groupmap ----------
+l	groupmap
+i	group_help
+p s	"--> enter load address "
+c s	"map "
+i	help
+a f 7	address ready \
+	"select this one when you have finished entering the load address" \
+	j p group_spec
+-	---------- group_spec ----------
+l	group_spec
+i	group_help
+p s	"--> enter group name "
+c s	" group="
+i	help
+a f 7	name ready \
+	"select this one when you have finished entering the group name" \
+	j p execute
+-	@(#)map	1.1
+-	---------- map ----------
+l	map
+t
+The map statement specifies  a list of sections  which will  be mapped one after
+another into target memory,  together with a load address for the first section.
+At most 12 sections can be mapped by one map statement.  If more sections are to
+be mapped, a cmap statement must be used.
+
+The load address should be hexadecimal.
+.
+p s	"--> enter load address "
+c s	"map "
+i	help
+a f 7	address ready \
+	"select this one when you have finished entering the load address" \
+	j s map_sections map_sect_loop
+-	---------- map_sections ----------
+l	map_sections
+t
+A section specification has the format:
+        section-name [length]
+
+The optional length part is applicable only to common sections. It specifies the
+length of the common section.
+.
+p s	"--> enter section specification "
+c s	" "
+i	help
+a f 7	input ready \
+	"select this one when you have finished the section specification" \
+	j r
+-	---------- map_sect_loop ----------
+l	map_sect_loop
+t
+At most 12 section specifications may  be involved in one map or cmap statement.
+If more  than 12 sections  should be mapped  a (another) cmap statement  must be
+used.
+.
+i	execute
+a f 6	more sections \
+	"select this one if you have more sections to be mapped" \
+	j s map_sections
+-	@(#)misc	1.1
+-	---------- misc ----------
+l	misc
+t
+The start statement allows specification of a start address for the program.
+
+The end statement is used to end the input of link statements. After this
+statement the linker starts the actual linking process.
+
+The quit statement stops the linker without further processing.
+.
+i	prompt
+i	help
+a s 1	start "" \
+	"specify a start address for the program" \
+	c r start , j p start_addr
+a s 2	end "" \
+	"start the linking process" \
+	c r end , j p execute
+a s 3	quit "" \
+	"quit from the linker" \
+	c r quit , j p execute
+-	@(#)start_addr	1.1
+-	---------- start_addr ----------
+l	start_addr
+t
+The start address can  be specified either  in hexadecimal  or symbolically.  In
+the latter case the symbol must  be an entry name  in one of the object modules.
+.
+p s	"--> enter hexadecimal or symbolic start address "
+c s	" "
+i	help
+a f 7	input ready \
+	"select this one when you have finished entering the start address" \
+	j p execute
+-	@(#)CAT_gen_com	1.2
+l	CAT_gen_com
+t
+The commands in this group interact with the environment.
+
+The group contains commands to:
+- abort the current task or a function previously initiated
+- display the current date or time
+- start or stop logging
+- set or display the number of lines per page for printer output
+- switch from standard input to a procedure file or stop a command procedure
+- execute a UNIX shell command
+- place comment in a line of input
+.
+i	prompt
+a s 1	abort ""\
+	"abort the current program or a function previously initiated"\
+	c r "abort " , j p abort
+a s 2	date time\
+	"display the current date or time"\
+	j p date_time
+a s 3	logging ""\
+	"start/stop logging or display logging status"\
+	j p logging
+a s 4	lines "per page"\
+	"set or display the number of lines per page for printer output"\
+	c r "plp " , j p plp
+a s 5	command proc\
+	"start/stop a command procedure"\
+	j p com_proc
+a s 6	shell command\
+	"execute a UNIX command in a 'child' shell"\
+	c s "! " , j p shell
+a s 7	comment command\
+	"place comment or a message in a line of input"\
+	c s "* " , j p comment
+i	help
+-=============================================================
+l	prompt
+p s	"--> select softkey "
+l	prompt_com
+p s	"--> select command "
+
+l	help
+a f 8	help "" "activate the help-function" h
+
+l	execute
+i	prompt
+a f 7	execute "" "execute the command-line" \
+	x , r
+i	help
+-=============================================================
+-	@(#)abort	1.1
+l	abort
+t
+The ABORT command aborts the current program or a function  previously
+initiated (logging or a command procedure).  After an  abort  command,
+the system displays a message on the screen, indicating which function
+or task was aborted,  followed by  a  new  prompt. If  no  operand  is
+specified,  not only the program but also the catalogued procedure, if
+active, will be aborted.
+.
+i	prompt
+a s 1	program ""\
+	"abort program and command procedure (if active)"\
+	j p execute
+a s 2	logging ""\
+	"abort logging, nothing is send to the printer or to a file"\
+	c r "log " , j p execute
+a s 3	command proc\
+	"abort command procedure"\
+	c r "proc " , j p execute
+i	help
+-=============================================================
+-	@(#)com_proc	1.1
+l	com_proc
+t
+A command procedure call can be used to switch from standard input to a
+procedure file.  A command procedure can be halted by the SUSPEND  PROC
+command, after which it can be resumed by the CONTINUE PROC command.  A
+command procedure can be completely stopped by the ABORT PROC command.
+.
+i	prompt
+a s 1	call proc\
+	"call a command procedure"\
+	c s "proc " , j p com_proc_name
+a s 2	suspend proc\
+	"suspend a command procedure"\
+	c r "suspend proc " , j p execute
+a s 3	continue proc\
+	"continue a suspended command procedure"\
+	c r "continue proc " , j p execute
+a s 4	abort proc\
+	"abort a command procedure"\
+	c r "abort proc " , j p execute
+i	help
+
+l	com_proc_name
+t
+The PROC command is used to switch from standard input to a procedure file.
+Procedure files, which can be kept  on  disk,  can  contain  sequences  of
+command strings which are to be repeated at frequent intervals during  the
+development cycle.
+.
+p r	"--> enter procedure name"
+a f 7	name ready\
+	"select this key after entering the procedure name"\
+	j p proc_par
+i	help
+
+l	proc_par
+t
+There are two types of parameters:
+- keyword parameters:
+	in the command procedure these are defined as follows:
+	@<keyword> = <default-value>@
+- positional parameters:
+	in the command procedure these are defined as follows:
+	@<nn> = <default-value>@
+	
+in which:
+<keyword> is a string of up to 4 alpha-numeric characters, starting with
+	  an alphabetic character.
+<default> is a string of characters excluding @, or empty.
+<nn>	  is an unsigned decimal integer from 1 to 10.
+
+If a default value is specified in the command procedure, the parameter
+may be omitted from the parameter list in the PROC command.
+.
+p s	"--> choose parameter type "
+a s 1	pos par\
+	"select this key to enter a positional parameter"\
+	c r " " , j p proc_par_val
+a s 2	keyword par\
+	"select this key to enter a keyword parameter"\
+	j p proc_par_kwd
+a s 3	omit "pos par"\
+	"select this key if you want to omit a positional parameter"\
+	j p proc_npar
+a f 7	"no more" par's\
+	"select this key after entering the required parameters"\
+	j p execute
+i	help
+
+l	proc_par_kwd
+t
+A keyword is a string of up to 4 alpha-numeric characters, starting with
+an alphabetic character.
+.
+p r	"--> enter keyword "
+c s	" "
+a f 7	keyword ready\
+	"select this key after entering the required keyword"\
+	c s "=" , j p proc_par_val
+i	help
+
+l	proc_par_val
+t
+An actual value or a repeat list may be entered.  An actual value  is  a
+string of characters. A repeat list is a list of actual values separated
+by commas, and enclosed by parenthesis '( )'.
+	If a default value for the parameter is specified in the command
+procedure the value may also be omitted.
+.
+p r	"--> enter value or repeat list "
+c s	""
+a f 7	val/list ready\
+	"select this key after entering the actual value or repeat list"\
+	j p proc_npar
+i	help
+
+l	proc_npar
+i	proc_par
+e	a
+a s 1	pos par\
+	"select this key to enter a positional parameter"\
+	c r " , " , j p proc_par_val
+a s 2	keyword par\
+	"select this key to enter a keyword parameter"\
+	c r " ," , j p proc_par_kwd
+a s 3	omit "pos par"\
+	"select this key if you want to omit a positional parameter"\
+	c r " ,"
+a f 7	"no more" par's\
+	"select this key after entering the required parameters"\
+	j p execute
+i	help
+-=============================================================
+-	@(#)comment	1.1
+l	comment
+t
+The comment command (indicated by the "asterisk") is used to
+place comment or a message in a line of input.
+.
+p r	"--> enter comment line "
+a f 7	comment ready\
+	"select this key after entering a comment line"\
+	j p execute
+i	help
+-=============================================================
+-	@(#)date_time	1.1
+l	date_time
+i	prompt_com
+a s 1	display date\
+	"display current date"\
+	c r "date " , j p execute
+a s 2	display time\
+	"display the current system time"\
+	c r "time" , j p execute
+i	help
+-=============================================================
+-	@(#)logging	1.1
+l	logging
+t
+Logging can take place on a file or on the line printer.  In  case  of
+logging on a file (file type is 'p') the log is appended to that file.
+When logging is started, it can be stopped in different ways.
+
+- ABORT LOG:	stops logging and in case of file logging removes that
+		file,  in case of printer logging nothing is  send  to
+		the printer.
+- SUSPEND LOG:	logging stops,  but an ABORT LOG command can still  be
+		executed.  Suspended logging can  be  resumed  by  the
+		CONTINUE LOG command.
+- LOGOFF:	logging stops and in case of file logging the file  is
+		closed,  in case of printer logging the log is send to
+		the printer.
+.
+i	prompt
+a s 1	display status\
+	"display the current logging status"\
+	c r "log " , j p execute
+a s 2	file logging\
+	"start logging on a file"\
+	c r "log " , j p logging_file
+a s 3	printer logging\
+	"start logging on the line printer"\
+	c r "log /lp " , j p execute
+a s 4	suspend logging\
+	"logging stops , but an abort log can still be executed"\
+	c r "suspend log " , j p execute
+a s 5	continue logging\
+	"continues logging after a 'suspend log' command"\
+	c r "continue log " , j p execute
+a s 6	stop logging\
+	"logging stops and the log is send to a file or the line printer"\
+	c r "logoff " , j p execute
+i	help
+
+l	logging_file
+t
+The syntax of a file identifier is:
+
+<file-id>  ::= <filename> | <filename>:<file-type>
+
+<filename>  := full UNIX pathname ending with filename of up to 6 characters
+
+<file-type> := only type 'p' is allowed
+.
+p s	"--> enter file identifier "
+c s	""
+a f 7	file-id ready\
+	"select this key after entering the required file identifier"\
+	j p execute
+i	help
+-=============================================================
+-	@(#)plp	1.1
+l	plp
+t
+This command is used to set or display the number  of  lines  per  page
+for printer output. The number of lines must lie in the range 20 - 255.
+The default value is 60.
+.
+i	prompt
+a s 1	display ""\
+	"display the current setting of the number of lines per page"\
+	j p execute
+a s 2	set ""\
+	"specify the required number of lines (20 -255)"\
+	j p plp_value
+i	help
+
+l	plp_value
+t
+The number of lines must lie in the range 20 - 255.
+.
+p s	"--> enter value "
+c s	""
+a f 7	value ready\
+	"select this key after entering the required value"\
+	j p execute
+i	help
+-=============================================================
+-	@(#)shell	1.1
+l	shell
+t
+The ! (shell) command calls a 'child' shell to execute the specified command
+which can be any UNIX command.
+.
+p r	"--> enter UNIX command "
+a f 7	command ready\
+	"select this key after entering the required UNIX command"\
+	j p execute
+i	help
+-=============================================================
+-	@(#)suspend	1.1
+l	suspend
+t
+The suspend command causes the current command procedure or logging to be
+suspended.
+.
+p s	prompt
+a s 1	logging ""\
+	"suspend logging"\
+	c r "log " , j p execute
+a s 2	command proc\
+	"suspend command procedure"\
+	c r "proc " , j p execute
+i	help
+-=============================================================
+q

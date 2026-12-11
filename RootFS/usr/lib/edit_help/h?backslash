@@ -1,0 +1,7 @@
+This error message indicates that in a pattern, the right-hand-side
+of an 's', or the separator of a 'j', you have placed a backslash
+('\') in front of some character which has no special meaning for the
+backslash to turn on or off.  This usually means that you have either
+mistyped something (try it again to be sure) or have tried to use the
+backslash as an ordinary character in one of these situations (you
+must type '\\' for this).

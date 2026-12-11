@@ -1,0 +1,6 @@
+case $TERM in
+tnrow|tn100)
+	SOFTKEYS=':KM=56781234:k1=\EOT:k2=\EOU:k3=\EOV:k4=\EOW:k5=\EOP:k6=\EOQ:k7=\EOR:k8=\EOS'
+	export SOFTKEYS
+	;;
+esac

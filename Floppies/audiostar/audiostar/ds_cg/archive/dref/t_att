@@ -1,0 +1,98 @@
+c/c0/f007c.c:				if (result.e_att.ar==a4->t_att[0].ar)
+c/c0/f007c.c:						if (a4->t_att[d7].ar==result.e_att.ar)
+c/c0/f007c.c:			f7368(lf9dc.t_att[0].ar,-1,1);
+c/c0/f007c.c:				f7368(lf9dc.t_att[d7].ar,-1,1);
+c/c0/f007c.c:				e24dc[d7].t_att[0].ai=0;
+c/c0/f007c.c:				ddebmsg1("e24dc[%d].t_att[0].ai=0\n",d7);
+c/c0/f007c.c:				e24dc[d7].t_att[1].ai=0;
+c/c0/f007c.c:				ddebmsg1("e24dc[%d].t_att[1].ai=0\n",d7);
+c/c0/f007c.c:				e24dc[d7].t_att[0].ai=1;
+c/c0/f007c.c:				ddebmsg1("e24dc[%d].t_att[0].ai=1\n",d7);
+c/c0/f007c.c:				e24dc[d7].t_att[1].as=f26c2(result.e_att.ai);
+c/c0/f007c.c:				ddebmsg2("e24dc[%d].t_att[1].as=0x%x\n",d7,e24dc[d7].t_att[1].as);
+c/c0/f007c.c:				e24dc[d7].t_att[2].ai=result.e_att.ai;
+c/c0/f007c.c:				ddebmsg2("e24dc[%d].t_att[2].ai=0x%x\n",d7,result.e_att.ai);
+c/c0/f007c.c:				e24dc[d7].t_att[0].ai=2;
+c/c0/f007c.c:				ddebmsg1("e24dc[%d].t_att[0].ai=2\n",d7);
+c/c0/f007c.c:				e24dc[d7].t_att[1].as=result.e_att.as;
+c/c0/f007c.c:				ddebmsg2("e24dc[%d].t_att[1].as=0x%x\n",d7,result.e_att.as);
+c/c2/f2786.c:                    result.e_att.ai=tp->t_att[node->ex_rnode-1].ai;
+c/c2/f2786.c:                    result.e_att.as=tp->t_att[node->ex_rnode-1].as;
+c/c2/f2786.c:                    result.e_att.ar=tp->t_att[node->ex_rnode-1].ar;
+c/c2/f2786.c:            result.e_att.ai=ead68[node->ex_lnode].t_att[2].ai & 0xffff;
+c/c2/f2786.c:            result.e_att.ai=ead68[node->ex_lnode].t_att[2].ai << 16;
+c/c2/f2786.c:            d3=tp->t_att[0].ar;
+c/c3/f3b26.c:			a5->t_att[0].ai=0;
+c/c3/f3b26.c:			a5->t_att[1].ai=0;
+c/c3/f3b26.c:				a5->t_att[0].ai=1;
+c/c3/f3b26.c:				a5->t_att[2].ai=e9c3c;
+c/c3/f3b26.c:				a5->t_att[1].as=f26c2(e9c3c);
+c/c3/f3b26.c:				a5->t_att[0].ai=2;
+c/c3/f3b26.c:				a5->t_att[1].ai=f5686(e9c3c);
+c/c3/f3b26.c:				a5->t_att[0].ai=2;
+c/c3/f3b26.c:				a5->t_att[1].as=f4ee4(d7);
+c/c3/f3b26.c:				a5->t_att[2].ai=e9c3c;
+c/c3/f3b26.c:		a5->t_att[1].as=f4ee4(d7);
+c/c3/f3b26.c:			a5->t_att[0].ai=0;
+c/c3/f3b26.c:			a5->t_att[0].ai=1;
+c/c3/f3b26.c:			a5->t_att[2].ai=e9c3c;
+c/c3/f3b26.c:			a5->t_att[0].ai=2;
+c/c6/f6148.c:				fprintf(ostream,"%s",e58d8[rstructs[tp->t_att[0].ar].regnamidx]);
+c/c6/f6148.c:				fprintf(ostream,"%ld",tp->t_att[fldno-1].ai);
+c/c6/f6148.c:				fprintf(ostream,"%s",tp->t_att[fldno-1].as);
+c/c6/f6148.c:				if (tp->t_att[fldno-1].ar<=0 || tp->t_att[fldno-1].ar>=17)
+c/c6/f6148.c:					assert("tp->t_att[fldno-1].ar>0 && tp->t_att[fldno-1].ar<NREGS");
+c/c6/f6148.c:				fprintf(ostream,"%s",e58d8[rstructs[tp->t_att[fldno-1].ar].regnamidx]);
+c/c6/f6536.c:			fprintf(ostream,"%ld",arg->t_att[d7-1].ai);
+c/c6/f6536.c:			fprintf(ostream,"%s",arg->t_att[d7-1].as);
+c/c6/f6536.c:			fprintf(ostream,"%s",e58d8[rstructs[arg->t_att[d7-1].ar].regnamidx]);
+c/c6/f6bc8.c:            if (f8894(&rstructs[arg1->t_att[0].ai].r_contents,
+c/c6/f6bc8.c:                        &rstructs[arg2->t_att[0].ai].r_contents)!=0
+c/c6/f6bc8.c:                && rstructs[arg1->t_att[0].ai].r_contents.t_token!=0)
+c/c6/f6bc8.c:            if (arg1->t_att[0].ai!=1)
+c/c6/f6bc8.c:                f7406(arg2->t_att[0].ai);
+c/c6/f6bc8.c:                rstructs[arg2->t_att[0].ai].r_contents=rstructs[arg1->t_att[0].ai].r_contents;
+c/c6/f6bc8.c:                rstructs[arg1->t_att[0].ai].r_contents=rstructs[arg2->t_att[0].ai].r_contents;
+c/c6/f6bc8.c:            if (f8894(&rstructs[arg2->t_att[0].ai].r_contents,arg1)!=0)
+c/c6/f6bc8.c:            f7406(arg2->t_att[0].ai);
+c/c6/f6bc8.c:            rstructs[arg2->t_att[0].ai].r_contents= *arg1;
+c/c6/f6bc8.c:                    if (a4->r_contents.t_att[d6].ar!=arg2->t_att[0].ar)
+c/c6/f6bc8.c:        if (f8894(arg2,&rstructs[arg1->t_att[0].ar].r_contents)!=0)
+c/c6/f6bc8.c:        rstructs[arg1->t_att[0].ar].r_contents= *arg2;
+c/c6/f6f7c.c:		if (e24dc[d7].t_att[0].ai==0)
+c/c6/f6f7c.c:			eac00[d7].e_att.ai=e24dc[d7].t_att[2].ai;
+c/c6/f6f7c.c:			eac00[d7].e_att.ai=e24dc[d7].t_att[1].ai;
+c/c7/f7420.c:		a5->r_contents.t_att[d7].ai=0;
+c/c7/f7420.c:		if (a5->r_contents.t_token== -1 && arg==a5->r_contents.t_att[0].ai)
+c/c7/f7420.c:				if (a4->t_type[d7]==EV_REG && arg==a5->r_contents.t_att[d7].ai)
+c/c7/f752a.c:			a5->r_contents.t_att[d7].ai=0;
+c/c7/f75bc.c:			incrtcount(a4->t_att[0].ar);
+c/c7/f75bc.c:					incrtcount(a4->t_att[d7].ar);
+c/c7/f7cec.c:		fndstradr(a2->t_att[1].as,needstr);
+c/c7/f7cec.c:				fndstradr(tp->t_att[d7].as,needstr);
+c/c7/f7cec.c:				fndstradr(tp->t_att[d7].as,needstr);
+c/c8/f8218.c:		d7=arg1->t_att[0].ar+1;
+c/c8/f8218.c:		    || ((arg2->s0004[0]&1)==0 && f73de(arg1->t_att[0].ar)>1))
+c/c8/f831e.c:			token->t_att[d7].ar=0;
+c/c8/f831e.c:			token->t_att[0].ar=tp->t_att[inp->in_info[1]-1].ar;
+c/c8/f831e.c:		token->t_att[0].ar=inp->in_info[0];
+c/c8/f831e.c:		token->t_att[0].ar=d7;
+c/c8/f831e.c:		token->t_att[0].ar=d6;
+c/c8/f831e.c:				token->t_att[d7].ar=0;
+c/c8/f831e.c:					token->t_att[d7].ai=result.e_att.ai;
+c/c8/f831e.c:					token->t_att[d7].as=result.e_att.as;
+c/c8/f831e.c:					token->t_att[d7].ar=result.e_att.ar;
+c/c8/f85ea.c:			token->t_att[0].ar=tp->t_att[inp->in_info[1]-1].ar;
+c/c8/f85ea.c:		token->t_att[0].ar=inp->in_info[0];
+c/c8/f85ea.c:		token->t_att[0].ar=att;
+c/c8/f85ea.c:				token->t_att[d7].ar=0;
+c/c8/f85ea.c:				token->t_att[d7].ai=result.e_att.ai;
+c/c8/f85ea.c:				token->t_att[d7].as=result.e_att.as;
+c/c8/f85ea.c:				token->t_att[d7].ar=result.e_att.ar;
+c/c8/f8894.c:		if (arg2->t_att[0].ai!=arg1->t_att[0].ai)
+c/c8/f8894.c:			if (arg1->t_att[d7].ai!=arg2->t_att[d7].ai)
+c/c8/f8894.c:			if (arg1->t_att[d7].ar!=arg2->t_att[d7].ar)
+c/c8/f8894.c:			if (strcmp(arg1->t_att[d7].as,arg2->t_att[d7].as)!=0)
+c/c8/f8c3e.c:		return(rstructs[arg->t_att[0].ar].i0004);
+c/c8/f8c84.c:		f7368(arg1->t_att[0].ar,arg2,0);
+c/c8/f8c84.c:			f7368(arg1->t_att[d7].ar,arg2,0);

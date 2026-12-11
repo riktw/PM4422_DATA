@@ -1,0 +1,1 @@
+cc -Rcc-Xp -Rcpp-DPMDS_II -o trydis main.c estdio.s procentry.s

@@ -1,0 +1,665 @@
+@(#)prominfo	1.8
+
+
+This file contains the prom programmer information data base
+as described in prominfo.5.
+
+
+
+>b 
+A prom in the prom programmer can be blank checked using 
+the blank check command.
+
+Syntax:        b
+
+The processor will reply :
+
+        "Prom empty"
+
+     or "Prom not empty".
+>. 
+>d 
+Prom data is checked against the contents of the data store. 
+All prom data will be shown that differ from the data store values.
+
+Syntax:         d [ Bs [ Es [ Bp ] ] ]
+
+Default:        d [ Bs:=Ls [ Es:=Hs [ Bp:=Bs ] ] ]
+>. 
+>e 
+The prom processor data store can be altered, examined or
+filled in the edit mode.
+
+Syntax:        e [ Bs ]
+Default        e [ Bs:=Ls ]
+
+When the edit mode is entered, the screen will be cleared, 
+the display will show the editor lay-out.
+The cursor will be positioned at the address specified in the edit command.
+You can alter the data store contents by typing new values.
+You can use the cursor motion keys.
+Move the cursor screen a page backward or forward by typing '-' or '+'.
+
+An underscore is printed if the data store is not initialised at an address.
+
+Hit 'q' to exit the edit mode.
+>. 
+>f 
+The fill command causes the data store to be filled with a 
+constant value or a sequence of values.
+
+
+Syntax         f Bs Es Va [.. [ Va ] ..]
+
+
+Example        f 0 20 1234567
+               
+               Will fill the data store starting at address 0
+               up to address 20 with:
+
+               12 34 56 71 23 45 67 12 34 56 71 23 45 67 12 34 
+               56 71 23 45 67 12 34 56 71 23 45 67 12 34 56 71
+>. 
+>i 
+The invert command will cause a one's complement computation the 
+data store at the specified locations.
+
+Syntax         i [ Bs [ Es ] ]
+Default        i [ Bs:=Ls [ Es:=Hs ] ]
+
+>. 
+>l 
+The load command empties the data store and then 
+copies a file or a section of a file into the data store.
+
+Syntax        l filename [ section_name ]
+
+A file in PMDS load format or in the out(5) format will be loaded
+into the data store.
+
+After a load command Ls (lowest logical address in data store) will
+be set to the lowest logical address in the load file or loaded
+section, Hs (highest logical address in data store) will be set
+to the highest logical address in the load file or section.
+
+For input files in the out(5) format,
+it is allowed to specify a section of a file that has to be loaded.
+It then is necessary that the loadfile contains a symbol table.
+The symbol table is always generated at compilation time if not
+compilation was done using the -s (strip) flag.
+>. 
+>p 
+The program command is used to copy the data store into proms.
+
+Syntax        p [ Bs [ Es [ Bp ] ] ]
+Default       p [ Bs:=Ls [ Es:=Hs [ Bp:=Bs ] ] ]
+
+When the specified address range exceeds the prom, the prom processor
+will request to insert new proms.
+When the prom has only partly to be filled, the prom contents will not
+be changed in the remaining area. 
+>. 
+>q 
+Quit will cause an exit from the prom processor.
+Note that the data in the data store is not saved.
+
+Syntax        q
+>. 
+>r 
+The read command is used to copy the contents of a prom into the 
+data store.
+
+Syntax        r [ Bp [ Ep [ Bs ] ] ]
+Default       r [ Bp:=Lp [ Ep:=Hp [ Bs:=Bp ] ] ]
+
+When the specified address range exceeds the prom, the prom processor
+will request to insert new proms.
+>. 
+>s 
+The sum check command is used to compute a checksum at the data store
+by adding all bytes (Ws=1) or by adding all two bytes words (Ws=2),
+starting at Bs ending at Es into two bytes. 
+If a store address As is specified, then the two bytes result is stored
+in the data store starting at address As.
+
+Syntax        s [ Bs [ Es [ Ws [ As ] ] ] ]
+Default       s [ Bs:=Ls [ Es:=Hs [ Ws:= 1 ] ] ]  no store of result
+>.
+>S 
+The S command will request the prom programmer to compute checksums.
+
+Syntax        S
+
+The response(s) of the prom programmer will be shown.
+>. 
+>w 
+Write copies the data store starting at address Bs up to Es into a file.
+
+Syntax        w [ [ Bs [ Es ] ] file ]
+Default       w [ [ Bs:=Ls [ Es:=Hs ] ] file:=old ] 
+
+The format of the file will be in the out(5) format, containing
+only the actual data. The file will contain section caled ".pr-XX".
+More the one section is generated if the data store contains empty fields.
+Up to 64 sections can be generated. If more sections have to be generated
+a warning will be given telling not all data could be saved. In this case
+save the data store using multiple write commands indicating ranges.
+If the data store contains partly initialized bytes, they will be padded with 
+'F'.
+
+If you want to translate the format out(5) to ":m" format, use :
+
+              w file
+              !/usr/bin/convpmds file out
+
+You will receive a message telling you that no :b and :a files have been
+generated. The data will be in out:m.
+>. 
+>c 
+The characteristics command is used to set the prom processor
+characteristics, or to examine the current characteristics.
+
+Syntax        c  [ characteristic=selection]
+
+The command without parameters will cause the current characteristics
+to be printed. When parameters are specified, the characteristics can 
+be altered.
+
+The characteristics can be:
+
+              c b=        begin address in data store
+              c e=        end address in data store
+              c l=        programmer-processor communication logging 
+              c m=        programming mode
+              c p=        prom programmer type
+              c t=        prom type
+              c v=        V24 line
+>. 
+>v 
+Verify is used to check proms against the data store.
+
+Syntax        v [ Bs [ Es [ Bp ] ] ]
+Default       v [ Bs:=Ls [ Es:=Hs [ Bp:=Bs ] ] ]
+
+The prom processor will reply:
+
+             "Prom equal to data ", or
+             "Prom not equal to data".
+>. 
+>E 
+>error inquiry 
+>Error inquiry 
+Some prom programmers can be requested to output an error indication.
+
+Syntax        E
+
+The response of the prom programmer will be shown.
+The prom programmer manual will have to be examined to understand
+the error indication.
+>. 
+>!
+The shell will be invoked when an exclamation sign is entered at the
+beginning of a command line. A one line command will be executed by 
+the shell.
+>]
+>[
+>[]
+A [ parameter ] is an optional parameter.
+
+If not specified, the default value will be taken.
+>. 
+>#  
+Your command has not been recognized!
+
+>list 
+>all 
+>commands
+>help 
+>? 
+List of all commands :
+        b        blank check prom
+        c        characteristics setting of prom processor
+        d        differences checking between data store and prom
+        e        edit data store
+        f        fill data store with a repetitive pattern
+        i        invert data store contents (one's complement)
+        l        load file or section of file
+        p        program data store into prom
+        q        quit prom processor
+        r        read prom into data store
+        s        sum check data store
+        v        verify data store and prom
+        w        write data store into file
+        E        error inquiry to programmer
+        S        prom checksums inquiry to programmer
+        !        shell invocation
+        ?        prints this list
+        x?       print information about command x
+        xxx?     print information about word xxx
+>. 
+>store
+>data store 
+The data store is the name of the internal buffer of the prom processor.
+All operations where data is concerned, are operations with respect to 
+the data store.
+
+Example:
+
+To program a load file into a prom, load a file into the
+data store, then copy the data store into the prom.
+>. 
+>empty 
+>blank check prom 
+Blank check prom.
+
+A prom in the prom programmer can be blank checked using the blank check
+command (b).
+>. 
+>not equal 
+>differences between data store and prom 
+A prom is checked against the contents of the data store using the 
+differences command (d), the comparing of data is done by the computer. 
+
+See also the verify command (v).
+>. 
+>examine 
+>alter 
+>change 
+>editing the data store 
+The prom processor data store can be altered, examined or
+filled using the edit command (e).
+>. 
+>fill the data store with a pattern 
+The data store can be filled with a constant value or a repetative pattern
+using the fill command (f).
+>. 
+>one's complement 
+>complement 
+>invert 
+The data store can be inverted using the invert command (i).
+>. 
+>part 
+>section 
+>load a file 
+A file can be loaded into the data store using the load command (l).
+>. 
+>blow
+>program
+The data store can be copied into a prom using the program command (p).
+>. 
+>exit 
+>leave 
+>quit the prom processor 
+Quit the prom processor by typing the quit command (q).
+>. 
+>read a prom 
+Read a prom into the data store by using the read command (r).
+>. 
+>sum check
+>check sum
+>sum check the data store 
+The data store can be sum checked using the sum check command (s).
+The prom programmer can be requested to do checksums using the request
+sum check command (S).
+>. 
+>save 
+>keep 
+>write
+The write command (w) is used to make a file copy of the data store.
+>. 
+>settings 
+>characteristics 
+The characteristics command is used to set the prom processor
+characteristics, or to examine the current characteristics.
+>. 
+>equal 
+>verify 
+The verify command (v)is used to check proms against the data store.
+The comparing of data is done by the prom processor.
+See also the differences command (d). 
+>. 
+>error inquiry 
+Some prom programmers can be requested to output an error indication using
+the error inquiry command (E).
+>. 
+>shell invocation
+>!shell invocation 
+The shell will be invoked when an exclamation sign is entered at the
+beginning of a command line.
+>. 
+>begin address 
+>c b= 
+Set begin address in store :
+
+              c b=address
+>. 
+>end address 
+>c e= 
+Set end address in store :
+
+              c e=address
+>. 
+>logging 
+>communication 
+>c l= 
+Switch on/off communication logging:
+
+              c l=filename 
+
+All prom programmer - prom processor communication will be logged in a
+file called filename.
+To end communication logging, enter:
+
+              c l=off
+>. 
+>nibble 
+>byte
+>even 
+>odd 
+>mode 
+>programming mode 
+>c m= 
+>pattern 
+commands for selecting programming mode:
+
+              c m=a       , program all bytes and nibbles
+              c m=h       , program only high nibbles of bytes
+              c m=l       , program only low nibbles of bytes
+              c m=e       , program only bytes at even addresses
+              c m=o       , program only bytes at odd addresses
+              c m=yn      , program using a pattern
+
+Programming patterns can be specified using a sequence of y's and n's.
+
+Example :
+              c m=yn      , program only high nibbles
+              c m=yynn    , program only high bytes
+              c m=yynnnnnn, program only very high bytes
+
+Note that the specified pattern shows the same lay out as the data the
+edit command shows.
+>. 
+>type 
+>prom type 
+>c t= 
+Select a prom type:
+
+              c t=type
+
+'type' is a prom name as mentioned in the file /etc/promcap. Your super user
+can alter this file to introduce new proms. Note that the text now at your 
+sreec will not be updated when you have introduced new proms.
+
+Try :        prompart number?
+or           size?
+
+for information about your prom.
+
+example:     2764?
+or           8k?
+>. 
+>line 
+>device 
+>V24 
+>v24 
+>c v= 
+Select a communication line
+
+              c v=line
+
+'line' is a device name. The line may not be in use already.
+
+When installing the prom processor note :
+
+-  no login protocol may be on the selected line ( see /etc/ttys ).
+-  be sure to make the line readable and writable for all prom users 
+   (chmod 666 /dev/tty..)
+>. 
+>as 
+>As 
+As      logical address in data store
+>. 
+>bs 
+>Bs 
+Bs      logical begin address in data store
+>. 
+>bp 
+>Bp 
+Bp      physical begin address in prom
+>. 
+>es 
+>Es 
+Es      logical end address in data store
+>. 
+>ep 
+>Ep 
+Ep      physical end address in prom
+>. 
+>hp 
+>Hp 
+Hp      highest physical prom address 
+>. 
+>hs 
+>Hs 
+Hs      highest logical address in data store 
+>. 
+>lp 
+>Lp 
+Lp      lowest physical prom address
+>. 
+>ls 
+>Ls 
+Ls      lowest logical address in data store 
+>. 
+>va 
+>Va 
+Va      value
+
+        Va [Va [Va ..] ]
+
+Value is a sequence of hecadecimal numbers.
+Example :
+        1234567890ABCDE
+>. 
+>ws 
+>Ws 
+Ws        word size, valid values : 1,2,3.
+>. 
+>Addresses 
+>addresses 
+>boundaries 
+>limits 
+>Kilo  
+>kilo 
+>K 
+>k 
+All adresses specified in commands to the prom processor
+are supposed to be hexa decimal.
+The hexa decimal numbers may be entered in upper or lower case
+characters.
+
+When boundaries are specified in commands, lower limit boundaries are 
+supposed to be included, upper limit boundaries are not included. 
+Addresses can also be specified in kilo-hexa decimals,
+a DECIMAL value has to be succeeded by a 'K' or 'k'.
+
+Example:
+
+        r 400 20000
+or      r 1k 128k
+
+Will read the prom starting at address 400 (hex) up to (not including)
+20000 (hex).
+>. 
+>F:
+>P:
+>prompt
+>cursor
+>return
+>line feed
+>screen oriented commands 
+
+
+When the prom processor is called it will clear the display.
+It will show the processor prompt sign 'F:', when it reads commands
+from a file, it will show the 'P' prompt when it expects input
+from the user.
+
+Commands can be repeated, and altered by using the cursor motion keys,
+the insert character key and the delete character key, and retyping
+characters.
+Typing 'return' or 'line feed' 
+will cause the command starting at the beginning of the current line
+and ending at the current cursor position to be executed.
+
+Typing ^L will cause a redraw of the screen.
+>. 
+>range
+>alter range
+>Alter range
+Some prom programmers cannot set begin addresses and have a limited
+address range. They only can program large proms in parts.
+The user has to select a range by setting a switch to be able to program
+the higher parts of the proms. 
+>.
+>0.5k
+>0.5K
+>512
+>2704
+>8704
+>321
+Enter c t=2704        for: Intel               2704/8704
+                           Toshiba             321
+
+A specification of all proms is in the file /etc/promcap.
+The super user can alter this file to meet your wishes.
+>.
+>1k
+>1K
+>1024
+>2708L
+>2708P
+>8708
+>58732S
+>68708
+>2758
+>322
+Enter c t=2708  for: Intel                      2708/8708
+                     Mitsubishi                 58732S/2708
+                     Motorola                   68708/2708L/2708P
+                     Signetics                  2708
+                     Texas Instruments          2708/27L08
+                     Toshiba                    322
+
+      c t=2758       Intel                      2758
+                     National semiconductor     2758A
+                     Texas Instruments          758A
+
+A specification of all proms is in the file /etc/promcap.
+The super user can alter this file to meet your wishes.
+>.
+>2k
+>2K
+>2048
+>2716
+>4716
+>462716
+>MCM2716
+>8516
+>2516
+>323
+>48016
+>TMS2716
+Enter c t=2716   for:Fujitsu                   8516/2716
+                     Hitachi                   462716
+                     Intel                     2716
+                     Motorola                  MCM2716
+                     Signetics                 2716
+                     Texas Instruments         2516
+                     Toshiba                   323
+
+      c t=48016      Hitachi                   48016
+
+      c t=TMS2716    Motorola                  TMS2716
+                     Texas Instruments         2716
+
+A specification of all proms is in the file /etc/promcap.
+The super user can alter this file to meet your wishes.
+>.
+>4k
+>4K
+>4096
+>462732
+>2732
+>2732A
+>462532
+>2532
+>68732-0
+>68732-1
+Enter c t=2732 for:Hitachi                     462732
+                   Intel                       2732
+
+      c t=2732a    Intel                       2732A
+
+      c t=2532     Hitachi                     462532
+                   Texas Instruments           2532
+
+      c t=68732-0  Motorola                    68732-0
+
+      c t=68732-1  Motorola                    68732-1
+
+A specification of all proms is in the file /etc/promcap.
+The super user can alter this file to meet your wishes.
+>.
+>8k
+>8192
+>2764
+>2564
+>68764
+Enter c t=2764 for:       Intel                2764
+
+      c t=Mostek2764      Mostek               2764
+
+      c t=68764           Motorola             68764
+
+      c t=2564            Texas Instruments    2564
+
+A specification of all proms is in the file /etc/promcap.
+The super user can alter this file to meet your wishes.
+>.
+>programmer
+>prom programmer
+>Data I/O
+>data i/o
+>system 17
+>system 171
+>data i/o 20b
+>Data I/O system 20b
+>data i/o 22a
+>Data I/O system 22a
+>series22
+>series 22
+>data i/o series 22
+>Data I/O series 22
+>data i/o 29a
+>Data I/O system 29a with unipac 2
+>unipac 2
+>programmer
+>prom programmer 
+>c p= 
+select a prom programmer type:
+
+              c p=name
+
+'name' is the name of a prom programmer as mentioned in the file /etc/progcap.
+
+Enter   c p=dataio17   for:     Data I/O system 17
+        c p=dataio171           Data I/O system 171
+        c p=dataio20b           Data I/O system 20b
+        c p=dataio22a           Data I/O system 22a
+        c p=series22		Data I/O series 22
+        c p=dataio29a           Data I/O system 29a with unipac 2
+
+A specification of all programmers is in the file /etc/progcap.
+The super user can alter this file to meet your wishes.
+>.

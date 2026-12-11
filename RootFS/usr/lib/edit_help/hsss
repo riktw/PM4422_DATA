@@ -1,0 +1,8 @@
+In the new text, '\n' makes 's' break the line into two lines at that
+point;  '\' immediately followed by the end of the line, with the pattern
+continuing at the beginning of the next line, has the same effect.
+
+Also in the new text, '\' followed by a digit stands for "the text matched
+by the nth occurrence of the \(-\) symbols in the pattern", where n is the
+digit.	If the \(-\) are nested, numbering is by occurrences of \( starting
+from the left.

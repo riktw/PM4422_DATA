@@ -1,0 +1,8 @@
+c/c6/f6148.c:				fprintf(ostream,"%s",e58d8[rstructs[tp->t_att[0].ar].regnamidx]);
+c/c6/f6148.c:				fprintf(ostream,"%s",e58d8[rstructs[tp->t_att[fldno-1].ar].regnamidx]);
+c/c6/f6148.c:			fprintf(ostream,"%s",e58d8[rstructs[regno].regnamidx]);
+c/c6/f643c.c:		fprintf(ostream,"%s",e58d8[rstructs[lfff8.e_att.ar].regnamidx]);
+c/c6/f6536.c:			fprintf(ostream,"%s",e58d8[rstructs[arg->t_att[d7-1].ar].regnamidx]);
+c/c7/f795c.c:			f522a(e58d8[rstructs[d5].regnamidx],rstructs[d5].i0004,0x53,d5);
+c/c7/f79e8.c:				f5b5a(e58d8[lfff0->regnamidx],-1,lfff0->i0004);
+c/c7/f79e8.c:				f5b5a(e58d8[rstructs[a5->i0008[3]].regnamidx],a5->p0004,a5->i0008[0]);

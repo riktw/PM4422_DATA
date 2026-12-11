@@ -1,0 +1,52 @@
+.SUFFIXES! .u
+HFILES=h/extern.h h/define.h h/extdcl.h h/extidcl.h h/6840.h \
+       h/6522.h h/plotter.h h/froscan.h
+deb/austnd:m! out/austnd.out
+	o_to_m out/austnd.out deb/austnd
+	anm -gn out/austnd.out>deb/austnd.n
+out/austnd.out! s/pwrup.s s/main.s s/decl.s s/init.s s/oper.s s/input.s \
+  s/leddip.s s/skey.s s/mkey.s s/miscel.s s/params.s s/screen.s s/alloc.s \
+  s/markers.s s/setptr.s s/updtra.s s/video.s s/7220fix.s s/7220var.s \
+  s/7220cmd.s s/icopy.s s/plot.s s/print.s s/plotter.s s/tstfro.s s/tstdspl.s\
+  s/averag.s s/froscan.s s/dipbits.s s/vectors.s s/intrh.s \
+  s/syserr.s s/stop.s s/ptrini.s s/wait30ms.s
+	su_to_o -o out/austnd s/alloc.s s/pwrup.s s/main.s s/decl.s s/init.s s/oper.s \
+	s/input.s s/leddip.s s/skey.s s/mkey.s s/miscel.s s/params.s \
+	s/screen.s s/markers.s s/setptr.s s/updtra.s s/video.s \
+	s/averag.s s/froscan.s s/dipbits.s s/vectors.s s/intrh.s s/wait30ms.s \
+	s/syserr.s s/stop.s s/icopy.s s/plot.s s/print.s s/plotter.s s/ptrini.s \
+	s/tstfro.s s/tstdspl.s
+s/main.s! c/main.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/main.c
+s/decl.s! c/decl.c h/define.h h/inidcl.h h/mextdcl.h
+	c_to_s -Rcc-l -Rcpp-P c/decl.c
+s/init.s! c/init.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/init.c
+s/oper.s! c/oper.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/oper.c
+s/input.s! c/input.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/input.c
+s/leddip.s! c/leddip.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/leddip.c
+s/skey.s! c/skey.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/skey.c
+s/mkey.s! c/mkey.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/mkey.c
+s/miscel.s! c/miscel.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/miscel.c
+s/params.s! c/params.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/params.c
+s/screen.s! c/screen.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/screen.c
+s/plot.s! c/plot.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/plot.c
+s/print.s! c/print.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/print.c
+s/markers.s! c/markers.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/markers.c
+s/setptr.s! c/setptr.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/setptr.c
+s/syserr.s! c/syserr.c $(HFILES)
+	c_to_s -Rcc-l -Rcpp-P c/syserr.c
+h/mextdcl.h! h/extdcl.h mextgen
+	sed -f mextgen <h/extdcl.h >h/mextdcl.h

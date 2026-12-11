@@ -1,0 +1,6 @@
+The 'w' command writes the whole text (or the range of lines given as
+addresses) into a file.  The file name is given following the 'w', separated
+from it by a space.  The number of characters written is printed.  'w' is
+not normally willing to write an empty text.
+
+For help on advanced features of 'w', try typing "h ww".

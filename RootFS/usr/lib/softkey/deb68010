@@ -1,0 +1,2755 @@
+-	@(#)start	1.1
+l	start
+
+t
+	    *** softkeys for the 68000/68010 debug processor ***
+
+ ------------ ------------ ------------ ------------ ------------ ------------
+|  SESSION   |  EMULATOR  | PROCESSOR  |  MEMORY /  |   MULTI    |  GENERAL   |
+|  CONTROL   |	SETTINGS  |	       |  REGISTER  |   DEBUG    |  COMMANDS  |
+ ------------ ------------ ------------ ------------ ------------ ------------
+   debug	break	     clock	  examine      disable	    abort
+   load		condition    halt	  memory       enable	    continue
+   map		count	     interrupt    mode	       select	    date
+   quit		trace	     mreset	  register		    log
+   wfile	trig	     reset	  status		    plp
+		voltage	     run				    proc
+			     step				    suspend
+								    time
+								    * (comment)
+								    ! (shell)
+.
+
+p s	"--> select command category "
+a s 1	session control\
+	"commands involving the general flow of a debug session"\
+	j p CAT_ses_cont_68000
+a s 2	emulator settings\
+	"commands to set the conditions for an emulation run"\
+	j p CAT_emu_set_68000
+a s 3	proces sor\
+	"commands involving the target microprocessor"\
+	j p CAT_proc_68000
+
+a s 4	"memory /" register\
+	"commands involving memory and 68000/68010 registers"\
+	j p CAT_mem_reg_68000
+
+a s 5	multi debug\
+	"commands used to control a multi-debug session"\
+	j p CAT_m_debug_68000
+a s 6	general commands\
+	"commands which interact with the environment"\
+	j p CAT_gen_com
+a s 7	free input\
+	"enter a debug command"\
+	j p CAT_free_68000
+i	help_68000
+
+l	CAT_free_68000
+p s	"--> enter a debug command "
+c s	""
+a f 7	command ready\
+	"select this key after entering the required command"\
+	c r " " , j p execute_68000
+i	help_68000
+-=============================================================
+l	addr_68000
+t
+The syntax of hexadecimal values and symbolic references:
+
+<hex-value>   := 1 to 6 hexadecimal digits
+			  (depending on the appropriate boundary)
+
+<symbolic-ref>    ::= <module-name> # <statement-number> |
+		      <module-name> .<label> |
+		      <module-name> .<label> <rel-offset>
+
+<module-name>      := the <file-id> of the relevant assembly debug file. Note
+		      that this may be omitted where it is the same as the last
+		      <module-name> used.
+<statement-number> := sequence number of a source-code statement in the source
+		      module; in decimal
+<label>		   := name of a label used in the source module
+<rel-offset>	  ::= +<value> | -<value>
+.
+p s	"--> enter address value "
+c s	""
+a f 7	address ready\
+	"select this key after entering the required address"\
+	c r " " , j r
+i	help_68000
+
+l	68_addr_range_68000
+t
+The syntax of an address range is:
+
+<address-range>	::= <address> (<address> | length=<length>)
+
+<address>       ::= (address= | <empty>) (<mode> | <empty>)
+                    (<hex-value> | <symbolic-ref>)
+
+<mode>		::= sp | up | sd | ud
+.
+p s	"--> select mode for address range "
+a s 1	sp mode\
+	"select address range in supervisor program mode"\
+	c r "sp " , j p addr_range_68000
+a s 2	up mode\
+	"select address range in user program mode"\
+	c r "up " , j p addr_range_68000
+a s 3	sd mode\
+	"select address range in supervisor data mode"\
+	c r "sd " , j p addr_range_68000
+a s 4	ud mode\
+	"select address range in user data mode"\
+	c r "ud " , j p addr_range_68000
+a s 5	default mode\
+	"select default mode (set by mode command)"\
+	j p addr_range_68000
+i	help_68000
+
+l	addr_range_68000
+t
+An address range must be entered as
+
+- an address; this specifies an address range which contains only one address
+- the (begin) address and the length of the address range
+- the (begin) address and the (end) address
+.
+i	prompt_68000
+a s 1	one address\
+	"the address range will only contain one address"\
+	j p addr_68000
+a s 2	address range\
+	"select address range containing end address or length"\
+	j p addr_range_range_68000
+i	help_68000
+
+l	addr_range_range_68000
+i	addr_68000
+p r	"--> enter begin address value "
+a f 7	address ready\
+	"select this key after entering the required address"\
+	c r " " , j p addr_range1_68000
+
+l	addr_range1_68000
+t
+An  address  can  be  delimited  by  the  length of the address range or the end
+address of the address range.
+
+The given address range includes the boundaries.
+.
+p s	"--> select address range delimiter "
+a s 1	length ""\
+	"select if you want to enter the length of the address range"\
+	j p length_68000
+a s 2	end address\
+	"select if you want to enter the end address"\
+	j p addr_range2_68000
+i	help_68000
+
+l	length_68000
+i	value_68000
+p s	"--> enter the length of the range "
+c s	"length="
+a f 7	length ready\
+	"select this key after entering the required length"\
+	c r " " , j r
+
+l	addr_range2_68000
+i	addr_68000
+p r	"--> enter end address value "
+
+l	value_68000
+t
+The syntax of a value is:
+
+<value>		   ::= <hex-value> | <decimal-value> | <kilodecimal-value> |
+	    	       <binary-value> | <ASCII-value>
+
+<hex-value>	    := 1 to 6 hexadecimal digits
+			(depending on the appropriate boundary)
+
+<decimal-value>     := decimal digits enclosed in quotation marks ( ' and ' )
+		       and preceded by D (e.g. D'20')
+
+<kilodecimal-value> := whole multiples of 1024 bytes followed by K (e.g. 3K)
+
+<binary-value>      := binary digits enclosed in quotation marks ( ' and ' )
+		       and preceded by B (e.g. B'11100110')
+
+<ASCII-value>	    := ASCII characters enclosed in quotation marks ( ' and ' )
+		       and preceded by A (e.g. A'AB')
+.
+p s	"--> enter value "
+c s	""
+a f 7	value ready\
+	"select this key after entering the required value"\
+	c r " " , j r
+i	help_68000
+
+l	prompt_68000
+p s	"--> select softkey "
+l	prompt_opt_68000
+p s	"--> select option(s) "
+l	prompt_mode_68000
+p s	"--> select mode "
+l	prompt_com_68000
+p s	"--> select command "
+
+l	help_68000
+a f 8	help "" "activate the help-function" h
+
+l	execute_68000
+i	prompt_68000
+a f 7	execute "" "execute the command-line"\
+	x , r
+i	help_68000
+
+l	no_more_opt_68000
+i	prompt_opt_68000
+a f 7	"no more" options\
+	"select this key when you don't want any more options"\
+	j p execute_68000
+i	help_68000
+-=============================================================
+-	@(#)CAT_ses_cont	1.1
+l	CAT_ses_cont_68000
+t
+The commands in this group affect the general flow of the debug session.
+
+The group contains commands to:
+- start a new debug session
+- load or save a part of the memory
+- set or display a mapping of the memory of the target system
+- stop the debug session
+.
+i	prompt_com_68000
+a s 1	debug ""\
+	"debug : halt the current debug session and start a new one"\
+	j p debug_68000
+a s 2	load ""\
+	"load  : load a specified file into memory"\
+	j p load_68000
+a s 3	map ""\
+	"map   : display/setting of memory assignments"\
+	j p map_68000
+a s 4	quit ""\
+	"quit  : terminate a debug session"\
+	c r "quit " , j p execute_68000
+a s 5	wfile ""\
+	"wfile : write (part of) the memory to a specified file"\
+	j p wfile_68000
+i	help_68000
+-=============================================================
+-	@(#)debug	1.1
+l	debug_68000
+t
+The DEBUG command stops the current session and starts a new one.
+
+Only  the  debuggers  presented on the debugger call line may be used in the new
+debug session.
+.
+p s	"--> select debugger(s) "
+c r	"debug "
+a s 1	deb 0\
+	"select debugger 0 in new debug session"\
+	c r "/d0 " , e s 1 , e s 5 , e s 6
+a s 2	deb 1\
+	"select debugger 1 in new debug session"\
+	c r "/d1 " , e s 2 , e s 5 , e s 6
+a s 3	deb 2\
+	"select debugger 2 in new debug session"\
+	c r "/d2 " , e s 3 , e s 5 , e s 6
+a s 4	deb 3\
+	"select debugger 3 in new debug session"\
+	c r "/d3 " , e s 4 , e s 5 , e s 6
+a s 5	all ""\
+	"select all debuggers on the debugger call line in new debug session"\
+	c r "all " , j p execute_68000
+a s 6	default ""\
+	"select default debugger (debugger 0) in new debug session"\
+	j p execute_68000
+a f 7	"no more" "deb's"\
+	"select this key when you don't want any more debuggers"\
+	j p execute_68000
+i	help_68000
+-=============================================================
+-	@(#)load	1.1
+l	load_68000
+t
+The  LOAD  command  loads  a  specified microprocessor load file into the memory
+areas defined by the memory map.
+
+An addressing mode determines the area of memory into which the file is loaded.
+
+When  supervisor  program  or user program is chosen, the "current mode" will be
+changed to this mode.
+
+The syntax for a file identifier is:
+
+<file-id>  ::= <filename> | <filename>:<file-type>
+
+<filename>  := full UNIX pathname ending with filename of up to 6 characters
+
+<file-type> := only type M is allowed, indicating microprocessor load file
+.
+p s	"--> enter file identifier "
+c s	"load "
+a f 7	filename ready\
+	"select this key after entering the required filename"\
+	c r " " , j p LOA_mode_68000
+i	help_68000
+
+l	LOA_mode_68000
+t
+The addressing mode determines the area of memory into which the file is loaded.
+
+When  supervisor  program  or user program is chosen, the "current mode" will be
+changed to this mode.
+.
+i	prompt_mode_68000
+a s 1	sp mode\
+	"select load area in supervisor program mode"\
+	c r "sp " , j p LOA_nover_68000
+a s 2	up mode\
+	"select load area in user program mode"\
+	c r "up " , j p LOA_nover_68000
+a s 3	default mode\
+	"select load area in default mode (set by mode command)"\
+	j p LOA_nover_68000
+i	help_68000
+
+l	LOA_nover_68000
+t
+If  this  option is specified, the contents of memory will NOT be verified after
+the data is loaded.
+.
+a s 1	no verify\
+	"don't verify the memory after loading the file"\
+	c r "noverify " , e s 1
+i	no_more_opt_68000
+-=============================================================
+-	@(#)map	1.1
+l	map_68000
+
+t
+The  MAP  command allows the user to map memory blocks of 4K (within the current
+segment)  to the prototype memory, a PMDS emulation memory, the emulation memory
+on the MAB, or to declare it not present (guarded).
+
+At the beginning of a debug session the current segment is 0 - 1ffff.
+This  segment is declared not present (guarded). The other part of the memory is
+mapped to prototype.
+.
+
+i	prompt_68000
+c r	"map "
+a s 1	display ""\
+	"display the current setting of the map"\
+	j p execute_68000
+a s 2	map range\
+	"map a specified address range of blocks of 4K"\
+	j p MAP_set2_68000
+
+a s 3	map all\
+	"map the entire segment"\
+	j p MAP_set3_68000
+a s 4	select segment\
+	"select the current segment"\
+	c r "segment " , j p MAP_seg_68000
+
+i	help_68000
+
+l	MAP_set2_68000
+t
+The syntax of a map range is:
+
+<map-range>         ::= <map-address> | <map-address-range>
+
+<map-address-range> ::= <map-address> (<map-address> | length=<length>)
+
+<map-address>       ::= (address= | <empty>) (<mode-gr> | <empty>)
+                        <<hex-value> | <symbolic reference>)
+
+<mode-gr>           ::= sp | up | sd | ud | prog | data | su | us | all
+.
+i	prompt_mode_68000
+a s 1	sp mode\
+	"select address range in supervisor program mode"\
+	c r "sp " , j s addr_range_68000 MAP_set4_68000
+a s 2	up mode\
+	"select address range in user program mode"\
+	c r "up " , j s addr_range_68000 MAP_set4_68000
+a s 3	sd mode\
+	"select address range in supervisor data mode"\
+	c r "sd " , j s addr_range_68000 MAP_set4_68000
+a s 4	ud mode\
+	"select address range in user data mode"\
+	c r "ud " , j s addr_range_68000 MAP_set4_68000
+a s 5	all ""\
+	"select address range in user/supervisor program/data mode"\
+	c r "all " , j s addr_range_68000 MAP_set4_68000
+a s 6	default mode\
+	"select address range in default mode defined by the mode command"\
+	j s addr_range_68000 MAP_set4_68000
+a f 7	other mode\
+	"select address range in one of four other modes"\
+	j p MAP_other_mode_68000
+i	help_68000
+
+l	MAP_other_mode_68000
+i	MAP_set2_68000
+e a
+a s 1	program mode\
+	"select address range in user/supervisor program mode"\
+	c r "prog " , j s addr_range_68000 MAP_set4_68000
+a s 2	data mode\
+	"select address range in user/supervisor data mode"\
+	c r "data " , j s addr_range_68000 MAP_set4_68000
+a s 3	super visor\
+	"select address range in supervisor program/data mode"\
+	c r "supervisor " , j s addr_range_68000 MAP_set4_68000
+a s 4	user mode\
+	"select address range in user program/data mode"\
+	c r "user " , j s addr_range_68000 MAP_set4_68000
+a s 5	all ""\
+	"select address range in user/supervisor program/data mode"\
+	c r "all " , j s addr_range_68000 MAP_set4_68000
+a s 6	default mode\
+	"select address range in default mode (set by the mode command)"\
+	j s addr_range_68000 MAP_set4_68000
+i	help_68000
+
+
+l	MAP_set3_68000
+t
+These two commands act as a switch.
+
+The  command "MAP PROTOTYPE" maps the entire segment to prototype, but remembers
+the current setting of the map.
+
+The command "MAP MDS" restores this setting.
+As a reminder the restored setting will be displayed.
+.
+p s	"--> select mapping type "
+a s 1	proto type\
+	"map the entire segment to prototype"\
+	c r "prototype " , j p execute_68000
+a s 2	mds ""\
+	"map the entire segment in the PMDS system"\
+	c r "mds " , j p execute_68000
+i	help_68000
+
+
+l	MAP_set4_68000
+p s	"--> select mapping type "
+a s 1	proto type\
+	"map memory blocks in the target system"\
+	c r "prototype " , j p MAP_type_68000
+a s 2	guarded ""\
+	"declare the specified address range to be not present"\
+	c r "guarded " , j p execute_68000
+a s 3	emul. memory\
+	"map memory to (part of) a PMDS emulation memory"\
+	j p MAP_set5_68000
+
+a s 4	mab ""\
+	"map memory blocks in the MAB emulation memory"\
+	c r "mab " , j s addr_68000 MAP_type_68000
+
+i	help_68000
+
+l	MAP_set5_68000
+p s	"--> select emulation memory "
+a s 1	emem0 ""\
+	"map memory to (part of) the PMDS emulation memory 0"\
+	c r "emem0 " , j p MAP_set6_68000
+a s 2	emem1 ""\
+	"map memory to (part of) the PMDS emulation memory 1"\
+	c r "emem1 " , j p MAP_set6_68000
+a s 3	emem2 ""\
+	"map memory to (part of) the PMDS emulation memory 2"\
+	c r "emem2 " , j p MAP_set6_68000
+a s 4	emem3 ""\
+	"map memory to (part of) the PMDS emulation memory 3"\
+	c r "emem3 " , j p MAP_set6_68000
+a s 5	default emem\
+	"map memory to (part of) the default PMDS emulation memory (emem0)"\
+	c r "emem " , j p MAP_set6_68000
+i	help_68000
+
+l	MAP_set6_68000
+i	prompt_68000
+a s 1	specify address\
+	"specify the begin address of the allocated area in emulation memory"\
+	j s addr_68000 MAP_type_68000
+a s 2	default address\
+	"maps the specified address range to the same area in emulation memory"\
+	j p MAP_type_68000
+i	help_68000
+
+l	MAP_type_68000
+t
+If  RAM  is  specified,  all memory access will be allowed. If ROM is specified,
+access  to  this  part of memory will be restricted to read-only. If neither RAM
+nor ROM is selected, RAM will be allocated.
+.
+p s	"--> select mapping type "
+a s 1	RAM ""\
+	"select RAM memory type"\
+	c r "ram " , j p execute_68000
+a s 2	ROM ""\
+	"select ROM memory type"\
+	c r "rom " , j p execute_68000
+a s 3	default type\
+	"select default memory type (RAM)"\
+	j p execute_68000
+i	help_68000
+
+l	MAP_seg_68000
+t
+The  segment  address  is  the  start address of the 128K current segment, which
+must  lie  on  a  128K boundary. If it does not, the PMDS system will adjust the
+address to the next lower 128K boundary and issue a warning.  The address can be
+given in hexadecimal digits or as a symbolic reference.
+
+At the beginning of a debug session the current segment is 0 - 1ffff.
+.
+p s	"--> enter segment address "
+c s	""
+a f 7	address ready\
+	"select this key after entering the required segment address"\
+	c r " " , j p execute_68000
+i	help_68000
+-=============================================================
+-	@(#)wfile	1.1
+l	wfile_68000
+t
+The WFILE command allows a specified part of the memory to be written to a file.
+
+The syntax for a file identifier is:
+
+<file-id>  ::= <filename> | <filename>:<file-type>
+
+<filename>  := full UNIX pathname ending with filename of up to 6 characters
+
+<file-type> := only type M is allowed, indicating microprocessor load file
+.
+p s	"--> enter file identifier "
+c s	"wfile "
+a f 7	filename ready\
+	"select this key after entering the required file name"\
+	c r " " , j s 68_addr_range_68000 execute_68000
+i	help_68000
+-=============================================================
+-	@(#)CAT_emu_set	1.1
+l	CAT_emu_set_68000
+
+t
+This group of commands involves the setting and display of the break conditions,
+triggers,  qualifiers, the event counter, the trace conditions and the threshold
+voltage of the test pod, and examining the trace memory.
+Triggers  and  qualifiers  are registers of the debug process, that can detect a
+certain  event on the address-, data-, and control lines of the 68000/68010 (and
+on the test pod if connected).
+
+By  setting  a  condition,  the  trigger  or qualifier takes action when the set
+condition  is  matched. The triggers have the extra facility to specify how many
+times a condition must be matched before action is taken.
+For a trigger this action can be: - stop the emulation run
+				  - control the event counter
+				  - arm the other trigger
+A  qualifier  can  be  used  for  stepping  through a  program or to perform the
+recording of a trace step.
+The  event  counter  can  be  used  to count microseconds, transitions of a pod,
+matched trigger conditions, etc.
+.
+
+i	prompt_com_68000
+a s 1	break ""\
+	"break     : display/setting of the current break and execution conditions"\
+	j p break_68000
+a s 2	condi tion\
+	"condition : display/setting of qualifier & trigger conditions"\
+	j p condition_68000
+a s 3	count ""\
+	"count     : display/setting of the event counter"\
+	j p count_68000
+a s 4	trace ""\
+	"trace     : display/setting of trace readings"\
+	j p trace_68000
+a s 5	trig ""\
+	"trig      : display/setting of the action taken by triggers"\
+	j p trig_68000
+a s 6	voltage ""\
+	"voltage   : display/setting of the threshold voltage of pod0"\
+	j p voltage_68000
+i	help_68000
+-=============================================================
+-	@(#)break	1.1
+l	break_68000
+t
+The  BREAK  command  is  used  to  either  display or specify the hardware break
+conditions.
+
+At  the  start  of  the debug session, the system default will be to set all the
+break conditions except DMA.
+.
+i	prompt_68000
+c r	"break "
+a s 1	display ""\
+	"display the current setting of the hardware break conditions"\
+	j p execute_68000
+a s 2	set break\
+	"set the current break condition"\
+	j p BRE_set_68000
+i	help_68000
+
+l	BRE_set_68000
+t
+If  break  off  is  specified,  all  the break conditions to be specified are no
+longer in force.
+.
+i	prompt_opt_68000
+a s 1	break off\
+	"the conditions to be specified are no longer in force"\
+	c r "off " , j p BRE_cond_68000
+a s 2	break on\
+	"the conditions to be specified are in force"\
+	j p BRE_cond_68000
+i	help_68000
+
+l	BRE_cond_68000
+i	no_more_opt_68000
+a s 1	bus error\
+	"break when the buserror line is active (low)"\
+	c r "buserror " , e s 1
+a s 2	clock fail\
+	"break whenever clock-low > 10 us or clock-high > 10 us"\
+	c r "clockfail " , e s 2
+a s 3	dma ""\
+	"break when the bus request (BGN) line is active (low)"\
+	c r "dma " , e s 3
+a s 4	halt line\
+	"break when the halt line (bidirectional) is activated (low)"\
+	c r "haltline " , e s 4
+a s 5	not ready\
+	"break when the DTACK line is active longer than 9 milliseconds"\
+	c r "notready " , e s 5
+a s 6	power fail\
+	"break when power supply deviates more than 10 % from 5 V"\
+	c r "powerfail " , e s 6
+a s 7	rerun ""\
+	"break when the buserror and halt lines are simultaneously active (low)"\
+	c r "rerun " , e s 7
+
+a s 8	reset ""\
+	"break when the 68000/68010 reset line (bidirectional) is active (low)"\
+	c r "reset " , e s 8
+
+-=============================================================
+-	@(#)condition	1.3
+l	condition_68000
+t
+The  CONDITION  command can be used to inspect and set the condition of triggers
+or qualifiers.
+
+At  the  beginning of a debug session all the conditions are set to "don't care"
+and the "times"-option of the triggers is set to 1 (default value).
+.
+i	prompt_68000
+c r	"condition "
+a s 1	display ""\
+	"display the condition setting of qualifiers/triggers"\
+	j p CON_disp_68000
+a s 2	set ""\
+	"set the condition of qualifiers/triggers"\
+	j p CON_set_68000
+i	help_68000
+
+l	CON_disp_68000
+p s	"--> select trigger(s)/qualifier(s) "
+a s 1	both triggers\
+	"display condition of both triggers"\
+	c r "tr " , j p execute_68000
+a s 2	tr0 ""\
+	"display condition of trigger 0"\
+	c r "tr0 " , j p execute_68000
+a s 3	tr1 ""\
+	"display condition of trigger 1"\
+	c r "tr1 " , j p execute_68000
+a s 4	both "qual's"\
+	"display condition of both qualifiers"\
+	c r "qr " , j p execute_68000
+a s 5	qr0 ""\
+	"display condition of qualifier 0"\
+	c r "qr0 " , j p execute_68000
+a s 6	qr1 ""\
+	"display condition of qualifier 1"\
+	c r "qr1 " , j p execute_68000
+a s 7	all ""\
+	"display condition of all triggers & qualifiers"\
+	j p execute_68000
+i	help_68000
+
+l	CON_set_68000
+t
+This  format of the CONDITION command is used to establish the conditions in the
+triggers  under  which  a trigger signal will be generated. The trigger can then
+be used to initiate any of the following actions:
+	- halt the emulation run
+	- control the event counter
+	- arm the other trigger
+The  actual  effect of detecting the conditions specified by a CONDITION command
+is  dependent  on  the  TRIG  and  TRACE  parameter  settings.  Unless otherwise
+specified  the  default  settings  of  the  TRACE command will result in a break
+occurring immediately the matchpoint is detected.
+
+The  qualifiers may be used either for qualifying real time trace memory entries
+or  for  qualifying  step  mode  conditions.  If  the  step  mode  is  used with
+qualifiers,  this  will  result  in  unconditional  tracing  of the trace memory
+with an implicit TRACE command setting of ALL and PRE, this will cause the trace
+memory to be cleared.
+.
+p s	"--> select trigger(s)/qualifier(s) "
+a s 1	both triggers\
+	"set condition of both triggers"\
+	c r "tr " , j p CON_set_tr_68000
+a s 2	tr0 ""\
+	"set condition of trigger 0"\
+	c r "tr0 " , j p CON_set_tr_68000
+a s 3	tr1 ""\
+	"set condition of trigger 1"\
+	c r "tr1 " , j p CON_set_tr_68000
+a s 4	both "qual's"\
+	"set condition of both qualifiers"\
+	c r "qr " , j p CON_set_qt_68000
+a s 5	qr0 ""\
+	"set condition of qualifier 0"\
+	c r "qr0 " , j p CON_set_qt_68000
+a s 6	qr1 ""\
+	"set condition of qualifier 1"\
+	c r "qr1 " , j p CON_set_qt_68000
+i	help_68000
+
+l	CON_set_tr_68000
+a s 1	times ""\
+	"set how many times condition must be matched before action"\
+	c r "t=" , e s 1 , j S CON_times_68000
+i	CON_set_qt_68000
+
+l	CON_set_qt_68000
+t
+The  setting  of  the  condition of triggers or qualifiers consists of selecting
+options with values to be matched.
+
+You  may  input  the  options in any order, but only once. Options which are not
+selected will be set to "don't care".
+
+It is obligatory to input at least one option.
+
+Specification  of  a  trigger  condition  will  cause a "TRIG TRx BREAK" command
+implicitly, when the former setting was "TRIG TRx OFF".
+x can be: blank, 0 or 1.
+
+The  7  most  significant address lines can only be specified if the BREAK/TRACE
+expansion is used. In that case it is not possible to use POD0.
+.
+
+a s 2	address ""\
+	"set address-bus comparison condition of the 68000/68010"\
+	c r "a=" , e s 2 , j S cond_addr_68000
+
+
+a s 3	data ""\
+	"set data-bus comparison condition of the 68000/68010"\
+	c r "d=" , e s 3 , j S cond_data_68000
+
+
+a s 4	control ""\
+	"set control lines comparison condition of the 68000/68010"\
+	c r "c=" , e s 4 , j S cond_cont_68000
+
+
+a s 5	pod0 ""\
+	"set pod lines comparison condition of the 68000/68010"\
+	c r "pod0=" , e s 5 , j S probe_val_68000
+
+i	no_more_opt_68000
+
+l	CON_times_68000
+t
+The  TIMES  option  is  used  to  preset a trigger counter. The contents of this
+counter  will  determine how many times the condition must be matched before any
+action is taken.
+
+The entered integer must be an unsigned number in the range 1 to 255.
+.
+p s	"--> enter integer in the range 1 to 255 "
+c s	""
+a f 7	integer ready\
+	"enter how many times condition must be matched before action"\
+	c r " " , j r
+i	help_68000
+-=============================================================
+l	cond_addr_68000
+t
+The syntax of an address representation is:
+
+<addr-repr> ::= (<mode-gr> | <empty>) <cond-address>
+
+<mode-gr>   ::= sp | up | sd | ud | prog | data | su | us | all
+.
+i	prompt_mode_68000
+a s 1	sp mode\
+	"select address in supervisor program mode"\
+	c r "sp " , j p cond_addr_in_68000
+a s 2	up mode\
+	"select address in user program mode"\
+	c r "up " , j p cond_addr_in_68000
+a s 3	sd mode\
+	"select address in supervisor data mode"\
+	c r "sd " , j p cond_addr_in_68000
+a s 4	ud mode\
+	"select address in user data mode"\
+	c r "ud " , j p cond_addr_in_68000
+a s 5	all ""\
+	"select user/supervisor program/data mode"\
+	c r "all " , j p cond_addr_in_68000
+a s 6	default mode\
+	"select default mode (set by mode command)"\
+	j p cond_addr_in_68000
+a f 7	other mode\
+	"select one of four other modes"\
+	j p cond_addr_other_68000
+i	help_68000
+
+l	cond_addr_other_68000
+i	cond_addr_68000
+i	prompt_mode_68000
+e a
+a s 1	program mode\
+	"select address in user/supervisor program mode"\
+	c r "prog " , j p cond_addr_in_68000
+a s 2	data mode\
+	"select address in user/supervisor data mode"\
+	c r "data " , j p cond_addr_in_68000
+a s 3	super visor\
+	"select supervisor program/data mode"\
+	c r "supervisor " , j p cond_addr_in_68000
+a s 4	user mode\
+	"select user program/data mode"\
+	c r "user " , j p cond_addr_in_68000
+a s 5	all ""\
+	"select user/supervisor program/data mode"\
+	c r "all " , j p cond_addr_in_68000
+a s 6	default mode\
+	"select default mode (set by mode command)"\
+	j p cond_addr_in_68000
+i	help_68000
+
+l	cond_addr_in_68000
+t
+The syntax of a conditional address is:
+
+<cond-addr>        ::= <cond-hex-value> | <cond-binary-value> | <symbolic-ref>
+
+<cond-hex-value>    := a <hex-value> in which X can be specified to denote
+                       "don't care" bits
+
+<cond-binary-value> := a <binary-value> in which X can be specified to denote a
+                       "don't care" bit
+
+<symbolic-ref>     ::= <module-name> # <statement-number> |
+                       <module-name> .<label>             |
+                       <module-name> .<label> <rel-offset>
+
+<rel-offset>       ::= +<value> | -<value>
+.
+p s	"--> enter conditional address "
+c s	""
+a f 7	address ready\
+	"select this key after entering the required address"\
+	c r " " , j r
+i	help_68000
+
+l	cond_data_68000
+t
+The syntax of conditional data is:
+
+<data-bte>         ::= word <cond-data> | <cond-data> | <up-or-low> <cond-data>
+
+<cond-data>        ::= <cond-hex-value> | <cond-binary-value>
+
+<cond-hex-value>    := a <hex-value> in which X can be specified to denote
+		       "don't care" bits
+
+<cond-binary-value> := a <binary-value> in which X can be specified to denote a
+		       "don't care" bit
+
+<up-or-low>        ::= ubyte | lbyte | byte
+.
+i	prompt_68000
+a s 1	word ""\
+	"interpret the data to be specified as a word (16 bits)"\
+	c r "word " , j p cond_data2_68000
+a s 2	ubyte ""\
+	"interpret the data to be specified as the upper byte (8 bits)"\
+	c r "ubyte " , j p cond_data2_68000
+a s 3	lbyte ""\
+	"interpret the data to be specified as the lower byte (8 bits)"\
+	c r "lbyte " , j p cond_data2_68000
+a s 4	byte ""\
+	"interpret the data to be specified as a byte (8 bits)"\
+	c r "byte " , j p cond_data2_68000
+a s 5	default ""\
+	"interpret the data to be specified as a word (16 bits)"\
+	j p cond_data2_68000
+i	help_68000
+
+l	cond_data2_68000
+t
+<cond-hex-value>    := a <hex-value> in which X can be specified to denote
+		       "don't care" bits
+
+<cond-binary-value> := a <binary-value> in which X can be specified to denote a
+		       "don't care" bit
+
+<hex-value>	    := up to 4 hexadecimal digits
+
+<binary-value>      := up to 16 binary digits enclosed in quotation marks
+		       ( ' and ' ) and preceded by B (e.g. B'11100110')
+
+<ASCII-value>	    := up to 2 ASCII characters enclosed in quotation marks
+		       ( ' and ' ) and preceded by A (e.g. A'AB')
+.
+e a
+p s	"--> enter conditional data "
+c s	""
+a f 7	data ready\
+	"select this key after entering the required data"\
+	c r " " , j r
+i	help_68000
+
+l	cond_cont_68000
+t
+The syntax of a conditional control value is:
+
+<cond-cont>           ::= <cond-hex-value> | <cond-binary-value> |
+                          m | mr | mw | ina | pref
+
+<cond-hex-value>       := a <hex-value> in which X can be specified to denote
+			  "don't care" bits
+
+<cond-binary-value>    := a <binary-value> in which X can be specified to denote
+			  a "don't care" bit
+
+<hex-value>	       := 1 hexadecimal digit
+
+<binary-value>         := up to 4 binary digits enclosed in quotation marks
+		          ( ' and ' ) and preceded by B (e.g. B'1010')
+.
+i	prompt_68000
+c s	""
+
+a s 1	memory ""\
+	"action on memory operation of 68000/68010"\
+	c r "m " , j r
+
+
+a s 2	memory read\
+	"action on memory read operation of 68000/68010"\
+	c r "mr " , j r
+
+
+a s 3	memory write\
+	"action on memory write operation of 68000/68010"\
+	c r "mw " , j r
+
+
+a s 4	inter rupt\
+	"action on interrupt acknowledge signal of 68000/68010"\
+	c r "ina " , j r
+
+
+a s 5	program access\
+	"action on program access of 68000/68010"\
+	c r "pref " , j r
+
+a s 6	specify value\
+	"select this key if you want to specify the conditional value"\
+	j p cond_cont2_68000
+i	help_68000
+
+l	cond_cont2_68000
+i	cond_cont_68000
+e a
+p s	"--> enter conditional value "
+c s	""
+a f 7	value ready\
+	"select this key after entering the required value"\
+	c r " " , j r
+i	help_68000
+
+l	probe_val_68000
+t
+The syntax of a probe value is:
+
+<probe-value>	   ::= <cond-hex-value> | <cond-binary-value>
+
+<cond-hex-value>    := a <hex-value> in which X can be specified to denote
+		       "don't care" bits
+
+<cond-binary-value> := a <binary-value> in which X can be specified to denote a
+		       "don't care" bit
+
+<hex-value>	    := up to 2 hexadecimal digits
+
+<binary-value>      := up to 8 binary digits enclosed in quotation marks
+		       ( ' and ' ) and preceded by B (e.g. B'11100110')
+.
+p s	"--> enter probe value "
+c s	""
+a f 7	value ready\
+	"select this key after entering the required value"\
+	c r " " , j r
+i	help_68000
+-=============================================================
+-	@(#)count	1.1
+l	count_68000
+t
+The  COUNT  command  is  used  to control the event counter which can be used to
+count  a  wide  variety  of  specific events occurring during the emulation run.
+Under  certain circumstances the event counter can be used to halt the emulation
+run.
+The  event counter will count from the starting point of the emulation run up to
+the first emulation break point.
+
+At the beginning of a debug session the event counter will count microseconds.
+.
+i	prompt_68000
+c r	"count "
+a s 1	display ""\
+	"display current value and count mode of the event counter"\
+	j p execute_68000
+a s 2	set ""\
+	"set event counter parameters and turn on the event counter"\
+	j p COU_set_68000
+a s 3	off ""\
+	"the event counter will be turned off"\
+	c r "off " , j p execute_68000
+a s 4	on ""\
+	"the event counter will be turned on"\
+	c r "on " , j p execute_68000
+i	help_68000
+
+l	COU_set_68000
+t
+If  the  DOWN  parameter  is  specified,  the event counter is set to the number
+specified  and  the specified events are counted down to zero. If the TRACE mode
+is  set to PRE trigger, the emulation run will halt when the count reaches zero.
+If  the  TRACE  mode  is  set  to other than PRE trigger, the emulation run will
+continue until the conditions of the TRACE command have been satisfied.
+.
+p s	"--> select count mode "
+a s 1	count down\
+	"make the event counter count down the number to be specified"\
+	c r "down " , j p COU_number_68000
+a s 2	count up\
+	"make the event counter count up and clear the event counter"\
+	j p COU_set1_68000
+i	help_68000
+
+l	COU_number_68000
+t
+The number must be input as an unsigned decimal value.
+
+The maximum number is:
+
+16777214 for all except microseconds
+
+ 8388607 for microseconds
+.
+p s	"--> enter count number "
+c s	""
+a f 7	number ready\
+	"select this key after entering the required number"\
+	c r " " , j p COU_set1_68000
+i	help_68000
+
+l	COU_set1_68000
+p s	"--> select event "
+a s 1	time count\
+	"set event count to absolute time count in microseconds"\
+	c r "us " , j p COU_set2_68000
+
+a s 2	clock cycles\
+	"set event count to 68000/68010 clock cycles"\
+	c r "cc " , j p COU_set2_68000
+
+a s 2	clock cycles\
+	"set event count to 68000 clock cycles"\
+	c r "cc " , j p COU_set2_68000
+
+a s 3	machine cycles\
+	"set event count to 68000/68010 machine cycles"\
+	c r "mc " , j p COU_set2_68000
+
+
+a s 4	instr cycles\
+	"set event count to 68000/68010 instruction cycles"\
+	c r "ic " , j p COU_set2_68000
+
+
+a s 5	int ack\
+	"set event count to 68000/68010 interrupt acknowledge"\
+	c r "ina " , j p COU_set2_68000
+
+a s 6	pod06 "h -> l"\
+	"set event count to H -> L transitions of pin 6 of pod0"\
+	c r "pod06hl " , j p COU_set2_68000
+a s 7	tr0 ""\
+	"set event count to matched conditions of trigger 0"\
+	c r "tr0 " , j p COU_set2_68000
+a s 8	tr1 ""\
+	"set event count to matched conditions of trigger 1"\
+	c r "tr1 " , j p COU_set2_68000
+i	help_68000
+
+l	COU_set2_68000
+t
+The  FROM  option  is  used to specify the start condition of the event counter.
+This start condition can be a matched condition of trigger 0 or 1.
+
+When  "from  start"  is  selected,  the count will start at the beginning of the
+emulation run.
+.
+p s	"--> select start condition "
+a s 1	from trig\
+	"start event counter on matched trigger condition"\
+	c r "from " , j s COU_trig_start_68000
+a s 2	from start\
+	"start event counter on start of the emulation run"\
+	j p COU_set3_68000
+i	help_68000
+
+l	COU_trig_start_68000
+p s	"--> select trigger "
+a s 1	tr0 ""\
+	"start event counter on matched condition of trigger 0"\
+	c r "tr0 " , j p COU_set3_68000
+a s 2	tr1 ""\
+	"start event counter on matched condition of trigger 1"\
+	c r "tr1 " , j p COU_set3_68000
+i	help_68000
+
+l	COU_set3_68000
+t
+The  TO  option is used to specify the stop condition of the event counter. This
+stop condition can be a matched condition of trigger 0 or 1.
+
+When "to end" is selected, the count will stop at the end of the emulation run.
+.
+p s	"--> select stop condition "
+a s 1	to trig\
+	"stop event counter on matched trigger condition"\
+	c r "to " , j p COU_trig_stop_68000
+a s 2	to end\
+	"stop event counter on end of the emulation run"\
+	j p execute_68000
+i	help_68000
+
+l	COU_trig_stop_68000
+p s	"--> select trigger "
+a s 1	tr0 ""\
+	"stop event counter on matched condition of trigger 0"\
+	c r "tr0 " , j p execute_68000
+a s 2	tr1 ""\
+	"stop event counter on matched condition of trigger 1"\
+	c r "tr1 " , j p execute_68000
+i	help_68000
+-=============================================================
+-	@(#)trace	1.1
+l	trace_68000
+t
+The TRACE command specifies:
+- the frequency at which trace readings will be taken
+- the location of the "trace window" with respect to the matchpoint
+
+The step command will always affect the operation of the trace memory by causing
+unconditional tracing with ALL and PRE-triggering  set.  At  the end of the step
+function  the original trace settings will be restored. If the step is used with
+qualifiers,  to define a specific step sequence, the original qualifier settings
+used for real time tracing will be lost.
+Any TRACE command which changes either the clock or the qualifier will implicit-
+ly  clear the trace memory at the start of the next emulation run. A consequence
+of  this  is  that  if the step mode is selected and the trace qualifier was not
+previously set to ALL the trace memory is cleared.
+
+At  the  beginning  of  a debug session tracing will be unconditional on machine
+cycles and pretriggering will be selected.
+.
+i	prompt_68000
+c r	"trace "
+a s 1	display entries\
+	"display areas of the real time trace memory"\
+	j p TRA_disp_68000
+a s 2	display mode\
+	"display current trace mode and amount of collected data"\
+	j p execute_68000
+a s 3	set ""\
+	"set the mode at which trace readings are taken"\
+	j p TRA_set_68000
+i	help_68000
+
+l	TRA_disp_68000
+t
+This command is used to examine areas of the trace memory.
+.
+i	prompt_68000
+a s 1	one line\
+	"display one entry of the trace memory"\
+	j p TRA_disp_line_68000
+a s 2	"range of" lines\
+	"display a range of entries of the trace memory"\
+	j p TRA_disp_range_68000
+i	help_68000
+
+l	TRA_disp_line_68000
+t
+In  the  TRACE  command, top indicates the first entry made in the trace memory,
+bottom  indicates  the  last  entry  and  current  indicates the position of the
+trigger point.
+.
+p s	"--> select line "
+a s 1	top ""\
+	"specifies the first entry in the trace memory"\
+	c r "t" , j s TRA_offset_68000 execute_68000
+a s 2	current ""\
+	"specifies the position of the trigger point in the trace memory"\
+	c r "c" , j s TRA_offset_68000 execute_68000
+a s 3	bottom ""\
+	"specifies the last entry in the trace memory"\
+	c r "b" , j s TRA_offset_68000 execute_68000
+a s 4	free number\
+	"select this key if you want to enter a line number"\
+	j s TRA_line_68000 execute_68000
+i	help_68000
+
+l	TRA_offset_68000
+i	prompt_68000
+a s 1	no offset\
+	"the specified number will be used as the line number"\
+	c r " " , j r
+a s 2	offset ""\
+	"add an offset to the specified number to obtain the line number"\
+	j p TRA_offset2_68000
+i	help_68000
+
+l	TRA_offset2_68000
+t
+The syntax of an offset is:
+
+<offset>  ::= (+ | -) <number>
+
+<number>   := an unsigned decimal number in the range 0 to 255
+.
+p s	"--> enter offset "
+c s	""
+a f 7	offset ready\
+	"select this key after entering the required offset"\
+	c r " " , j r
+i	help_68000
+
+l	TRA_line_68000
+t
+The syntax of a line number is:
+
+<line-number> ::= (+ | - | <empty>) <number>
+
+<number>       := an unsigned decimal number in the range 0 to 255
+
++ <number> indicates the current entry in the Trace Memory plus <number>
+- <number> indicates the current entry in the Trace Memory minus <number>
+.
+p s	"--> enter line number "
+c s	""
+a f 7	number ready\
+	"select this key after entering the required line number"\
+	j p TRA_offset_68000
+i	help_68000
+
+l	TRA_disp_range_68000
+i	TRA_disp_line_68000
+e	a
+p s	"--> select begin line "
+a s 1	top ""\
+	"specifies the first entry in the trace memory"\
+	c r "t" , j s TRA_offset_68000 TRA_disp_range2_68000
+a s 2	current ""\
+	"specifies the position of the trigger point in the trace memory"\
+	c r "c" , j s TRA_offset_68000 TRA_disp_range2_68000
+a s 3	bottom ""\
+	"specifies the last entry in the trace memory"\
+	c r "b" , j s TRA_offset_68000 TRA_disp_range2_68000
+a s 4	free number\
+	"select this key if you want to enter a line number"\
+	j s TRA_line_68000 TRA_disp_range2_68000
+i	help_68000
+
+l	TRA_disp_range2_68000
+i	TRA_disp_line_68000
+p s	"--> select end line "
+
+l	TRA_set_68000
+t
+This  operand of the TRACE command specifies the location or source of the clock
+which will be used to provide triggering for the trace sampling logic. It should
+be  remembered  that a trace sample is not always automatically entered into the
+real time trace memory, but will depend on whether the data on the bus satisfies
+the  conditions  defined  in  the  qualifier(s) (unless unconditional tracing is
+specified).
+.
+p s	"--> select trace clock "
+a s 1	instr cycles\
+	"select instruction cycles as trace clock"\
+	c r "ic " , j p TRA_qual_68000
+a s 2	machine cycles\
+	"select machine cycles as trace clock"\
+	c r "mc " , j p TRA_qual_68000
+a s 3	pod07 lh\
+	"select L -> H transition of probe 7 of pod0 as trace clock"\
+	c r "pod07lh " , j p TRA_qual_68000
+a s 4	pod07 hl\
+	"select H -> L transition of probe 7 of pod0 as trace clock"\
+	c r "pod07hl " , j p TRA_qual_68000
+a s 5	off ""\
+	"tracing is disabled, but memory contents remain available"\
+	c r "off " , j p execute_68000
+i	help_68000
+
+l	TRA_qual_68000
+t
+This  operand  specifies  the  qualification,  if any, which will be placed upon
+entering any data into the real time trace memory.
+.
+p s	"--> select qualification "
+a s 1	both qual's\
+	"tracing when condition of either qualifier is matched"\
+	c r "qr " , j p TRA_qrin_68000
+a s 2	qr0 ""\
+	"tracing when condition of qualifier 0 is matched"\
+	c r "qr0 " , j p TRA_qrin_68000
+a s 3	qr1 ""\
+	"tracing when condition of qualifier 1 is matched"\
+	c r "qr1 " , j p TRA_qrin_68000
+a s 4	all ""\
+	"select this key for unconditional tracing"\
+	c r "all " , j p TRA_wind_68000
+i	help_68000
+
+l	TRA_qrin_68000
+t
+The  option  QRIN enables the force trace line thus allowing history steps to be
+traced  from  internal and/or external qualifier conditions, i.e., this debugger
+is  defined  as  a  slave  tracer  for  the purposes of tracing in a multi-debug
+environment.
+.
+i	prompt_opt_68000
+a s 1	qrin ""\
+	"enable force trace line, allowing external tracing"\
+	c r "qrin " , e s 1
+a f 7	"no more" options\
+	"select this key if you don't want any more options"\
+	j p TRA_wind_68000
+i	help_68000
+
+l	TRA_wind_68000
+t
+This operand specifies the location of the trace "window" around the matchpoint.
+The  real  time  trace  memory  can be triggered in such a way that the entries,
+called "history steps", can record the conditions existing on the bus in any one
+of three different ways.
+.
+p s	"--> select trace window "
+a s 1	pre ""\
+	"record the last entries before the break"\
+	c r "pre " , j p execute_68000
+a s 2	centre ""\
+	"record 127 steps before and 127 steps after the break has occurred"\
+	c r "centre " , j p execute_68000
+a s 3	post ""\
+	"record all (255) steps after the break has occurred"\
+	c r "post " , j p execute_68000
+a s 4	default window\
+	"record the last entries before the break"\
+	j p execute_68000
+i	help_68000
+-=============================================================
+-	@(#)trig	1.1
+l	trig_68000
+t
+The TRIGGER command is used to enable or disable the triggers and to specify the
+mode of operation of these registers.
+
+When  a  condition  is matched and the TIMES register of the trigger(s) is zero,
+the trigger(s) take(s) action. This action can be:
+	- halt the emulation run
+	- produce a trigger pulse
+It is also possible that a specified trigger becomes active only after the other
+trigger detects a match (sequential triggering).
+.
+i	prompt_68000
+c r	"trig "
+a s 1	display ""\
+	"display the setting of the action taken by trigger(s)"\
+	j p TRIG_disp_68000
+a s 2	set ""\
+	"set the action taken by trigger(s)"\
+	j p TRIG_set_68000
+i	help_68000
+
+l	TRIG_disp_68000
+p s	"--> select trigger(s) "
+a s 1	both triggers\
+	"display the setting of the action taken by both triggers"\
+	c r "tr " , j p execute_68000
+a s 2	tr0 ""\
+	"display the setting of the action taken by trigger 0"\
+	c r "tr0 " , j p execute_68000
+a s 3	tr1 ""\
+	"display the setting of the action taken by trigger 1"\
+	c r "tr1 " , j p execute_68000
+i	help_68000
+
+l	TRIG_set_68000
+p s	"--> select trigger(s) "
+a s 1	both triggers\
+	"sets the action taken of both triggers"\
+	c r "tr " , j p TRIG_set2_68000
+a s 2	tr0 ""\
+	"sets the action taken of trigger 0"\
+	c r "tr0 " , j p TRIG_set1_68000
+a s 3	tr1 ""\
+	"sets the action taken of trigger 1"\
+	c r "tr1 " , j p TRIG_set1_68000
+i	help_68000
+
+l	TRIG_set1_68000
+t
+Specifies the type of triggering to be performed.
+
+OFF	Specifies  that  the  trigger(s)  is (are) disabled and takes no further
+	part  in  the  emulation  run  until enabled again by re-use of the TRIG
+	command or by use of the CONDITION command which sets OFF to BREAK.
+
+BREAK	The  use  of  this operand will cause an emulation halt if the specified
+	trigger(s) detect(s) a trigger point.
+
+PULSE	If PULSE is specified, a matchpoint detected by the specified trigger(s)
+	will only  produce a trigger pulse and will not cause a halt of the run.
+	The trigger pulse can be used by external equipment connected to the two
+	BNC connectors on the MAB or can be counted by the event counter.
+	This  pulse  will  also  be present every time a normal trigger point is
+	detected.
+.
+p s	"--> select trigger mode "
+a s 1	off ""\
+	"disables selected trigger(s)"\
+	c r "off " , j p execute_68000
+a s 2	break ""\
+	"the trigger action stops the emulation run"\
+	c r "break " , j p TRIG_arm_68000
+a s 3	pulse ""\
+	"the trigger action will cause a pulse and not a halt"\
+	c r "pulse " , j p TRIG_arm_68000
+i	help_68000
+
+l	TRIG_set2_68000
+i	TRIG_set1_68000
+a s 2	break ""\
+	"the trigger action stops the emulation run"\
+	c r "break " , j p execute_68000
+a s 3	pulse ""\
+	"the trigger action will cause a pulse and not a halt"\
+	c r "pulse " , j p execute_68000
+i	help_68000
+
+l	TRIG_arm_68000
+t
+This  option  allows  it to be defined that a specified trigger will only become
+active  after  the other trigger detects a match (sequential triggering). If ARM
+is  specified  for  one of the triggers, the other trigger will be automatically
+set to PULSE, regardless of any previous settings.
+.
+a s 1	arm ""\
+	"the trigger action is to arm the other trigger"\
+	c r "arm " , e s 1
+i	no_more_opt_68000
+-=============================================================
+-	@(#)voltage	1.1
+l	voltage_68000
+t
+The  VOLTAGE  command will be used to define the operating threshold voltage for
+test  pod0.  The  threshold  voltage  is  the voltage above which a logic "1" is
+recognized; anything less than this voltage is recognized as a logic "0".
+
+At  the  beginning  of a debug session the threshold voltage is set to 1.5 volts
+(nominal TTL voltage).
+.
+c r	"voltage pod0"
+i	prompt_68000
+a s 1	display ""\
+	"display the current setting of the threshold voltage of pod0"\
+	j p execute_68000
+a s 2	set ""\
+	"set the threshold voltage of pod0"\
+	c r "=" , j p VOL_set_68000
+i	help_68000
+
+l	VOL_set_68000
+t
+The threshold voltage must be input as a fixed decimal value.
+.
+p s	"--> enter threshold voltage (0.1 to 11.0) "
+c s	""
+a s 7	voltage ready\
+	"select this key after entering the required voltage"\
+	c r " " , j p execute_68000
+i	help_68000
+-=============================================================
+-	@(#)CAT_proc	1.1
+l	CAT_proc_68000
+
+t
+The commands in this group are used to set or diplay the target microprocessor
+settings and to start or stop an emulation run.
+
+The group contains commands to:
+- set or display frequency and source of the 68000/68010 clock
+- start and stop the emulation run
+- enable or disable input lines of the 68000/68010, or display the settings
+- reset the 68000/68010
+- single step through a user program
+.
+
+i	prompt_com_68000
+a s 1	clock ""\
+	"clock     : display/setting of location and frequency of clock"\
+	j p clock_68000
+a s 2	halt ""\
+	"halt      : stop the emulation run and report conditions"\
+	j p halt_68000
+
+a s 3	inter rupt\
+	"interrupt : display/setting of interrupt condition of 68000/68010"\
+	j p interrupt_68000
+
+
+a s 4	mreset ""\
+	"mreset    : reset 68000/68010 without using reset vector addresses"\
+	c r "mreset " , j p execute_68000
+
+a s 5	reset ""\
+	"reset     : reset the specified debugger(s)"\
+	j p reset_68000
+a s 6	run ""\
+	"run       : start an emulation run"\
+	j p run_68000
+a s 7	step ""\
+	"step      : step through the user program"\
+	j p step_68000
+i	help_68000
+-=============================================================
+-	@(#)clock	1.1
+l	clock_68000
+
+t
+The  clock  command  is used either to check the current source and frequency of
+the clock for the 68000/68010 or to alter the current settings.
+
+At  the  beginning  of  a  debug session the clock source is the mds system with
+frequency of 4.00 MHz.
+.
+
+i	prompt_68000
+c r	"clock "
+a s 1	display ""\
+	"display the current setting of the clock source and frequency"\
+	j p execute_68000
+a s 2	set ""\
+	"set the source and frequency of the clock"\
+	j p CLO_set_68000
+i	help_68000
+
+l	CLO_set_68000
+t
+The  location  of  the clock command specifies from where the clock signals will
+be taken.
+
+EXTERNAL	If  specified,  the  clock  must  be  delivered from an external
+		source,  such  as  a pulse generator, and will be applied to the
+		system via the TTL CLOCK-IN BNC connector on the MAB.
+MDS		If  MDS  is  specified,  a further parameter <frequency> must be
+		input defining the use of one of the group of fixed frequencies.
+PROTOTYPE	If  the  emulation  probe  is plugged into the target system the
+		target  clock  may  be used. In this case, the keyword PROTOTYPE
+		must be specified.
+
+If  the  clock  setting  is  changed,  a  RESET  is executed and, therefore, the
+restrictions  specified  for  RESET  also apply to the CLOCK command under these
+conditions.
+.
+p s	"--> select clock location "
+a s 1	external ""\
+	"fetch clock from an external source"\
+	c r "external " , j p execute_68000
+a s 2	mds ""\
+	"fetch clock from a set of fixed frequencies"\
+	c r "mds " , j p CLO_freq_68000
+a s 3	proto type\
+	"fetch clock from the target system"\
+	c r "prototype " , j p execute_68000
+i	help_68000
+
+l	CLO_freq_68000
+p s	"--> select frequency "
+
+a s 1	2.00 MHz\
+	"set 68000/68010 clock frequency to 2.00 MHz"\
+	c r "2.00 " , j p execute_68000
+a s 2	4.00 MHz\
+	"set 68000/68010 clock frequency to 4.00 MHz"\
+	c r "4.00 " , j p execute_68000
+a s 3	8.00 MHz\
+	"set 68000/68010 clock frequency to 8.00 MHz"\
+	c r "8.00 " , j p execute_68000
+a s 4	10.00 MHz\
+	"set 68000/68010 clock frequency to 10.00 MHz"\
+	c r "10.00 " , j p execute_68000
+
+
+
+i	help_68000
+-=============================================================
+-	@(#)halt	1.1
+l	halt_68000
+
+t
+The HALT command will stop the emulation run on the specified debugger(s).
+After halting the run, the PMDS will report the following conditions:
+	- the cause of the stop condition
+	- the disassembled instruction at the stop position
+	- the contents of all selected 68000/68010 registers
+.
+
+p s	"--> select debugger(s) "
+c r	"halt "
+a s 1	deb 0\
+	"halt debugger 0"\
+	c r "/d0 " , e s 1 , e s 5 , e s 6
+a s 2	deb 1\
+	"halt debugger 1"\
+	c r "/d1 " , e s 2 , e s 5 , e s 6
+a s 3	deb 2\
+	"halt debugger 2"\
+	c r "/d2 " , e s 3 , e s 5 , e s 6
+a s 4	deb 3\
+	"halt debugger 3"\
+	c r "/d3 " , e s 4 , e s 5 , e s 6
+a s 5	all ""\
+	"halt all debuggers in ascending order"\
+	c r "all " , j p execute_68000
+a s 6	default debugger\
+	"halt default debugger (selected by select command)"\
+	j p execute_68000
+a f 7	"no more" "deb's"\
+	"select this key when you don't want any more debuggers"\
+	j p execute_68000
+i	help_68000
+-=============================================================
+-	@(#)interrupt	1.1
+l	interrupt_68000
+
+t
+The  INTERRUPT  command is used to display the current interrupt condition or to
+enable or disable all the interrupts of the 68000/68010 interrupt mechanism.
+
+At  the  beginning  of  a  debug  session the 68000/68010 interrupt mechanism is
+enabled.
+.
+
+i	prompt_68000
+c r	"interrupt "
+a s 1	display ""\
+	"display the current interrupt condition"\
+	j p execute_68000
+a s 2	set ""\
+	"set interrupt enable or disable"\
+	j p INT_set_68000
+i	help_68000
+
+l	INT_set_68000
+i	prompt_68000
+
+a s 1	disable ""\
+	"disable the interrupt of the 68000/68010"\
+	c r "disable " , j p execute_68000
+
+
+a s 2	enable ""\
+	"enable the interrupt of the 68000/68010"\
+	c r "enable " , j p execute_68000
+
+i	help_68000
+-=============================================================
+-	@(#)reset	1.1
+l	reset_68000
+
+t
+The  RESET  command resets the specified 68000/68010 and may alter its registers
+and status.
+
+When ALL is specified, all the target microprocessors will be reset in ascending
+order.
+.
+
+p s	"--> select debugger(s) "
+c r	"reset "
+a s 1	deb 0\
+	"reset debugger 0"\
+	c r "/d0 " , e s 1 , e s 5 , e s 6
+a s 2	deb 1\
+	"reset debugger 1"\
+	c r "/d1 " , e s 2 , e s 5 , e s 6
+a s 3	deb 2\
+	"reset debugger 2"\
+	c r "/d2 " , e s 3 , e s 5 , e s 6
+a s 4	deb 3\
+	"reset debugger 3"\
+	c r "/d3 " , e s 4 , e s 5 , e s 6
+a s 5	all ""\
+	"reset all debuggers in ascending order"\
+	c r "all " , j p execute_68000
+a s 6	default debugger\
+	"reset default debugger (selected by select command)"\
+	j p execute_68000
+a f 7	"no more" "deb's"\
+	"select this key when you don't want any more debuggers"\
+	j p execute_68000
+i	help_68000
+-=============================================================
+-	@(#)run_step	1.1
+l	run_68000
+t
+The RUN command is used to start an emulation run.
+
+If  you  choose to run one debugger you may enter a start address. Otherwise the
+contents of the program counter(s) is (are) used as the start address(es).
+
+When  the  emulation  run  is  started,  only  a  limited set of commands can be
+entered: DEBUG, HALT, QUIT, RESET, RUN and SELECT.
+.
+i	prompt_68000
+c r	"run "
+a s 1	one debugger\
+	"start one debugger (to be specified)"\
+	j p RUN_one_68000
+a s 2	more "deb's"\
+	"start more than one debugger (to be specified)"\
+	j p RUN_more_68000
+i	help_68000
+
+l	RUN_one_68000
+p s	"--> select debugger "
+a s 1	deb 0\
+	"start debugger 0"\
+	c r "/d0 " , j p RUN_addr_68000
+a s 2	deb 1\
+	"start debugger 1"\
+	c r "/d1 " , j p RUN_addr_68000
+a s 3	deb 2\
+	"start debugger 2"\
+	c r "/d2 " , j p RUN_addr_68000
+a s 4	deb 3\
+	"start debugger 3"\
+	c r "/d3 " , j p RUN_addr_68000
+a s 5	default debugger\
+	"start the default debugger (selected by select command)"\
+	j p RUN_addr_68000
+i	help_68000
+
+l	RUN_addr_68000
+i	prompt_68000
+a s 1	specify address\
+	"select this key to specify the start address"\
+	j s STE_addr_68000 RUN_new_68000
+a s 2	default address\
+	"start address of emulation run is the contents of the program counter"\
+	j p RUN_new_68000
+i	help_68000
+
+l	RUN_new_68000
+t
+If  NEW  is specified, the contents of the trace memory is emptied and the event
+counter  is cleared if it was in count up mode or it is set to the initial value
+if it was in count down mode.
+
+If NEW is omitted, the emulation run will continue with the values which existed
+before  the break, with one exception; if the emulation run is halted by a count
+down of the event counter the counter will now be disabled.
+.
+i	no_more_opt_68000
+a s 1	new ""\
+	"trace memory is emptied and event counter is cleared"\
+	c r "new " , e s 1
+
+l	RUN_more_68000
+p s	"--> select debuggers "
+a s 1	deb 0\
+	"start debugger 0"\
+	c r "/d0 " , e s 1 , e s 5
+a s 2	deb 1\
+	"start debugger 1"\
+	c r "/d1 " , e s 2 , e s 5
+a s 3	deb 2\
+	"start debugger 2"\
+	c r "/d2 " , e s 3 , e s 5
+a s 4	deb 3\
+	"start debugger 3"\
+	c r "/d3 " , e s 4 , e s 5
+a s 5	all "deb's"\
+	"start all debuggers"\
+	c r "all " , j p RUN_new_68000
+a f 7	"no more" "deb's"\
+	"select this key if you don't want any more debuggers"\
+	j p RUN_new_68000
+i	help_68000
+-=============================================================
+l	step_68000
+t
+The  STEP  command  is  used to step the user program through a series of steps,
+either  manually  or  under  qualifier control. The step size can be one program
+instruction, or can be selectively defined using the qualifiers.
+
+The STEP command will always affect the operation of the trace memory by causing
+unconditional tracing with ALL and PRE-triggering  set.  At  the end of the step
+function  the original trace settings will be restored. If the step is used with
+qualifiers,  to define a specific step sequence, the original qualifier settings
+used for real time tracing will be lost.
+
+When  the  emulation  run  is  started,  only  a  limited set of commands can be
+entered: DEBUG, HALT, QUIT, RESET, RUN and SELECT.
+.
+p s	"--> select start address mode "
+c r	"step "
+a s 1	specify address\
+	"specify the emulation run start address"\
+	j s STE_addr_68000 STE_mode_68000
+a s 2	default address\
+	"start address of emulation run is the contents of the program counter"\
+	j p STE_mode_68000
+i	help_68000
+
+l	STE_addr_68000
+i	prompt_mode_68000
+a s 1	sp mode\
+	"select start address in supervisor program mode"\
+	c r "sp " , j p addr_68000
+a s 2	up mode\
+	"select start address in user program mode"\
+	c r "up " , j p addr_68000
+a s 3	default ""\
+	"select default mode (set by mode command)"\
+	j p addr_68000
+i	help_68000
+
+l	STE_mode_68000
+p s	"--> select step mode "
+a s 1	all ""\
+	"step on every instruction"\
+	c r "all " , j p STE_nr_68000
+a s 2	jump ""\
+	"step on every jump instruction"\
+	c r "jump " , j p STE_nr_68000
+a s 3	call ""\
+	"step on every call instruction"\
+	c r "call " , j p STE_nr_68000
+a s 4	qual ""\
+	"step on the condition of both qualifiers"\
+	c r "qr " , j p STE_nr_68000
+a s 5	default ""\
+	"select default step mode (all)"\
+	j p STE_nr_68000
+i	help_68000
+
+l	STE_nr_68000
+t
+This option specifies the number of steps that will be executed.
+
+When  FOREVER  is specified, the run will continue until halted or stopped by an
+event (e.g. by pressing the interrupt key or by the detection of a match)
+.
+p s	"--> select step mode "
+a s 1	specify step\
+	"select this key if you want to specify the number of steps"\
+	j p STE_step_68000
+a s 2	forever ""\
+	"continue the emulation run until stopped by an event"\
+	c r "forever " , j p RUN_new_68000
+a s 3	default step\
+	"select default number of steps (one)"\
+	j p RUN_new_68000
+i	help_68000
+
+l	STE_step_68000
+t
+The step number must be entered as an unsigned decimal value.
+
+The maximum number is 32767.
+.
+p s	"--> enter step number "
+c s	""
+a f 7	number ready\
+	"select this key after entering the required number"\
+	c r " " , j p RUN_new_68000
+i	help_68000
+-=============================================================
+-	@(#)CAT_mem_reg	1.1
+l	CAT_mem_reg_68000
+
+t
+This group contains commands to:
+- examine memory
+- set or display the memory mode for the commands
+- examine or set the registers of the 68000/68010
+.
+
+i	prompt_com_68000
+a s 1	examine ""\
+	"examine  : display memory, with a facility to alter contents"\
+	c r "examine " , j p examine_68000
+a s 2	memory ""\
+	"memory   : display/setting of memory"\
+	j p memory_68000
+
+a s 3	mode ""\
+	"mode     : display/setting of 68000/68010 memory access mode"\
+	j p mode_68000
+
+
+a s 4	register ""\
+	"register : display/alter the contents of the 68000/68010 registers"\
+	j p register_68000
+
+a s 5	status ""\
+	"status   : display the contents of the status register"\
+	c r "status " , j p execute_68000
+i	help_68000
+-=============================================================
+-	@(#)mem_exam	1.1
+l	examine_68000
+
+t
+This  command  allows  selective display and cursor controlled alteration of the
+contents  of memory. Memory areas mapped as ROM may only be displayed and cannot
+be altered.
+
+The syntax of a 68000/68010 address is:
+
+<68000/68010-address> ::= (<mode> | <empty>) <address>
+
+<mode>		      ::= sp | up | sd | ud
+.
+
+p s	"--> select mode for address "
+a s 1	sp mode\
+	"select address in supervisor program mode"\
+	c r "sp " , j s addr_68000 MEM_exam_68000
+a s 2	up mode\
+	"select address in user program mode"\
+	c r "up " , j s addr_68000 MEM_exam_68000
+a s 3	sd mode\
+	"select address in supervisor data mode"\
+	c r "sd " , j s addr_68000 MEM_exam_68000
+a s 4	ud mode\
+	"select address in user data mode"\
+	c r "ud " , j s addr_68000 MEM_exam_68000
+a s 5	default mode\
+	"select default mode (set by mode command)"\
+	j s addr_68000 MEM_exam_68000
+i	help_68000
+-=============================================================
+l	memory_68000
+t
+The MEMORY command is used for the following operations:
+
+- to  display  the  contents  of a specified memory location and to allow cursor
+  controlled alteration of it
+- to  display the contents of the specified memory locations in bytes/words with
+  the disassembly option
+- to  replace  the  contents  of  specified  memory locations with the specified
+  values
+.
+i	prompt_68000
+c r	"memory "
+a s 1	mode ""\
+	"display/setting of current memory access mode"\
+	j p MEM_mode_68000
+a s 2	examine ""\
+	"examine memory locations, with a facility to alter contents"\
+	j p examine_68000
+a s 3	list range\
+	"list contents of memory locations"\
+	j s MEM_list_68000 execute_68000
+a s 4	dis assemble\
+	"display the contents of memory locations in disassembled form"\
+	j s MEM_disass_68000 MEM_disass1_68000
+a s 5	assign ""\
+	"alter memory locations in address range"\
+	j s 68_addr_range_68000 MEM_ass_vals_68000
+i	help_68000
+
+l	MEM_mode_68000
+t
+With this command you are able to display or alter the memory access mode.
+
+The command has two so called "memory access modes":
+-byte access: every listing and alteration of memory is by byte
+-word access: every listing and alteration of memory is by word
+
+At  the  beginning  of a debug session the memory access mode, by default, is by
+byte.
+.
+i	prompt_68000
+a s 1	display ""\
+	"display current memory access mode"\
+	j p execute_68000
+a s 2	set ""\
+	"set the memory access mode"\
+	j p MEM_mode_set_68000
+i	help_68000
+
+l	MEM_mode_set_68000
+i	prompt_mode_68000
+a s 1	byte access\
+	"set memory access mode to access by byte"\
+	c r "byteaccess " , j p execute_68000
+a s 2	word access\
+	"set memory access mode to access by word"\
+	c r "wordaccess " , j p execute_68000
+i	help_68000
+
+l	MEM_exam_68000
+t
+If  this  option is specified, the contents of memory will NOT be verified after
+it is changed.
+.
+i	prompt_opt_68000
+a s 1	no verify\
+	"don't verify the memory after the alteration"\
+	c r "noverify " , e s 1
+a f 7	"no more" options\
+	"select this key when you don't want any more options"\
+	j p MEM_execute_68000
+i	help_68000
+
+l	MEM_execute_68000
+u	"use the CANCEL key to stop changing the contents of memory locations"
+i	prompt_68000
+a f 7	execute ""\
+	"execute the command-line"\
+	x , r
+i	help_68000
+
+l	MEM_list_68000
+t
+The syntax of an address range is:
+
+<address-range> ::= (<mode> | <empty>)
+		       <address> (<address> | length=<length> | <empty>)
+
+<mode>		::= sp | up | sd | ud
+.
+p s	"--> select mode for address range "
+a s 1	sp mode\
+	"select address range in supervisor program mode"\
+	c r "sp " , j p addr_range_range_68000
+a s 2	up mode\
+	"select address range in user program mode"\
+	c r "up " , j p addr_range_range_68000
+a s 3	sd mode\
+	"select address range in supervisor data mode"\
+	c r "sd " , j p addr_range_range_68000
+a s 4	ud mode\
+	"select address range in user data mode"\
+	c r "ud " , j p addr_range_range_68000
+a s 5	default mode\
+	"select default mode (set by mode command)"\
+	j p addr_range_range_68000
+i	help_68000
+
+l	MEM_disass_68000
+i	MEM_list_68000
+a s 1	sp mode\
+	"select address range in supervisor program mode"\
+	c r "sp " , j p addr_range_68000
+a s 2	up mode\
+	"select address range in user program mode"\
+	c r "up " , j p addr_range_68000
+a s 3	sd mode\
+	"select address range in supervisor data mode"\
+	c r "sd " , j p addr_range_68000
+a s 4	ud mode\
+	"select address range in user data mode"\
+	c r "ud " , j p addr_range_68000
+a s 5	default mode\
+	"select default mode (set by mode command)"\
+	j p addr_range_68000
+
+l	MEM_disass1_68000
+c r	"disassemble "
+i	execute_68000
+
+l	MEM_ass_vals_68000
+c r	"="
+i	value_68000
+p r	"--> enter 1 to 16 values "
+a f 7	values ready\
+	"select this key when you have entered the last value"\
+	c r " " , j p MEM_exam1_68000
+
+l	MEM_exam1_68000
+a s 1	all ""\
+	"repeat the entered value array"\
+	c r " all " , e s 1
+a f 7	"no more" options\
+	"select this key when you don't want any more options"\
+	j p MEM_exam2_68000
+i	help_68000
+
+l	MEM_exam2_68000
+i	MEM_exam_68000
+i	no_more_opt_68000
+-=============================================================
+-	@(#)mode	1.1
+l	mode_68000
+
+t
+The MODE command is used to display or set the default 68000/68010 access mode.
+
+At  the  beginning  of  a  debug  session  the  68000/68010  memory  access mode
+is user program.
+.
+
+i	prompt_68000
+c r	"mode "
+
+a s 1	display ""\
+	"display the current 68000/68010 access mode"\
+	j p execute_68000
+
+
+a s 2	set ""\
+	"set the 68000/68010 access mode"\
+	j p MO_set_68000
+
+i	help_68000
+
+l	MO_set_68000
+
+p s	"--> select 68000/68010 access mode "
+
+
+a s 1	up mode\
+	"select user program as default 68000/68010 access mode"\
+	c r "up " , j p execute_68000
+
+
+a s 2	sp mode\
+	"select supervisor program as default 68000/68010 access mode"\
+	c r "sp " , j p execute_68000
+
+i	help_68000
+-=============================================================
+-	@(#)register	1.1
+l	register_68000
+
+t
+The  REGISTER  command is used to display, to set, or to select for display, the
+contents of the 68000/68010 registers.
+
+At the start of a debug session all the registers are selected for display.
+.
+
+i	prompt_68000
+c r	"register "
+a s 1	display ""\
+	"display one, the selected, or all registers"\
+	j p REG_disp_68000
+a s 2	set ""\
+	"set one or more registers"\
+	j p REG_set_68000
+a s 3	select ""\
+	"(de)select any register for display"\
+	j p REG_sel_68000
+i	help_68000
+
+l	REG_disp_68000
+t
+At the start of a debug session all the registers are selected for display.
+.
+p s	"--> select the registers to be displayed "
+a s 1	one register\
+	"specify one register to be displayed"\
+	j s REG_reg_68000 execute_68000
+a s 2	all "reg's"\
+	"display all registers"\
+	c r "all " , j p execute_68000
+a s 3	selected "reg's"\
+	"display the selected registers"\
+	j p execute_68000
+i	help_68000
+
+l	REG_reg_68000
+
+t
+Possible registers are (number between parentheses is the number of bits):
+
+pct	program counter (32)		a0	address register 0 (32)
+ssp	supervisor stack pointer (32)	a1	address register 1 (32)
+usp	user stack pointer (32)		a2	address register 2 (32)
+sr	status register (16)		a3	address register 3 (32)
+					a4	address register 4 (32)
+vbr	vector base register 		a5	address register 5 (32)
+	(68010 only) (24)		a6	address register 6 (32)
+sfc	source function code
+	register (68010 only) (3)	d0	data register 0 (32)
+dfc	definition function code	d1	data register 1 (32)
+	register (68010 only) (3)	d2	data register 2 (32)
+fow	format/offset word (16)		d3	data register 3 (32)
+	(68010 only) (16)		d4	data register 4 (32)
+					d5	data register 5 (32)
+					d6	data register 6 (32)
+					d7	data register 7 (32)
+.
+
+p s	"--> enter register "
+c s	""
+a f 7	register ready\
+	"select this key after entering the required register"\
+	j r
+i	help_68000
+
+l	REG_sel_68000
+i	prompt_mode_68000
+a s 1	deselect ""\
+	"deselect registers currently specified for display"\
+	c r "off " , j p REG_sel_reg_68000
+a s 2	select ""\
+	"select all registers to be specified for display"\
+	c r "on " , j p REG_sel_reg_68000
+i	help_68000
+
+l	REG_sel_reg_68000
+
+t
+Possible registers are (number between parentheses is the number of bits):
+
+pct	program counter (32)		a0	address register 0 (32)
+ssp	supervisor stack pointer (32)	a1	address register 1 (32)
+usp	user stack pointer (32)		a2	address register 2 (32)
+sr	status register (16)		a3	address register 3 (32)
+					a4	address register 4 (32)
+vbr	vector base register 		a5	address register 5 (32)
+	(68010 only) (24)		a6	address register 6 (32)
+sfc	source function code
+	register (68010 only) (3)	d0	data register 0 (32)
+dfc	definition function code	d1	data register 1 (32)
+	register (68010 only) (3)	d2	data register 2 (32)
+fow	format/offset word (16)		d3	data register 3 (32)
+	(68010 only) (16)		d4	data register 4 (32)
+					d5	data register 5 (32)
+a	all address registers		d6	data register 6 (32)
+d	all data registers		d7	data register 7 (32)
+.
+
+p s	"--> select register(s) "
+c s	""
+a f 7	"reg's" ready\
+	"select this key after entering the required registers"\
+	j p execute_68000
+i	help_68000
+
+l	REG_set_68000
+i	REG_reg_68000
+a f 6	register ready\
+	"select this key after entering the required register"\
+	c r "=" , j s value_68000
+a f 7	"no more" "assign's"\
+	"select this key after entering all the required assignments"\
+	j p execute_68000
+-=============================================================
+-	@(#)CAT_m_debug	1.1
+l	CAT_m_debug_68000
+t
+The commands in this group are used to control a multi-debug session.
+
+The group contains commands to:
+- control the two multi-debug lines
+- select debugger for command input, or display currently selected debugger
+.
+i	prompt_com_68000
+a s 1	disable ""\
+	"disable : disable one or two multi-debug control lines"\
+	j p disable_68000
+a s 2	enable ""\
+	"enable  : enable one or two multi-debug control lines"\
+	j p enable_68000
+a s 3	select ""\
+	"select  : display/setting of debugger in use"\
+	j p select_68000
+i	help_68000
+-=============================================================
+-	@(#)ena_disa	1.1
+l	disable_68000
+t
+The  DISABLE  command  is  used  to control the two multi-debug lines (the force
+trace  line and the enable emulation line), which are used to synchronize two or
+more  emulation  runs  which  are taking place on separate debuggers in a multi-
+debug configuration.
+
+At  the  beginning  of  a  debug  session  the  force  trace line and the enable
+emulation line are disabled.
+.
+i	prompt_68000
+c r	"disable "
+a s 1	display ""\
+	"display the settings of the force trace and enable emulation lines"\
+	j p execute_68000
+a s 2	set ""\
+	"disable the force trace and/or the enable emulation line"\
+	j p DIS_set_68000
+i	help_68000
+
+l	DIS_set_68000
+t
+The  EMIN/EMOUT  options  control the enable emulation line. In a multi-debugger
+configuration,  correct  synchronization  of one or more emulation runs involves
+ensuring  that  the  runs start and stop in the correct sequence. The EMIN/EMOUT
+options  allow  the  definition  of a master/slave hierarchy for this sequencing
+control.
+
+The  QROUT  option  controls  the force trace line. If QROUT is specified, every
+time  the  conditions  of the trace qualifier are met a history step is recorded
+in  the  trace  memory and a signal is output on the force trace line. Any slave
+tracer  to  that master can take this signal as a trigger to make a trace memory
+entry  of  its  own  emulation  run.  In  this way simultaneous history steps of
+multiple  emulation  runs  can  be  made,  under  control of a designated master
+tracer.
+.
+i	prompt_68000
+a s 1	emin ""\
+	"disable the input from the enable emulation line"\
+	c r "emin " , e s 1
+a s 2	emout ""\
+	"disable the output on the enable emulation line"\
+	c r "emout " , e s 2
+a s 3	qrout ""\
+	"disable the output on the qrout line"\
+	c r "qrout " , e s 3
+i	no_more_opt_68000
+
+l	enable_68000
+t
+The  ENABLE  command  is  used  to  control the two multi-debug lines (the force
+trace  line and the enable emulation line), which are used to synchronize two or
+more  emulation  runs  which  are taking place on separate debuggers in a multi-
+debug configuration.
+
+At  the  beginning  of  a  debug  session  the  force  trace line and the enable
+emulation line are disabled.
+.
+i	prompt_68000
+c r	"enable "
+a s 1	display ""\
+	"display the settings of the force trace and enable emulation lines"\
+	j p execute_68000
+a s 2	set ""\
+	"enable the force trace and/or the enable emulation line"\
+	j p ENA_set_68000
+i	help_68000
+
+l	ENA_set_68000
+i	DIS_set_68000
+e	a
+a s 1	emin ""\
+	"enable the input from the enable emulation line"\
+	c r "emin " , e s 1
+a s 2	emout ""\
+	"enable the output on the enable emulation line"\
+	c r "emout " , e s 2
+a s 3	qrout ""\
+	"enable the output on the qrout line"\
+	c r "qrout " , e s 3
+i	no_more_opt_68000
+-=============================================================
+-	@(#)select	1.1
+l	select_68000
+t
+The  SELECT  command will be used to specify which debugger is to be enabled for
+command  input.  Following  this  command , all further debug commands, with the
+exception  of  RUN,  HALT  and RESET, will operate on the selected debugger only
+until  another  SELECT  command  is  issued.  In  the  case of a single debugger
+configuration,  the  SELECT  command  will  not  be required, as the system will
+default to that unit.
+.
+i	prompt_68000
+c r	"select "
+a s 1	display ""\
+	"display the debuggers in use"\
+	j p execute_68000
+a s 2	set ""\
+	"select a debugger"\
+	j p SEL_set_68000
+i	help_68000
+
+l	SEL_set_68000
+p s	"--> select debugger "
+a s 1	deb 0\
+	"select debugger 0"\
+	c r "/d0 " , j p execute_68000
+a s 2	deb 1\
+	"select debugger 1"\
+	c r "/d1 " , j p execute_68000
+a s 3	deb 2\
+	"select debugger 2"\
+	c r "/d2 " , j p execute_68000
+a s 4	deb 3\
+	"select debugger 3"\
+	c r "/d3 " , j p execute_68000
+i	help_68000
+-=============================================================
+-	@(#)CAT_gen_com	1.2
+l	CAT_gen_com
+t
+The commands in this group interact with the environment.
+
+The group contains commands to:
+- abort the current task or a function previously initiated
+- display the current date or time
+- start or stop logging
+- set or display the number of lines per page for printer output
+- switch from standard input to a procedure file or stop a command procedure
+- execute a UNIX shell command
+- place comment in a line of input
+.
+i	prompt
+a s 1	abort ""\
+	"abort the current program or a function previously initiated"\
+	c r "abort " , j p abort
+a s 2	date time\
+	"display the current date or time"\
+	j p date_time
+a s 3	logging ""\
+	"start/stop logging or display logging status"\
+	j p logging
+a s 4	lines "per page"\
+	"set or display the number of lines per page for printer output"\
+	c r "plp " , j p plp
+a s 5	command proc\
+	"start/stop a command procedure"\
+	j p com_proc
+a s 6	shell command\
+	"execute a UNIX command in a 'child' shell"\
+	c s "! " , j p shell
+a s 7	comment command\
+	"place comment or a message in a line of input"\
+	c s "* " , j p comment
+i	help
+-=============================================================
+l	prompt
+p s	"--> select softkey "
+l	prompt_com
+p s	"--> select command "
+
+l	help
+a f 8	help "" "activate the help-function" h
+
+l	execute
+i	prompt
+a f 7	execute "" "execute the command-line" \
+	x , r
+i	help
+-=============================================================
+-	@(#)abort	1.1
+l	abort
+t
+The ABORT command aborts the current program or a function  previously
+initiated (logging or a command procedure).  After an  abort  command,
+the system displays a message on the screen, indicating which function
+or task was aborted,  followed by  a  new  prompt. If  no  operand  is
+specified,  not only the program but also the catalogued procedure, if
+active, will be aborted.
+.
+i	prompt
+a s 1	program ""\
+	"abort program and command procedure (if active)"\
+	j p execute
+a s 2	logging ""\
+	"abort logging, nothing is send to the printer or to a file"\
+	c r "log " , j p execute
+a s 3	command proc\
+	"abort command procedure"\
+	c r "proc " , j p execute
+i	help
+-=============================================================
+-	@(#)com_proc	1.1
+l	com_proc
+t
+A command procedure call can be used to switch from standard input to a
+procedure file.  A command procedure can be halted by the SUSPEND  PROC
+command, after which it can be resumed by the CONTINUE PROC command.  A
+command procedure can be completely stopped by the ABORT PROC command.
+.
+i	prompt
+a s 1	call proc\
+	"call a command procedure"\
+	c s "proc " , j p com_proc_name
+a s 2	suspend proc\
+	"suspend a command procedure"\
+	c r "suspend proc " , j p execute
+a s 3	continue proc\
+	"continue a suspended command procedure"\
+	c r "continue proc " , j p execute
+a s 4	abort proc\
+	"abort a command procedure"\
+	c r "abort proc " , j p execute
+i	help
+
+l	com_proc_name
+t
+The PROC command is used to switch from standard input to a procedure file.
+Procedure files, which can be kept  on  disk,  can  contain  sequences  of
+command strings which are to be repeated at frequent intervals during  the
+development cycle.
+.
+p r	"--> enter procedure name"
+a f 7	name ready\
+	"select this key after entering the procedure name"\
+	j p proc_par
+i	help
+
+l	proc_par
+t
+There are two types of parameters:
+- keyword parameters:
+	in the command procedure these are defined as follows:
+	@<keyword> = <default-value>@
+- positional parameters:
+	in the command procedure these are defined as follows:
+	@<nn> = <default-value>@
+	
+in which:
+<keyword> is a string of up to 4 alpha-numeric characters, starting with
+	  an alphabetic character.
+<default> is a string of characters excluding @, or empty.
+<nn>	  is an unsigned decimal integer from 1 to 10.
+
+If a default value is specified in the command procedure, the parameter
+may be omitted from the parameter list in the PROC command.
+.
+p s	"--> choose parameter type "
+a s 1	pos par\
+	"select this key to enter a positional parameter"\
+	c r " " , j p proc_par_val
+a s 2	keyword par\
+	"select this key to enter a keyword parameter"\
+	j p proc_par_kwd
+a s 3	omit "pos par"\
+	"select this key if you want to omit a positional parameter"\
+	j p proc_npar
+a f 7	"no more" par's\
+	"select this key after entering the required parameters"\
+	j p execute
+i	help
+
+l	proc_par_kwd
+t
+A keyword is a string of up to 4 alpha-numeric characters, starting with
+an alphabetic character.
+.
+p r	"--> enter keyword "
+c s	" "
+a f 7	keyword ready\
+	"select this key after entering the required keyword"\
+	c s "=" , j p proc_par_val
+i	help
+
+l	proc_par_val
+t
+An actual value or a repeat list may be entered.  An actual value  is  a
+string of characters. A repeat list is a list of actual values separated
+by commas, and enclosed by parenthesis '( )'.
+	If a default value for the parameter is specified in the command
+procedure the value may also be omitted.
+.
+p r	"--> enter value or repeat list "
+c s	""
+a f 7	val/list ready\
+	"select this key after entering the actual value or repeat list"\
+	j p proc_npar
+i	help
+
+l	proc_npar
+i	proc_par
+e	a
+a s 1	pos par\
+	"select this key to enter a positional parameter"\
+	c r " , " , j p proc_par_val
+a s 2	keyword par\
+	"select this key to enter a keyword parameter"\
+	c r " ," , j p proc_par_kwd
+a s 3	omit "pos par"\
+	"select this key if you want to omit a positional parameter"\
+	c r " ,"
+a f 7	"no more" par's\
+	"select this key after entering the required parameters"\
+	j p execute
+i	help
+-=============================================================
+-	@(#)comment	1.1
+l	comment
+t
+The comment command (indicated by the "asterisk") is used to
+place comment or a message in a line of input.
+.
+p r	"--> enter comment line "
+a f 7	comment ready\
+	"select this key after entering a comment line"\
+	j p execute
+i	help
+-=============================================================
+-	@(#)date_time	1.1
+l	date_time
+i	prompt_com
+a s 1	display date\
+	"display current date"\
+	c r "date " , j p execute
+a s 2	display time\
+	"display the current system time"\
+	c r "time" , j p execute
+i	help
+-=============================================================
+-	@(#)logging	1.1
+l	logging
+t
+Logging can take place on a file or on the line printer.  In  case  of
+logging on a file (file type is 'p') the log is appended to that file.
+When logging is started, it can be stopped in different ways.
+
+- ABORT LOG:	stops logging and in case of file logging removes that
+		file,  in case of printer logging nothing is  send  to
+		the printer.
+- SUSPEND LOG:	logging stops,  but an ABORT LOG command can still  be
+		executed.  Suspended logging can  be  resumed  by  the
+		CONTINUE LOG command.
+- LOGOFF:	logging stops and in case of file logging the file  is
+		closed,  in case of printer logging the log is send to
+		the printer.
+.
+i	prompt
+a s 1	display status\
+	"display the current logging status"\
+	c r "log " , j p execute
+a s 2	file logging\
+	"start logging on a file"\
+	c r "log " , j p logging_file
+a s 3	printer logging\
+	"start logging on the line printer"\
+	c r "log /lp " , j p execute
+a s 4	suspend logging\
+	"logging stops , but an abort log can still be executed"\
+	c r "suspend log " , j p execute
+a s 5	continue logging\
+	"continues logging after a 'suspend log' command"\
+	c r "continue log " , j p execute
+a s 6	stop logging\
+	"logging stops and the log is send to a file or the line printer"\
+	c r "logoff " , j p execute
+i	help
+
+l	logging_file
+t
+The syntax of a file identifier is:
+
+<file-id>  ::= <filename> | <filename>:<file-type>
+
+<filename>  := full UNIX pathname ending with filename of up to 6 characters
+
+<file-type> := only type 'p' is allowed
+.
+p s	"--> enter file identifier "
+c s	""
+a f 7	file-id ready\
+	"select this key after entering the required file identifier"\
+	j p execute
+i	help
+-=============================================================
+-	@(#)plp	1.1
+l	plp
+t
+This command is used to set or display the number  of  lines  per  page
+for printer output. The number of lines must lie in the range 20 - 255.
+The default value is 60.
+.
+i	prompt
+a s 1	display ""\
+	"display the current setting of the number of lines per page"\
+	j p execute
+a s 2	set ""\
+	"specify the required number of lines (20 -255)"\
+	j p plp_value
+i	help
+
+l	plp_value
+t
+The number of lines must lie in the range 20 - 255.
+.
+p s	"--> enter value "
+c s	""
+a f 7	value ready\
+	"select this key after entering the required value"\
+	j p execute
+i	help
+-=============================================================
+-	@(#)shell	1.1
+l	shell
+t
+The ! (shell) command calls a 'child' shell to execute the specified command
+which can be any UNIX command.
+.
+p r	"--> enter UNIX command "
+a f 7	command ready\
+	"select this key after entering the required UNIX command"\
+	j p execute
+i	help
+-=============================================================
+-	@(#)suspend	1.1
+l	suspend
+t
+The suspend command causes the current command procedure or logging to be
+suspended.
+.
+p s	prompt
+a s 1	logging ""\
+	"suspend logging"\
+	c r "log " , j p execute
+a s 2	command proc\
+	"suspend command procedure"\
+	c r "proc " , j p execute
+i	help
+-=============================================================
+q

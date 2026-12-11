@@ -1,0 +1,5 @@
+The 'n' command prints the current line (or the range of lines given as
+addresses) with their line numbers and an indication of any marks placed
+by the 'k' command.
+
+The 'n' command may be placed on the same line after most commands.

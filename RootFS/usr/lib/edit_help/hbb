@@ -1,0 +1,8 @@
+If a number follows a 'b' command, that number is taken to be the size
+of the "page";  it will be used in future 'b' commands until you enter
+a 'b' with a different page size.
+
+If 'p', 'l', or 'n' follows a 'b' command (after the page size if any),
+the page will be printed in the style of the 'p', 'l', or 'n' command
+respectively.  The style is remembered and will be used in future 'b'
+commands until you enter a 'b' with a different style.

@@ -1,0 +1,5 @@
+This error message indicates that you attempted to use the '#' character
+in the 'z' command to erase something that could not be erased that way;
+usually this means that you tried to erase part but not all of a tab.
+Use 'l' to find out what is really in the line you are working on;  you
+may have to use 's' rather than 'z' to perform the modification.

@@ -1,0 +1,5 @@
+This error message indicates that you have tried to read a file
+which does not exist (or at least, does not YET exist).  Be sure
+you have typed exactly the name you intended -- you can inspect
+the name you typed by typing 'f'.  This message is normal if you
+really are going to create a new file.

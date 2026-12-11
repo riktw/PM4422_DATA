@@ -1,0 +1,5 @@
+-	@(#)as8464M.5.0	1.3
+a s X \
+	6500 "" \
+	"invoke the assembler for the 6500 (PM8464M)" \
+	c s 6500 , j s ack_as

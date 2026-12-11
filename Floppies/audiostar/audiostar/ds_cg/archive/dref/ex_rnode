@@ -1,0 +1,13 @@
+f2786:	lfff0=f2786(&nodes[node->ex_rnode]);
+f2786:	lffe8.e_typ=tokens[tp->t_token].t_type[node->ex_rnode-1];
+f2786:	lffe8.e_att.ai=tp->t_att[node->ex_rnode-1].ai;
+f2786:	lffe8.e_att.as=tp->t_att[node->ex_rnode-1].as;
+f2786:	lffe8.e_att.ar=tp->t_att[node->ex_rnode-1].ar;
+f2786:	lffe8.e_att.ai=(node->ex_rnode<<16)|(node->s0000&0xffff);
+f2786:	if (node->ex_rnode<0 || node->ex_rnode>=MAXROM)
+f2786:	assert("node->ex_rnode>=0 && node->ex_rnode<MAXROM");
+f2786:	if (((1<<node->ex_rnode)&a3->i0008[3])==0)
+f2786:	lffe8.e_att.ai=a3->i0008[node->ex_rnode];
+f2786:	return(f2786(&nodes[node->ex_rnode]));
+f2786:	return(f2786(&nodes[node->ex_rnode]));
+f2786:	if (node->ex_rnode==0)

@@ -1,0 +1,8 @@
+c/c7/f7740.c:struct struct24b *nwstruct24b(arg1,arg2,arg3,arg4,arg5)
+c/c7/f7740.c:	struct struct24b *a5;
+c/c7/f7740.c:	a5=(struct struct24b *)getmem(24);
+c/c7/f778a.c:struct struct24b *arg1;
+c/c7/f778a.c:	struct struct24b *a3;
+c/c7/f79e8.c:	struct struct24b *a5;
+c/c7/f7b06.c:	struct struct24b *a5;
+c/c7/f7b3e.c:	struct struct24b *a5,*a3;

@@ -1,0 +1,241 @@
+#include <stdio.h>
+
+struct struct16
+{
+	int i0000;
+	int i0004;
+	int i0008;
+	int i000c;
+};
+
+struct struct8
+{
+	int i0000;
+	int i0004;
+};
+
+extern int debug;
+extern char *emmnemos[];
+extern struct struct16 *e24dc,*ead68;
+extern struct struct8 e4de8[],eac00[];
+
+struct struct8 f2786();
+
+char *f6f7c(arg1,arg2)
+char *arg1;
+{
+	int d7,d6;
+	struct struct8 lfff0;
+
+
+006F7C		4A2FFF64      TST.B   H'FF64'(A7)
+006F80		4E56FFF0      LINK    A6,#H'FFF0'
+006F84		48E70304      MOVEM.L A5/D7/D6,-(A7)
+006F88		2A6E0008      MOVEA.L H'0008'(A6),A5
+006F8C		7000          MOVEQ   #H'0000',D0
+006F8E		101D          MOVE.B  (A5)+,D0
+006F90		2C00          MOVE.L  D0,D6
+	d6= *arg1++;
+006F92		0C8600000080  CMPI.L  #H'00000080',D6
+006F98		6D12          BLT.S   H'006FAC'
+	if (d6>=128)
+006F9A		2006          MOVE.L  D6,D0
+006F9C		048000000080  SUBI.L  #H'00000080',D0
+006FA2		E180          ASL.L   #H'8',D0
+006FA4		7200          MOVEQ   #H'0000',D1
+006FA6		121D          MOVE.B  (A5)+,D1
+006FA8		8280          OR.L    D0,D1
+006FAA		2C01          MOVE.L  D1,D6
+		d6=((d6-128)<<8)|*arg1++;
+006FAC		0CAE00000003  CMPI.L  #H'00000003',H'000C'(A6)                                 000C
+006FB4		6612          BNE.S   H'006FC8'
+	if (arg2==3)
+	{
+006FB6		0C8600000003  CMPI.L  #H'00000003',D6
+006FBC		6C1A          BGE.S   H'006FD8'
+		if (d6<3)
+006FBE		2F3C00000000  MOVE.L  #H'00000000',-(A7)
+006FC4		600001CA      BRA.L   H'007190'
+			return(0);
+	}
+006FC8		BCAE000C      CMP.L   H'000C'(A6),D6
+006FCC		670A          BEQ.S   H'006FD8'
+	else if (d6!=arg2)
+006FCE		2F3C00000000  MOVE.L  #H'00000000',-(A7)
+006FD4		600001BA      BRA.L   H'007190'
+		return(0);
+	for (d7=0; d6>d7; d7++)
+006FD8		7E00          MOVEQ   #H'0000',D7
+006FDA		BC87          CMP.L   D7,D6
+006FDC		6F22          BLE.S   H'007000'
+006FDE		2007          MOVE.L  D7,D0
+006FE0		E980          ASL.L   #H'4',D0
+006FE2		2079000024DC  MOVEA.L H'000024DC',A0
+006FE8		D1C0          ADDA.L  D0,A0
+006FEA		7000          MOVEQ   #H'0000',D0
+006FEC		101D          MOVE.B  (A5)+,D0
+006FEE		B090          CMP.L   (A0),D0
+006FF0		670A          BEQ.S   H'006FFC'
+		if (*arg1++!=e24dc[d7].i0000)
+006FF2		2F3C00000000  MOVE.L  #H'00000000',-(A7)
+006FF8		60000196      BRA.L   H'007190'
+			return(0);
+006FFC		5287          ADDQ.L  #H'1',D7
+006FFE		60DA          BRA.S   H'006FDA'
+	for (d7=0; d6>d7; d7++)
+	{
+007000		7E00          MOVEQ   #H'0000',D7
+007002		BC87          CMP.L   D7,D6
+007004		6F000092      BLE.L   H'007098'
+007008		2007          MOVE.L  D7,D0
+00700A		E980          ASL.L   #H'4',D0
+00700C		2079000024DC  MOVEA.L H'000024DC',A0
+007012		D1C0          ADDA.L  D0,A0
+007014		4AA80004      TST.L   H'0004'(A0)
+007018		6610          BNE.S   H'00702A'
+		if (e24dc[d7].i0004==0)
+00701A		2007          MOVE.L  D7,D0
+00701C		E780          ASL.L   #H'3',D0
+00701E		41F90000AC00  LEA     H'0000AC00',A0
+007024		D1C0          ADDA.L  D0,A0
+007026		4290          CLR.L   (A0)
+			eac00[d7].i0000=0;
+007028		6068          BRA.S   H'007092'
+00702A		2007          MOVE.L  D7,D0
+00702C		E980          ASL.L   #H'4',D0
+00702E		2079000024DC  MOVEA.L H'000024DC',A0
+007034		D1C0          ADDA.L  D0,A0
+007036		2F10          MOVE.L  (A0),-(A7)
+007038		4EBA0160      JSR     H'00719A'
+00703C		588F          ADDQ.L  #H'4',A7
+00703E		2207          MOVE.L  D7,D1
+007040		E781          ASL.L   #H'3',D1
+007042		41F90000AC00  LEA     H'0000AC00',A0
+007048		D1C1          ADDA.L  D1,A0
+00704A		2080          MOVE.L  D0,(A0)
+00704C		0C8000000001  CMPI.L  #H'00000001',D0
+007052		6620          BNE.S   H'007074'
+		else if ((eac00[d7].i0000=f719a(e24dc[d7].i0000))==1)
+007054		2007          MOVE.L  D7,D0
+007056		E980          ASL.L   #H'4',D0
+007058		2079000024DC  MOVEA.L H'000024DC',A0
+00705E		D1C0          ADDA.L  D0,A0
+007060		2007          MOVE.L  D7,D0
+007062		E780          ASL.L   #H'3',D0
+007064		43F90000AC00  LEA     H'0000AC00',A1
+00706A		D3C0          ADDA.L  D0,A1
+00706C		2368000C0004  MOVE.L  H'000C'(A0),H'0004'(A1)
+			eac00[d7].i0004=e24dc[d7].i000c;
+007072		601E          BRA.S   H'007092'
+		else
+007074		2007          MOVE.L  D7,D0
+007076		E980          ASL.L   #H'4',D0
+007078		2079000024DC  MOVEA.L H'000024DC',A0
+00707E		D1C0          ADDA.L  D0,A0
+007080		2007          MOVE.L  D7,D0
+007082		E780          ASL.L   #H'3',D0
+007084		43F90000AC00  LEA     H'0000AC00',A1
+00708A		D3C0          ADDA.L  D0,A1
+00708C		236800080004  MOVE.L  H'0008'(A0),H'0004'(A1)
+			eac00[d7].i0004=e24dc[d7].i0008;
+007092		5287          ADDQ.L  #H'1',D7
+007094		6000FF6C      BRA.L   H'007002'
+	}
+007098		7000          MOVEQ   #H'0000',D0
+00709A		101D          MOVE.B  (A5)+,D0
+00709C		2E00          MOVE.L  D0,D7
+	d7= *arg1++;
+00709E		0C8700000080  CMPI.L  #H'00000080',D7
+0070A4		6D12          BLT.S   H'0070B8'
+	if (d7>=128)
+0070A6		2007          MOVE.L  D7,D0
+0070A8		048000000080  SUBI.L  #H'00000080',D0
+0070AE		E180          ASL.L   #H'8',D0
+0070B0		7200          MOVEQ   #H'0000',D1
+0070B2		121D          MOVE.B  (A5)+,D1
+0070B4		8280          OR.L    D0,D1
+0070B6		2E01          MOVE.L  D1,D7
+		d7=((d7-128)<<8)|*arg1++;
+0070B8		4A87          TST.L   D7
+0070BA		6748          BEQ.S   H'007104'
+	if (d7!=0)
+	{
+0070BC		2007          MOVE.L  D7,D0
+0070BE		E780          ASL.L   #H'3',D0
+0070C0		41F900004DE8  LEA     H'00004DE8',A0
+0070C6		D1C0          ADDA.L  D0,A0
+0070C8		2F08          MOVE.L  A0,-(A7)
+0070CA		4EB900002786  JSR     H'00002786'
+0070D0		588F          ADDQ.L  #H'4',A7
+0070D2		2040          MOVEA.L D0,A0
+0070D4		7001          MOVEQ   #H'0001',D0
+0070D6		5088          ADDQ.L  #H'8',A0
+0070D8		2F20          MOVE.L  -(A0),-(A7)
+0070DA		5380          SUBQ.L  #H'1',D0
+0070DC		64FA          BCC.S   H'0070D8'
+0070DE		201F          MOVE.L  (A7)+,D0
+0070E0		221F          MOVE.L  (A7)+,D1
+0070E2		2D40FFF0      MOVE.L  D0,H'FFF0'(A6)
+0070E6		2D41FFF4      MOVE.L  D1,H'FFF4'(A6)
+		lfff0=f2786(&e4de8[d7]);
+0070EA		0CAE00000001  CMPI.L  #H'00000001',H'FFF0'(A6)                                 FFF0
+0070F2		6606          BNE.S   H'0070FA'
+0070F4		4AAEFFF4      TST.L   H'FFF4'(A6)
+0070F8		660A          BNE.S   H'007104'
+		if (lfff0.i0000!=1 || lfff0.i0004==0)
+0070FA		2F3C00000000  MOVE.L  #H'00000000',-(A7)
+007100		6000008E      BRA.L   H'007190'
+			return(0);
+	}
+007104		4AB900001CB0  TST.L   H'00001CB0'
+00710A		67000066      BEQ.L   H'007172'
+	if (debug)
+	{
+00710E		487900001D90  PEA     H'00001D90'@"Matched:"@
+007114		4879000098D4  PEA     H'000098D4'
+00711A		4EB900009418  JSR     H'00009418'
+007120		508F          ADDQ.L  #H'8',A7
+		fprintf(stderr,"Matched:");
+		for (d7=0; d6>d7; d7++)
+007122		7E00          MOVEQ   #H'0000',D7
+007124		BC87          CMP.L   D7,D6
+007126		6F36          BLE.S   H'00715E'
+007128		2007          MOVE.L  D7,D0
+00712A		E980          ASL.L   #H'4',D0
+00712C		2079000024DC  MOVEA.L H'000024DC',A0
+007132		D1C0          ADDA.L  D0,A0
+007134		2010          MOVE.L  (A0),D0
+007136		5380          SUBQ.L  #H'1',D0
+007138		E580          ASL.L   #H'2',D0
+00713A		41F9000022B8  LEA     H'000022B8',A0
+007140		D1C0          ADDA.L  D0,A0
+007142		2F08          MOVE.L  A0,-(A7)
+007144		487900001D9C  PEA     H'00001D9C'@" %3.3s"@
+00714A		4879000098D4  PEA     H'000098D4'
+007150		4EB900009418  JSR     H'00009418'
+007156		4FEF000C      LEA     H'000C'(A7),A7
+			fprintf(stderr," %3.3s",&emmnemos[e24dc[d7].i0000-1]);
+00715A		5287          ADDQ.L  #H'1',D7
+00715C		60C6          BRA.S   H'007124'
+00715E		487900001DA4  PEA     H'00001DA4'@"\n"@
+007164		4879000098D4  PEA     H'000098D4'
+00716A		4EB900009418  JSR     H'00009418'
+007170		508F          ADDQ.L  #H'8',A7
+		fprintf(stderr,"\n");
+	}
+007172		23F9000024DC  MOVE.L  H'000024DC',H'0000AD68'                                  0000AD68
+	ead68=e24dc;
+00717C		2006          MOVE.L  D6,D0
+00717E		E980          ASL.L   #H'4',D0
+007180		2079000024DC  MOVEA.L H'000024DC',A0
+007186		D1C0          ADDA.L  D0,A0
+007188		23C8000024DC  MOVE.L  A0,H'000024DC'
+	e24dc+=d6;
+00718E		2F0D          MOVE.L  A5,-(A7)
+	return(arg1);
+007190		201F          MOVE.L  (A7)+,D0
+007192		4CDF20C0      MOVEM.L (A7)+,D6/D7/A5
+007196		4E5E          UNLK    A6
+007198		4E75          RTS
+}
+

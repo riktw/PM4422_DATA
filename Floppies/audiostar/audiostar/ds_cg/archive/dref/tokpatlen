@@ -1,0 +1,33 @@
+c/c0/f007c.c:		tokpatlen=0;
+c/c0/f007c.c:		tokpatlen=1;
+c/c0/f007c.c:		tokpatlen=(arg1[-1]>>5)&7;
+c/c0/f007c.c:		ddebmsg1("tokpatlen=0x%x\n",tokpatlen);
+c/c0/f007c.c:		for (d7=0; d7<tokpatlen; d7++)
+c/c0/f007c.c:		tokpatlen=(arg1[-1]>>5)&7;
+c/c0/f007c.c:		ddebmsg1("tokpatlen=0x%x\n",tokpatlen);
+c/c0/f007c.c:		for (d7=0; d7<tokpatlen; d7++)
+c/c0/f007c.c:		for (d7=0; d7<tokpatlen && a4>=stack; a4--)
+c/c0/f007c.c:			for (; d7<tokpatlen; d7++)
+c/c0/f007c.c:			if (d7<tokpatlen && lf994!=0)
+c/c0/f007c.c:		for (d7=0; d7<tokpatlen && a4>=stack; d7++,a4--)
+c/c0/f007c.c:			for (d7=0,nregneeded=0; d7<tokpatlen && a4>=stack; d7++,a4--)
+c/c0/f007c.c:			if (stackheight<tokpatlen)
+c/c0/f007c.c:				lf8dc=tokpatlen-stackheight;
+c/c0/f007c.c:				while (d7<tokpatlen && a4>=stack)
+c/c0/f007c.c:			if (d7!=tokpatlen)
+c/c0/f007c.c:				assert("i==tokpatlen");
+c/c0/f007c.c:				if (tokpatlen!=lf8dc)
+c/c0/f007c.c:		for (a4= &stack[stackheight-tokpatlen-1]; a4>=stack; a4--)
+c/c0/f007c.c:		for (a4= &stack[stackheight-tokpatlen-1]; a4>=stack; a4--)
+c/c0/f007c.c:					if (tokpatlen>=stackheight)
+c/c0/f007c.c:		if (tokpatlen>stackheight)
+c/c0/f007c.c:			assert("stackheight>=tokpatlen");
+c/c0/f007c.c:		for (d7=0; d7<tokpatlen; d7++)
+c/c7/f7fe4.c:	arg->tokpatlen=tokpatlen;
+c/c8/f80ce.c:	tokpatlen=arg->tokpatlen;
+c/c8/f8d14.c:	d4=tokpatlen;
+c/c8/f8d14.c:	tokpatlen=1;
+c/c8/f8d14.c:	tokpatlen=d4;
+c/c8/f8e22.c:			d3=tokpatlen;
+c/c8/f8e22.c:			tokpatlen=1;
+c/c8/f8e22.c:			tokpatlen=d3;

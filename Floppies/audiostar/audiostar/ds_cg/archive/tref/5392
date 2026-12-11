@@ -1,0 +1,5 @@
+c/c3/f3d96.c:			f5392(emgetchknum(TYP_FE-1));
+c/c3/f3d96.c:				f5392(d7);
+c/c3/f3d96.c:				f5392(d7);
+c/c5/f52cc.c:			arg1 -= (d7=f5392(arg2));
+c/c5/f5392.c:f5392(arg)

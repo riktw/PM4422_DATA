@@ -1,0 +1,12 @@
+Maken van prom met checksum zonder audio* hardware
+
+programma `outcks' zet checksum in sectie .chksum op 7ffc in de out.h-file
+aust.out (austnd.out). Bij programmeren van de prom met deze file door
+`sprom' blijkt in audio* een checksum-fout op te treden. Waarschijnlijk is
+dit een onvolkomenheid van `sprom'. Het gaat wel goed als
+.out-file (na invoegen checksum met `outcks') met `convpmds' naar :m-for-
+maat omgezet wordt en de prom door `sprom' met de :m-file geprogrammeerd
+wordt. Dit levert hetzelfde prom image als de :m-file die wordt gemaakt
+door onder de debugger (met audio* hardware) de checksum in te voegen.
+(voor zekerheid is hierbij in `sprom' eerst gehele store=0xff gemaakt
+voordat de file geladen wordt.)

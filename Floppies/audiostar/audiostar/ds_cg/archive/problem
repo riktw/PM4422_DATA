@@ -1,0 +1,63 @@
+1   Entering codegen
+1   NEXTEM
+1   pseudo
+1   NEXTEM
+1   pseudo
+.extern _c
+1   NEXTEM
+1   pseudo
+1   NEXTEM
+1   pseudo
+.sect	.bss
+_c:.space	4
+1   NEXTEM
+1   pseudo
+.extern _main
+1   NEXTEM
+1   pseudo
+.sect	.text
+_main:
+1   NEXTEM
+1   pseudo
+link	a6,#-0
+1   NEXTEM
+1   pseudo
+1   NEXTEM
+Matched: lae
+1   TOKREPLACE
+1   NEXTEM
+Matched: loi
+distance of pos 0 is 20
+distance of pos 1 is 20
+distance of pos 2 is 9
+distance of pos 3 is 20
+1   MATCH
+1   TOKREPLACE
+1   NEXTEM
+Matched: zge
+1   MATCH
+1   REMOVE
+1   MOVE
+2       Entering codegen
+2       ROUTPUT
+tst.b	_c
+2       MOVE
+2       RETURN
+1   ROUTPUT
+bge	I0012
+1   ERASE
+1   TOKREPLACE
+1   COST
+1   NEXTEM
+1   pseudo
+I0012:
+1   NEXTEM
+Matched: ret
+1   REMOVE
+unlk	a6
+rts
+1   TOKREPLACE
+1   NEXTEM
+1   pseudo
+1   NEXTEM
+1   pseudo

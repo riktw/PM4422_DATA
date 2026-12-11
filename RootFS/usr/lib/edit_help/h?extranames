@@ -1,0 +1,3 @@
+This error message indicates that you gave the editor more than one
+file name.  The editor can edit only one file at a time;  it has used
+the first name you gave it.

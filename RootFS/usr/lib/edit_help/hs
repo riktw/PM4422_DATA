@@ -1,0 +1,15 @@
+The 's' command searches the current line (or the range of lines given as
+addresses) for a pattern, and substitutes new text for the text matched by
+the pattern.  The pattern immediately follows the 's' and is preceded and
+followed by '/';  the new text immediately follows the pattern and is
+followed by '/' (e.g.:  "s/foo/bar/" finds "foo" and changes it to "bar").
+Normally, 's' changes only the first occurrence of the pattern per line.
+
+The pattern is just the same as the text it is supposed to match, except
+that the following characters have special meanings:  /\.[^*$
+For more information on patterns, try typing "h pattern".
+
+The new text is just text, except that the following characters have
+special meanings:  &\
+
+For help on advanced features of 's', try typing "h ss".

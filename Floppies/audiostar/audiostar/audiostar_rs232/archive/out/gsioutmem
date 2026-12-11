@@ -1,0 +1,3 @@
+convtoh -s3,4,0,1,5 -r2 $1.out|s2tomem>$1.mem
+splitlh $1.mem
+rm $1.mem

@@ -1,0 +1,3 @@
+The 'x' command puts the editor into non-visual mode.  (The 'x' command
+which was used by the standard UNIX editor "ed" for file encryption is
+not available.)

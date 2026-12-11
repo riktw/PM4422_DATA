@@ -1,0 +1,11 @@
+c/c7/f75bc.c:		for (lffec=0; lffec<e82cc[d7]; lffec++)
+c/c7/f778a.c:	if (arg2!=0 && e82cc[arg2]!=0)
+c/c7/f778a.c:		if (d6>a5[e82cc[arg2]-1].i0004)
+c/c7/f778a.c:			a3=a5[e82cc[arg2]-1].p0000;
+c/c7/f778a.c:			for (d7=e82cc[arg2]-1; d7>0; d7--)
+c/c7/f778a.c:	if (e82cc[0]==0)
+c/c7/f778a.c:	if (d6<=a5[e82cc[0]-1].i0004)
+c/c7/f778a.c:	for (d7=e82cc[0]-1; d7>0; d7--)
+c/c7/f795c.c:		while (d6<e82cc[d7])
+c/c7/f79e8.c:		for (d6=0; d6<e82cc[d7]; d6++)
+c/c7/f7b3e.c:		for (d6=0; d6<e82cc[d7]; d6++)

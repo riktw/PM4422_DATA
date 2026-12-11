@@ -1,0 +1,5 @@
+c/c5/f564a.c:	fprintf(ostream,".data4\t0x%lx\n",e0f4c);
+c/c5/f564a.c:	e0f4c=0;
+c/c5/f56c0.c:		e0f4c|=arg2;
+c/c5/f56c0.c:		e0f4c|=arg2;
+c/c5/f56c0.c:		e0f4c=arg2;

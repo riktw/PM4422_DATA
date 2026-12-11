@@ -1,0 +1,16 @@
+Wed Oct 12 10:50:19 MET 1988
+Disassembler dis68k
+Disassembleert a.out.h en out.h-files, alleen text segment.
+Optiescanning ok, maar -o en -s optie nog niet geimplementeerd.
+Nog geen symbolische disassembly en geen generatie van instructie-
+labels. Uitprinten vindt nog plaats tijdens disassembly van een
+instructie. Voor (o.a.) -o moet dit veranderen: opslaan in struc-
+ture en pas na disassembly de complete regel uitprinten.
+
+Nog te realiseren:
+.data sectie disassembleren naar .data statements
+symbolische disassembly uit symbol table en symbol files
+-o optie: afdrukken object code
+disassembly .u files
+returnwaarde die aangeeft of en welke fouten er opgetreden zijn
+instructielabel generatie

@@ -1,0 +1,547 @@
+!<ar>!
+!<ar:comment.s             21>!
+! @(#)tail_em.a	1.25
+!<ar:aar.s                538>!
+.define	.aar, .aar4
+.define	.lar, .lar4
+.define	.sar, .sar4
+.sect	.text
+.lar:
+	sub.l	#4,d1
+	bne	badsiz
+.lar4:
+	bsr	.aar4
+	move.l	8(a1),d0
+	bra	.loi
+.sar:
+	sub.l	#4,d1
+	bne	badsiz
+.sar4:
+	bsr	.aar4
+	move.l	8(a1),d0
+	bra	.sti
+.aar:
+	sub.l	#4,d1
+	bne	badsiz
+.aar4:
+	move.l	d3,-(sp)
+	sub.l	(a1),d0
+	blt	1f
+	cmp.l	4(a1),d0
+	ble	2f
+1:
+	move.l	#0,-(sp)
+	bsr	.trp
+2:
+	move.l	8(a1),d3
+	move.l	d0,d2
+	mulu	d3,d0
+	move.w	d2,d1
+	swap	d2
+	mulu	d3,d2
+	swap	d3
+	mulu	d3,d1
+	add.l	d2,d1
+	swap	d1
+	clr.w	d1
+	add.l	d1,d0
+	add.l	d0,a0
+	move.l	(sp)+,d3
+	rts
+!<ar:cii.s                458>!
+.define .cii
+.define .cuu
+.sect	.text
+.cii:
+	move.l	(sp)+,a0
+	sub.l	#4,(sp)+
+	bgt	badsiz
+	move.l	(sp)+,d0
+	move.l	(sp)+,d1
+	sub.l	#1,d0
+	beq	1f
+	sub.l	#1,d0
+	beq	2f
+	sub.l	#2,d0
+	beq	4f
+	bra	badsiz
+1:	ext.w	d1
+2:	ext.l	d1
+4:	move.l	d1,-(sp)
+	jmp	(a0)
+.cuu:
+	move.l	(sp)+,a0
+	sub.l	#4,(sp)+
+	bgt	badsiz
+	move.l	(sp)+,d0
+	sub.l	#1,d0
+	beq	1f
+	sub.l	#1,d0
+	beq	2f
+	sub.l	#2,d0
+	beq	4f
+	bra	badsiz
+1:	and.l	#0xFF,(sp)
+	jmp	(a0)
+2:	and.l	#0xFFFF,(sp)
+4:	jmp	(a0)
+!<ar:cmi.s                126>!
+.define	.cmi4
+.sect	.text
+.cmi4:
+	cmp.l	d1,d0
+	bne	1f
+	move.l	#0,d0
+	rts
+1:
+	blt	1f
+	move.l	#1,d0
+	rts
+1:
+	move.l	#-1,d0
+	rts
+!<ar:cmp.s                124>!
+.define	.cmp
+.sect	.text
+.cmp:
+	cmp.l	d1,d0
+	bne	1f
+	move.l	#0,d0
+	rts
+1:
+	bcs	1f
+	move.l	#1,d0
+	rts
+1:
+	move.l	#-1,d0
+	rts
+!<ar:cms.s                190>!
+.define	.cms
+.sect	.text
+.cms:
+	move.l	(sp)+,a1
+	move.l	sp,a0
+	add.l	d0,a0
+	move.l	a0,d1
+	add.l	d0,d1
+	asr.l	#2,d0
+1:
+	cmp.l	(sp)+,(a0)+
+	bne	2f
+	sub	#1,d0
+	bhi	1b
+2:	move.l	d1,sp
+	jmp	(a1)
+!<ar:cmu.s                291>!
+.define	.cmu
+.sect	.text
+.cmu:
+	move.l	(sp)+,a1
+	move.l	sp,a0
+	add.l	d0,a0
+	move.l	a0,d1
+	add.l	d0,d1
+	asr.l	#2,d0
+1:
+	cmp.l	(sp)+,(a0)+
+	beq	3f
+	bcs	2f
+	move.l	d1,sp
+	move.l	#1,d0
+	jmp	(a1)
+2:	move.l	d1,sp
+	move.l	#-1,d0
+	jmp	(a1)
+3:	sub	#1,d0
+	bhi	1b
+	move.l	d1,sp
+	move.l	#0,d0
+	jmp	(a1)
+!<ar:csa.s                231>!
+.define	.csa4
+.sect	.text
+.csa4:
+	move.l	(a0)+,a1
+	sub.l	(a0)+,d0
+	blt	1f
+	cmp.l	(a0)+,d0
+	bgt	1f
+	asl.l	#2,d0
+	add.l	d0,a0
+	move.l	(a0),d0
+	bne	2f
+1:
+	move.l	a1,d0
+	beq	3f
+2:
+	move.l	d0,a0
+	jmp	(a0)
+3:
+	move.l	#20,-(sp)
+	bra	.fat
+!<ar:csb.s                221>!
+.define	.csb4
+.sect	.text
+.csb4:
+	move.l	(a0)+,a1
+	move.l	(a0)+,d1
+	beq	2f
+1:
+	cmp.l	(a0)+,d0
+	beq	3f
+	tst.l	(a0)+
+	sub.l	#1,d1
+	bhi	1b
+2:
+	move.l	a1,d1
+	bne	4f
+	move.l	#20,-(sp)
+	bra	.fat
+3:
+	move.l	(a0),a1
+4:
+	jmp	(a1)
+!<ar:dvi.s                250>!
+.define	.dvi4
+.sect	.text
+.dvi4:
+	move.l	d4,-(sp)
+	move.l	#0,d4
+	tst.l	d1
+	bpl	1f
+	neg.l	d1
+	bset	#0,d4
+1:
+	tst.l	d0
+	bpl	2f
+	neg.l	d0
+	eor.b	#3,d4
+2:
+	bsr	.dvu4
+	btst	#0,d4
+	beq	3f
+	neg.l	d0
+3:
+	btst	#1,d4
+	beq	4f
+	neg.l	d1
+4:
+	move.l	(sp)+,d4
+	rts
+!<ar:dvu.s                458>!
+.define	.dvu4
+.sect	.text
+.dvu4:
+	move.l	d3,-(sp)
+	move.l	d1,d3
+	bne	0f
+	move.l	#6,-(sp)
+	bsr	.trp
+	bra	9f
+0:
+	cmp.l	#0x10000,d1
+	blt	3f
+	move.l	#0,d1
+	move.l	#32-1,d2
+1:
+	lsl.l	#1,d0
+	roxl.l	#1,d1
+	cmp.l	d3,d1
+	blt	2f
+	sub.l	d3,d1
+	add.l	#1,d0
+2:
+	sub.l	#1,d2
+	bcc	1b
+	bra	9f
+3:
+	move.w	d0,d3
+	swap	d0
+	and.l	#0xFFFF,d0
+	divu	d1,d0
+	move.w	d0,d2
+	move.w	d3,d0
+	divu	d1,d0
+	swap	d0
+	move.l	#0,d1
+	move.w	d0,d1
+	move.w	d2,d0
+	swap	d0
+9:
+	move.l	(sp)+,d3
+	rts
+!<ar:exg.s                157>!
+.define	.exg
+.sect	.text
+.exg:
+	lea	4(sp),a1
+	lea	0(a1,d0.l),a0
+	asr.l	#2,d0
+1:	move.l	(a0),d1
+	move.l	(a1),(a0)+
+	move.l	d1,(a1)+
+	sub.l	#1,d0
+	bhi	1b
+	rts
+!<ar:inn.s                239>!
+.define	.inn
+.sect	.text
+.inn:
+	move.l	(sp)+,a0
+	move.l	d0,a1
+	move.l	d1,d0
+	asr.l	#3,d1
+	cmp.l	a1,d1
+	bcc	1f
+	bchg	#0,d1
+	bchg	#1,d1
+	btst	d0,0(sp,d1.l)
+	beq	1f
+	add.l	a1,sp
+	move.l	#1,d0
+	jmp	(a0)
+1:
+	add.l	a1,sp
+	move.l	#0,d0
+	jmp	(a0)
+!<ar:loi.s                248>!
+.define	.loi
+.sect	.text
+.loi:
+	move.l	(sp)+,a1
+	add.l	d0,a0
+	asr.l	#1,d0
+	bne	1f
+	move.b	-(a0),d0
+	move.l	d0,-(sp)
+	jmp	(a1)
+1:
+	asr.l	#1,d0
+	bne	1f
+	move.w	-(a0),d0
+	move.l	d0,-(sp)
+	jmp	(a1)
+1:
+	move.l	-(a0),-(sp)
+	sub.l	#1,d0
+	bhi	1b
+	jmp	(a1)
+!<ar:mli.s                218>!
+.define	.mli4
+.sect	.text
+.mli4:
+	move.l	d4,-(sp)
+	move.l	#0,d4
+	tst.l	d0
+	bpl	1f
+	neg.l	d0
+	add.l	#1,d4
+1:
+	tst.l	d1
+	bpl	2f
+	neg.l	d1
+	add.l	#1,d4
+2:
+	bsr	.mlu4
+	btst	#0,d4
+	beq	3f
+	neg.l	d0
+3:
+	move.l	(sp)+,d4
+	rts
+!<ar:mlu.s                199>!
+.define	.mlu4
+.sect	.text
+.mlu4:
+	move.l	d3,-(sp)
+	move.l	d0,d2
+	mulu	d1,d0
+	move.w	d2,d3
+	swap	d2
+	mulu	d1,d2
+	swap	d1
+	mulu	d1,d3
+	add.l	d2,d3
+	swap	d3
+	clr.w	d3
+	add.l	d3,d0
+	move.l	(sp)+,d3
+	rts
+!<ar:mon.s                 59>!
+.define	.mon
+.sect	.text
+.mon:
+	move.l	#18,-(sp)
+	bra	.fat
+!<ar:nop.s                  0>!
+!<ar:rck.s                118>!
+.define	.rck4
+.sect	.text
+.rck4:
+	cmp.l	(a0),d0
+	blt	1f
+	cmp.l	4(a0),d0
+	ble	2f
+1:
+	move.l	#1,-(sp)
+	bsr	.trp
+2:
+	rts
+!<ar:set.s                258>!
+.define	.set
+.sect	.text
+.set:
+	move.l	(sp)+,a1
+	move.l	d0,a0
+	asr.l	#2,d0
+1:
+	move.l	#0,-(sp)
+	sub.l	#1,d0
+	bhi	1b
+	move.l	d1,d0
+	asr.l	#3,d0
+	cmp.l	a0,d0
+	bcs	1f
+	move.l	#2,-(sp)
+	bsr	.trp
+	jmp	(a1)
+1:
+	bchg	#0,d0
+	bchg	#1,d0
+	bset	d1,0(sp,d0.l)
+	jmp	(a1)
+!<ar:sti.s                233>!
+.define	.sti
+.sect	.text
+.sti:
+	move.l	(sp)+,a1
+	asr.l	#1,d0
+	bne	1f
+	move.l	(sp)+,d0
+	move.b	d0,(a0)
+	jmp	(a1)
+1:
+	asr.l	#1,d0
+	bne	1f
+	move.l	(sp)+,d0
+	move.w	d0,(a0)
+	jmp	(a1)
+1:
+	move.l	(sp)+,(a0)+
+	sub.l	#1,d0
+	bhi	1b
+	jmp	(a1)
+!<ar:str.s                190>!
+.define	.str2
+.sect	.text
+.str2:
+	move.l	d0,.reghp
+	cmp.l	.limhp,d0
+	blt	1f
+	add.l	#0x0400,d0
+	and.l	#~0x03FF,d0
+	cmp.l	sp,d0
+	bgt	2f
+	move.l	d0,.limhp
+1:
+	rts
+2:
+	move.l	#17,(sp)
+	bra	.fat
+!<ar:fltused.s             51>!
+.define	__fltused
+.sect	.data
+__fltused:
+	.data4	0
+!<ar:trp.s                857>!
+.define	.fltrp,.trp, .fat, badsiz
+.sect	.text
+.fltrp:
+	move.l	(sp),-(sp)
+	move.l	d0,4(sp)
+.trp:
+	movem.l	d0-d7/a0-a6,-(sp)
+	move.l	64(sp),d0
+	cmp.l	#16,d0
+	bcc	1f
+	move.w	.trpim,d1
+	btst	d0,d1
+	bne	2f
+1:
+	move.l	.trppc,a0
+	move.l	a0,d1
+	beq	.err
+	move.l	d0,-(sp)
+	clr.l	.trppc
+	jsr	(a0)
+	clr.l	(sp)+
+2:
+	movem.l	(sp)+,d0-d7/a0-a6
+	move.l	(sp)+,(sp)
+	rts
+badsiz:
+	move.l	#18,-(sp)
+.fat:
+	move.l	(sp),-(sp)
+	bsr	.trp
+	move.l	(sp)+,d0
+.err:
+	move.l	d0,-(sp)
+	move.l	numb,-(sp)
+	divu	#10,d0
+	swap	d0
+	add.b	d0,2(sp)
+	clr.w	d0
+	swap	d0
+	beq	2f
+	divu	#10,d0
+	beq	1f
+	add.b	#'0',d0
+	move.b	d0,(sp)
+1:
+	swap	d0
+	add.b	#'0',d0
+	move.b	d0,1(sp)
+2:
+	move.l	#17,-(sp)
+	move.l	#mesg,-(sp)
+	bsr	diag
+	add.l	#8,sp
+	move.l	#4,-(sp)
+	pea	4(sp)
+	bsr	diag
+	add.l	#12,sp
+	move.l	(sp)+,d0
+	bra	_e_x_i_t
+	.sect	.data
+numb:	.ascii	"  0\n"
+mesg:	.ascii	"unrecovered trap "
+	.align
+!<ar:diag.s                53>!
+.define	diag
+.sect	.text
+diag:
+	move.l	8(sp),d0
+	rts
+!<ar:tailcc.s             122>!
+.define	_etext, _edata, _end
+	.sect	.text
+	.align
+_etext	= .
+	.sect	.data
+	.align
+_edata	= .
+	.sect	.bss
+	.align
+_end	= .
+!<ar:tailem.s             118>!
+.define	etext, edata, ebss
+	.sect	.text
+	.align
+etext	= .
+	.sect	.data
+	.align
+edata	= .
+	.sect	.bss
+	.align
+ebss	= .

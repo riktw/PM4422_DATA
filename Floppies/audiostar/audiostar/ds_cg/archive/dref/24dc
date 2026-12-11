@@ -1,0 +1,31 @@
+c/c0/f007c.c:		d5=e24dc-emlines;
+c/c0/f007c.c:			e24dc+=emrepplen-d5;
+c/c0/f007c.c:			ddebmsg1("e24dc=0x%x\n",e24dc);
+c/c0/f007c.c:		e24dc-=emrepplen;
+c/c0/f007c.c:		ddebmsg1("e24dc=0x%x\n",e24dc);
+c/c0/f007c.c:			e24dc[d7].t_token=lf8e4;
+c/c0/f007c.c:			ddebmsg2("e24dc[%d].t_token=0x%x\n",d7,lf8e4);
+c/c0/f007c.c:				e24dc[d7].t_att[0].ai=0;
+c/c0/f007c.c:				ddebmsg1("e24dc[%d].t_att[0].ai=0\n",d7);
+c/c0/f007c.c:				e24dc[d7].t_att[1].ai=0;
+c/c0/f007c.c:				ddebmsg1("e24dc[%d].t_att[1].ai=0\n",d7);
+c/c0/f007c.c:				e24dc[d7].t_att[0].ai=1;
+c/c0/f007c.c:				ddebmsg1("e24dc[%d].t_att[0].ai=1\n",d7);
+c/c0/f007c.c:				e24dc[d7].t_att[1].as=longtos(result.e_att.ai);
+c/c0/f007c.c:				ddebmsg2("e24dc[%d].t_att[1].as=0x%x\n",d7,e24dc[d7].t_att[1].as);
+c/c0/f007c.c:				e24dc[d7].t_att[2].ai=result.e_att.ai;
+c/c0/f007c.c:				ddebmsg2("e24dc[%d].t_att[2].ai=0x%x\n",d7,result.e_att.ai);
+c/c0/f007c.c:				e24dc[d7].t_att[0].ai=2;
+c/c0/f007c.c:				ddebmsg1("e24dc[%d].t_att[0].ai=2\n",d7);
+c/c0/f007c.c:				e24dc[d7].t_att[1].as=result.e_att.as;
+c/c0/f007c.c:				ddebmsg2("e24dc[%d].t_att[1].as=0x%x\n",d7,result.e_att.as);
+c/c6/f6f7c.c:		if (*arg1++!=e24dc[d7].t_token)
+c/c6/f6f7c.c:		if (e24dc[d7].t_att[0].ai==0)
+c/c6/f6f7c.c:		else if ((eac00[d7].e_typ=f719a(e24dc[d7].t_token))==EV_INT)
+c/c6/f6f7c.c:			eac00[d7].e_att.ai=e24dc[d7].t_att[2].ai;
+c/c6/f6f7c.c:			eac00[d7].e_att.ai=e24dc[d7].t_att[1].ai;
+c/c6/f6f7c.c:			fprintf(stderr," %3.3s",&emmnemos[e24dc[d7].t_token-1]);
+c/c6/f6f7c.c:	ead68=e24dc;
+c/c6/f6f7c.c:	e24dc+=d6;
+c/c7/f7fe4.c:	arg->p04e8=e24dc;
+c/c8/f80ce.c:	e24dc=arg->p04e8;

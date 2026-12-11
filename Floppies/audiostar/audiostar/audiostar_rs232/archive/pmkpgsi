@@ -1,0 +1,61 @@
+.SUFFIXES! .u
+HFILES=h/extern.h h/define.h h/extdcl.h h/extidcl.h h/6840.h \
+       h/6522.h h/plotter.h h/froscan.h h/itf.h
+deb/pgsi/pgsi:m! out/pgsi.out
+	outcks out/pgsi.out
+	cd out;gsioutmem pgsi
+	o_to_m out/pgsi.out deb/pgsi
+	anm -gn out/pgsi.out>deb/pgsi/pgsi.n
+out/pgsi.out! s/pwrup.s s/main.s s/gsidecl.s s/init.s s/oper.s s/input.s \
+  s/leddip.s s/skey.s s/mkey.s s/miscel.s s/params.s s/screen.s s/alloc.s \
+  s/markers.s s/setptr.s s/updtra.s s/video.s s/7220fix.s s/7220var.s \
+  s/7220cmd.s s/icopy.s s/plot.s s/prngsi.s s/plotter.s s/tstfro.s s/tstdspl.s\
+  s/averag.s s/froscan.s s/dipbits.s s/vectors.s s/intrh.s \
+  s/syserr.s s/stop.s s/ptrini.s s/waitms.s s/restart.s s/acia.s s/itf.s \
+  s/remote.s
+	su_to_o -o out/pgsi alloc.s pwrup.s main.s gsidecl.s init.s oper.s \
+	input.s leddip.s skey.s mkey.s miscel.s params.s \
+	screen.s markers.s setptr.s updtra.s video.s \
+	averag.s froscan.s dipbits.s vectors.s intrh.s waitms.s \
+	syserr.s stop.s icopy.s plot.s prngsi.s plotter.s ptrini.s \
+	tstfro.s tstdspl.s restart.s acia.s itf.s remote.s
+s/main.s! c/main.c $(HFILES)
+	c_to_s -Rcc-l c/main.c
+s/gsidecl.s! c/gsidecl.c h/define.h h/inidcl.h h/mextdcl.h
+	c_to_s -DGSI -D'VERSION="V11\040\040\040\040\040"' -Rcc-l c/gsidecl.c
+s/init.s! c/init.c $(HFILES)
+	c_to_s -Rcc-l c/init.c
+s/oper.s! c/oper.c $(HFILES)
+	c_to_s -Rcc-l c/oper.c
+s/input.s! c/input.c $(HFILES)
+	c_to_s -Rcc-l c/input.c
+s/leddip.s! c/leddip.c $(HFILES)
+	c_to_s -Rcc-l c/leddip.c
+s/skey.s! c/skey.c $(HFILES)
+	c_to_s -DCCMPBUG -Rcc-l c/skey.c
+s/mkey.s! c/mkey.c $(HFILES)
+	c_to_s -Rcc-l c/mkey.c
+s/miscel.s! c/miscel.c $(HFILES)
+	c_to_s -DCCMPBUG -Rcc-l c/miscel.c
+s/params.s! c/params.c $(HFILES)
+	c_to_s -DCCMPBUG -Rcc-l c/params.c
+s/screen.s! c/screen.c $(HFILES)
+	c_to_s -Rcc-l c/screen.c
+s/plot.s! c/plot.c $(HFILES)
+	c_to_s -Rcc-l c/plot.c
+s/prngsi.s! c/prngsi.c $(HFILES)
+	c_to_s -Rcc-l -DGSI c/prngsi.c
+s/markers.s! c/markers.c $(HFILES)
+	c_to_s -DCCMPBUG -Rcc-l c/markers.c
+s/setptr.s! c/setptr.c $(HFILES)
+	c_to_s -Rcc-l c/setptr.c
+s/syserr.s! c/syserr.c $(HFILES)
+	c_to_s -Rcc-l c/syserr.c
+s/acia.s! c/acia.c $(HFILES)
+	c_to_s -Rcc-l c/acia.c
+s/itf.s! c/itf.c $(HFILES)
+	c_to_s -Rcc-l c/itf.c
+s/remote.s! c/remote.c $(HFILES)
+	c_to_s -Rcc-l c/remote.c
+h/mextdcl.h! h/extdcl.h mextgen
+	sed -f mextgen <h/extdcl.h >h/mextdcl.h

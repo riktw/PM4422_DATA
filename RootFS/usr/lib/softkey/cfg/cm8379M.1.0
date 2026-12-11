@@ -1,0 +1,5 @@
+-	@(#)cm8379M.1.0	1.3
+a s X \
+	68k44 "" \
+	"invoke the cross compiler (4-4) for 68000 (PM8379M)" \
+	c s 68k44 , j s hll_X

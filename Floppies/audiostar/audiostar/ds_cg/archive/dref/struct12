@@ -1,0 +1,10 @@
+c/c6/f6780.c:	struct struct12b *a5;
+c/c6/f6780.c:	a5=(struct struct12b *)getmem(sizeof(struct struct12b));
+c/c6/f6804.c:struct struct12b *f6804(arg)
+c/c6/f6804.c:	struct struct12b *a5;
+c/c6/f6880.c:	struct struct12b *a5;
+c/c6/f6880.c:	a5=(struct struct12b *)getmem(sizeof(struct struct12b));
+c/c6/f68e6.c:	struct struct12b *a5;
+c/c6/f6930.c:	struct struct12b *a5;
+c/c8/f8218.c:struct struct12 *arg2;
+c/c9/f90b0.c:struct struct12 *arg2;

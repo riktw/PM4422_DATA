@@ -1,0 +1,10 @@
+c/c5/f5b5a.c:	ea060[regnr].regname=arg1;
+c/c5/f5b5a.c:	ea060[regnr].loffset=arg2;
+c/c5/f5b5a.c:	ea060[regnr].i0008=arg3;
+c/c5/f5cb6.c:		a5=ea060;
+c/c5/f5cb6.c:			if (a5== &ea060[regnr])
+c/c5/f5cb6.c:		for (a5=ea060; a5<&ea060[regnr]; a5++)
+c/c5/f5cb6.c:	for (a5=ea060; a5<&ea060[regnr]; a5++)
+c/c5/f5e8c.c:		a5=ea060;
+c/c5/f5e8c.c:			if (a5== &ea060[regnr])
+c/c5/f5e8c.c:		for (a5= &ea060[regnr-1]; a5>=ea060; a5--)

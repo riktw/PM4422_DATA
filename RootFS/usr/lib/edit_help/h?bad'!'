@@ -1,0 +1,4 @@
+This error message indicates that you have given a filename starting
+with a '!' in a situation where this is not appropriate.  If the name
+of your file really does start with '!', you must rename it before
+you can edit it.

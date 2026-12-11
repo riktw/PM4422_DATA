@@ -1,0 +1,4 @@
+c/c0/f007c.c:						cost=f6bc8(&lf9dc,&lf9bc,lookah,0,mincost);
+c/c0/f007c.c:			addcost+=f6bc8(&lf9dc,&lf9bc,lookah,arg3,0x7fff);
+c/c0/f007c.c:		addcost+=f6bc8(&lf9dc,&lf9bc,lookah,arg3,allowcost-addcost+1);
+c/c6/f6bc8.c:f6bc8(arg1,arg2,lookah,arg4,arg5)

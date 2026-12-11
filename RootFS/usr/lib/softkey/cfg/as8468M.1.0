@@ -1,0 +1,5 @@
+-	@(#)as8468M.1.0	1.2
+a s X \
+	asmtms "" \
+	"invoke the assembler for the tms1000 (PM8468M)" \
+	c s asmtms , j s asm
